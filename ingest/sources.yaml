@@ -8,6 +8,13 @@ policy:
   scan: "入库前静态检查：混淆/加密块、eval/exec、硬编码外连、异常依赖、可疑二进制"
 
 sources:
+  # ---- 发现通道（已接入：b2l ingest discover）----
+  - id: github-repo-search
+    kind: api
+    url: https://api.github.com/search/repositories
+    purpose: "按 CVE 号搜 GitHub 仓库（按 star 排序）；b2l ingest discover 使用；无 token 限 10 次/分钟，GITHUB_TOKEN 可升至 30"
+    status: active
+
   # ---- 元数据：版本区间、修复版本、描述 ----
   - id: osv
     kind: api

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "sources": {},
+  "pocs": {
+    "assetnote/react2shell-scanner": {
+      "url": "https://github.com/assetnote/react2shell-scanner.git",
+      "commit": "20915a21ae8b1f78870982ef9f752fe90199e650",
+      "path": "upstream/pocs/assetnote__react2shell-scanner",
+      "fetched_at": "2026-12-16T17:01:48+0800",
+      "cve": "CVE-2025-55182",
+      "stars": 2453,
+      "license": "unknown",
+      "description": "High Fidelity Detection Mechanism for RSC/Next.js RCE (CVE-2025-55182 & CVE-2025-66478)"
+    },
+    "msanft/CVE-2025-55182": {
+      "url": "https://github.com/msanft/CVE-2025-55182.git",
+      "commit": "f1725cf3a76bc414a43779b66c83d7df9965a0a0",
+      "path": "upstream/pocs/msanft__CVE-2025-55182",
+      "fetched_at": "2026-12-16T17:01:52+0800",
+      "cve": "CVE-2025-55182",
+      "stars": 1437,
+      "license": "unknown",
+      "description": "Explanation and full RCE PoC for CVE-2025-55182"
+    },
+    "lachlan2k/React2Shell-CVE-2025-55182-original-poc": {
+      "url": "https://github.com/lachlan2k/React2Shell-CVE-2025-55182-original-poc.git",
+      "commit": "e7e2e38b1bda60def733913007464167fe68c557",
+      "path": "upstream/pocs/lachlan2k__React2Shell-CVE-2025-55182-original-poc",
+      "fetched_at": "2026-12-16T17:01:55+0800",
+      "cve": "CVE-2025-55182",
+      "stars": 1069,
+      "license": "unknown",
+      "description": "Original Proof-of-Concepts for React2Shell CVE-2025-55182"
+    },
+    "ejpir/CVE-2025-55182-research": {
+      "url": "https://github.com/ejpir/CVE-2025-55182-research.git",
+      "commit": "bd11446e5b2e5d7de83a616caddf7bdf3691b21f",
+      "path": "upstream/pocs/ejpir__CVE-2025-55182-research",
+      "fetched_at": "2026-12-16T17:01:58+0800",
+      "cve": "CVE-2025-55182",
+      "stars": 790,
+      "license": "unknown",
+      "description": "CVE-2025-55182 POC"
+    },
+    "ikow/php2shell-poc": {
+      "url": "https://github.com/ikow/php2shell-poc.git",
+      "commit": "caffb96b0a165eb3796828a9a1dc7445ec7ff77d",
+      "path": "upstream/pocs/ikow__php2shell-poc",
+      "fetched_at": "2026-12-16T17:02:08+0800",
+      "cve": "CVE-2026-109618",
+      "stars": 2002,
+      "license": "MIT",
+      "description": "CVE-2026-109618/109619 — 5 RCE chains + detection rules (Suricata, Sigma, ModSecurity). PHP session.upload_progress pre-auth exploit research."
+    },
+    "eness/php2shell-CVE-2026-109618-CVE-2026-109619-PoC": {
+      "url": "https://github.com/eness/php2shell-CVE-2026-109618-CVE-2026-109619-PoC.git",
+      "commit": "df8b16fe69ab7218f496b5d88127253fc90ff92e",
+      "path": "upstream/pocs/eness__php2shell-CVE-2026-109618-CVE-2026-109619-PoC",
+      "fetched_at": "2026-12-16T17:02:12+0800",
+      "cve": "CVE-2026-109618",
+      "stars": 1096,
+      "license": "unknown",
+      "description": "Proof-of-Concept (PoC) exploit for php2shell (CVE-2026-109618 / CVE-2026-109619), demonstrating remote code execution in vulnerable PHP environments. For security research and educational purposes only."
+    },
+    "assetnote/php2shell-scanner": {
+      "url": "https://github.com/assetnote/php2shell-scanner.git",
+      "commit": "052b56ef4f9bf674aa31ac645068144747bade3d",
+      "path": "upstream/pocs/assetnote__php2shell-scanner",
+      "fetched_at": "2026-12-16T17:02:15+0800",
+      "cve": "CVE-2026-109618",
+      "stars": 1026,
+      "license": "MIT",
+      "description": "High fidelity scanner for php2shell (CVE-2026-109618 and CVE-2026-109619)"
+    },
+    "devploit/php2shell": {
+      "url": "https://github.com/devploit/php2shell.git",
+      "commit": "2479e2dd95c64fd9a8bf83f9f482c17e2cbc987b",
+      "path": "upstream/pocs/devploit__php2shell",
+      "fetched_at": "2026-12-16T17:02:19+0800",
+      "cve": "CVE-2026-109618",
+      "stars": 312,
+      "license": "MIT",
+      "description": "CVE-2026-109618 / CVE-2026-109619 pre-auth RCE in PHP session.upload_progress (mod_php): version-aware exploit profiles, Docker labs, heap calibration and detection guidance."
+    },
+    "JoasASantos/php2shell-exploit": {
+      "url": "https://github.com/JoasASantos/php2shell-exploit.git",
+      "commit": "cc239518583c0cc5d49eed5b698a7be2ce72c269",
+      "path": "upstream/pocs/JoasASantos__php2shell-exploit",
+      "fetched_at": "2026-12-16T17:02:24+0800",
+      "cve": "CVE-2026-109618",
+      "stars": 204,
+      "license": "unknown",
+      "description": "PHP2Shell exploit framework — CVE-2026-109618/619 PHP session.upload_progress UAF to RCE"
+    },
+    "tani2shell/php2shell-lab": {
+      "url": "https://github.com/tani2shell/php2shell-lab.git",
+      "commit": "a7839cf34e43f4cb1ef9ca2f8b398b23444374e7",
+      "path": "upstream/pocs/tani2shell__php2shell-lab",
+      "fetched_at": "2026-12-16T17:02:28+0800"
+    },
+    "0xgh057r3c0n/PHP2shell": {
+      "url": "https://github.com/0xgh057r3c0n/PHP2shell.git",
+      "commit": "e0449177aa49ea43e9b611ba2f96b4b6469f2543",
+      "path": "upstream/pocs/0xgh057r3c0n__PHP2shell",
+      "fetched_at": "2026-12-16T17:02:32+0800"
+    },
+    "9bie/php2shell-bypass-aslr-exp": {
+      "url": "https://github.com/9bie/php2shell-bypass-aslr-exp.git",
+      "commit": "d6f888ebd3f0e188bb662e16f23747afdf35e42f",
+      "path": "upstream/pocs/9bie__php2shell-bypass-aslr-exp",
+      "fetched_at": "2026-12-16T17:02:43+0800"
+    },
+    "aydinnyunus/CVE-2025-29927": {
+      "url": "https://github.com/aydinnyunus/CVE-2025-29927.git",
+      "commit": "b057b609ce7453d066de0b4c857c3f66f04068d2",
+      "path": "upstream/pocs/aydinnyunus__CVE-2025-29927",
+      "fetched_at": "2026-12-16T17:02:49+0800",
+      "cve": "CVE-2025-29927",
+      "stars": 103,
+      "license": "unknown",
+      "description": "CVE-2025-29927 Proof of Concept"
+    },
+    "AnonKryptiQuz/NextSploit": {
+      "url": "https://github.com/AnonKryptiQuz/NextSploit.git",
+      "commit": "6a1153487485626e058abdd0e992e1444a078e22",
+      "path": "upstream/pocs/AnonKryptiQuz__NextSploit",
+      "fetched_at": "2026-12-16T17:02:51+0800",
+      "cve": "CVE-2025-29927",
+      "stars": 94,
+      "license": "unknown",
+      "description": "NextSploit is a command-line tool designed to detect and exploit CVE-2025-29927, a security flaw in Next.js"
+    }
+  }
+}

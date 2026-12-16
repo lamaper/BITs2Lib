@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -61,12 +62,14 @@ def test_run_requires_target(capsys):
     assert "TARGET" in err
 
 
-def test_run_stub_fails_cleanly(capsys):
+def test_run_unreachable_target_fails_cleanly(capsys):
+    """真实 exploit 面对不可达目标：不抛异常、写运行日志、退出码 2。"""
     code, out, _ = _run(capsys, "run", "CVE-2025-55182", "-r", "rsc-rce", "-t", "http://127.0.0.1:1", "--json")
     assert code == 2
     result = json.loads(out)
     assert result["success"] is False
-    assert "stub" in result["stderr"]
+    assert result["returncode"] == 1
+    assert "请求失败" in result["stderr"]
     assert Path(result["log_file"]).is_file()
 
 
@@ -78,10 +81,9 @@ def test_run_success_assertion(capsys, tmp_path):
     (recipe_dir / "exploit.py").write_text(
         "import os\nprint('hello', os.environ['B2L_TARGET'], os.environ.get('B2L_CMD'))\n", encoding="utf-8"
     )
-    (recipe_dir / "recipe.yaml").write_text(
-        (recipe_dir / "recipe.yaml").read_text(encoding="utf-8").replace('expected_regex: ""', 'expected_regex: "hello .* whoami"'),
-        encoding="utf-8",
-    )
+    manifest = recipe_dir / "recipe.yaml"
+    text = re.sub(r"(?m)^expected_regex:.*$", 'expected_regex: "hello .* whoami"', manifest.read_text(encoding="utf-8"), count=1)
+    manifest.write_text(text, encoding="utf-8")
     os.environ["B2L_ROOT"] = str(root)
     try:
         code, out, _ = _run(capsys, "run", "CVE-2025-55182", "-r", "rsc-rce", "-t", "http://x", "-v", "CMD=whoami", "--json")

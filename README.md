@@ -34,6 +34,11 @@ uv run b2l validate                       # schema + recipe 完整性校验（CI
 | `b2l index build [--embed]` / `b2l index stats` | 构建 / 查看本地索引（`--embed` 需配置 embedding 服务） |
 | `b2l validate` | 校验 catalog 与 recipe；有 error 退出码 1 |
 | `b2l new <CVE> --class <cls> [--goal] [--title] [--recipe name]` | 为赛中新漏洞 / 新变体建骨架（不覆盖已有文件） |
+| `b2l ingest discover <CVE> [--top N] [--clone N]` | 按 CVE 在 GitHub 搜 PoC 仓库（按 star 排序），可顺手浅克隆前 N 个到 `upstream/pocs/` 并把 commit 钉进 `ingest/lock.json` |
+| `b2l ingest clone <owner/repo>` / `b2l ingest fetch [id...]` | 克隆/更新单个 PoC 仓库；或拉取 `ingest/sources.yaml` 里的 git 源 |
+| `b2l ingest scan` | 对已克隆上游做静态安全扫描（high→blocked / medium→review / clean） |
+| `b2l ingest report [CVE]` | 汇总候选：star / 许可 / commit / 扫描结论（`--json` 可机读） |
+| `b2l ingest sources` | 列出源清单与锁定 commit |
 | `b2l web [--port 8787] [--host 127.0.0.1] [--no-open]` | 本地 Web UI（给人查索引）：检索 + goal/免认证/免外带过滤 + 详情面板 + 一键复制 `b2l run ... --dry` + 指纹匹配页（目录路径或 URL） |
 | `b2l tui [query...]` | 终端版：fzf 模糊搜 + 右侧预览（无 fzf 时退回普通列表） |
 
@@ -53,9 +58,10 @@ catalog/
   vulns/<year>/<CVE>.yml            # 规范化漏洞记录
   recipes/<year>/<CVE>/<name>/      # 可执行 recipe：recipe.yaml + probe.py + exploit.py + notes.md (+ lab/)
 ingest/
-  sources.yaml                      # 上游源清单（M2 采集流水线读取）
-  README.md                         # 抓取/归一/去重/打分/沙箱验收 设计
-src/bits2lib/                       # b2l 实现（cli / index / fingerprint / runner …；web.py + webui.html 为 Web UI）
+  sources.yaml                      # 上游源清单
+  lock.json                         # 已钉死的上游 commit / 许可 / star（入库）
+  README.md                         # 抓取/归一/去重/打分/沙箱验收 设计 + 已实现的 ingest 命令
+src/bits2lib/                       # b2l 实现（cli / index / fingerprint / runner …；web.py + webui.html 为 Web UI；ingest/ 为采集）
 tests/                              # pytest
 labs/                               # 跨 recipe 共享靶场（可选）
 AGENTS.md                           # 给 pi 的仓库级操作手册
@@ -139,6 +145,20 @@ export B2L_EMBED_MODEL=bge-m3
 uv run b2l index build --embed
 ```
 
+## 采集流水线（`b2l ingest`，M2）
+
+`upstream/`（克隆的上游源码）与 `ingest/cache/` 不入库，入库存 `ingest/lock.json`（url + commit + 许可 + star）与 `upstream/candidates/<CVE>.json` 的发现记录。已实现的流程：
+
+```bash
+b2l ingest discover CVE-2025-55182 --top 12 --clone 4   # GitHub 仓库搜索 → 候选表 + 克隆前 4 个（钉 commit）
+b2l ingest clone tani2shell/php2shell-lab               # 补一个指定仓库
+b2l ingest scan                                         # 静态安全扫描（混淆 eval、反连、挖矿、持久化、恶意 install hook、二进制…）
+b2l ingest report                                       # 一页看清每个 CVE 有哪些候选、哪些已克隆、扫描结论
+```
+
+- 扫描 verdict：`blocked`（有 high：禁止在宿主机运行，只能人工审阅其源码）/ `review`（有 medium：需人过目）/ `clean`。本轮实测：`ejpir/CVE-2025-55182-research`、`9bie/php2shell-bypass-aslr-exp` 为 blocked（前者演示脚本里写了持久化代码，后者带 php 源码压缩包和二进制 dump），`ikow/php2shell-poc`、`tani2shell/php2shell-lab` 为 review，其余 clean。
+- 归一化 / 聚类打分 / 断网沙箱自动验收仍是 `ingest/README.md` 里的设计目标，尚未全部编码；本轮的 S 级条目是「机器发现 + 人工精校」入库的。
+
 ## 写回（赛中沉淀）
 
 ```bash
@@ -159,8 +179,13 @@ uv run b2l validate
 
 ## Roadmap
 
-- [x] **M0** 骨架：schema、catalog 加载/校验、`find/show/validate/new`、3 条种子记录（`CVE-2025-55182`、`CVE-2025-29927`、`CVE-2026-109618`，recipe 为桩）
+- [x] **M0** 骨架：schema、catalog 加载/校验、`find/show/validate/new`、种子记录
 - [x] **M1** 检索与指纹：FTS5+CJK、可选向量 RRF、目录/URL 指纹、`run --dry` / 运行日志 / 断言
 - [x] **M1+** 本地 Web UI：`b2l web`（检索 / 过滤 / 详情 / 命令复制 / 指纹匹配 / 暗色与窄屏适配，离线零新依赖）
-- [ ] **M2** 采集流水线（`ingest/`）+ 首批 30–50 条 S 级精校 + `labs/` + CI 自动取 flag 置 `verified`
+- [x] **M2 上半** 采集流水线（`b2l ingest`：discover / clone / scan / report / fetch，lock 钉 commit）+ 首批 S 级 4 条真实 recipe：
+  - `CVE-2025-55182` React2Shell → `rsc-rce`（nuclei 模板 / assetnote / msanft 改编，含无害侧信道 probe 与 next@15.1.0 lab）
+  - `CVE-2025-29927` Next.js middleware 绕过 → `middleware-bypass`（多版本头值轮试，含 next@14.2.24 lab）
+  - `CVE-2026-109618` PHP2Shell → `session-lfi`（链 A，改编自 ikow，MIT）与 `modphp-oom`（链 D，vendored 0xgh057r3c0n，MIT），共享 php:8.4.26-apache lab
+  - 新增 `CVE-2026-109619`（FPM 残留态 UAF，记录入库，暂无公开免费 recipe）
+- [ ] **M2 下半** 首批 4 条 recipe 在 Docker 里跑 lab 验收（置 `verified.lab: true`）；把自动验收接进 CI；继续扩到 30–50 条（phpggc / Shiro / Log4j / Spring / Fastjson / Tomcat / AI 组件 …）
 - [ ] **M3** pi 联调 + 模拟赛演练（造变体题测从拿到题到出 flag 的耗时）

@@ -1,7 +1,23 @@
 # ingest — 采集流水线（M2）
 
 目标：把公开 PoC 语料自动化地变成 **可检索、可判定、可执行、可验证** 的 catalog 记录。
-当前仓库只有源清单（`sources.yaml`）与这份设计；fetcher 实现在 M2 补齐（`src/bits2lib/ingest/` 或独立脚本）。
+
+## 已实现（`b2l ingest`）
+
+```bash
+b2l ingest discover CVE-2025-55182 --top 12 --clone 4   # GitHub 仓库搜索 → upstream/candidates/<CVE>.json + 浅克隆前 N 个
+b2l ingest clone owner/repo                             # 克隆/更新单个仓库（钉 commit 进 ingest/lock.json）
+b2l ingest fetch [source-id ...]                        # 拉取 sources.yaml 里 kind=git 的源到 upstream/sources/<id>
+b2l ingest scan [--json]                                # 静态安全扫描（任何 upsteam 仓库）
+b2l ingest report [CVE] [--json]                        # 候选汇总：star / 许可 / commit / 扫描 verdict
+b2l ingest sources                                      # 源清单 + 锁定 commit
+```
+
+- 代码：`src/bits2lib/ingest/{manifest,fetch,scan,cli}.py`；锁定文件 `ingest/lock.json`（入库），`upstream/` 不入库。
+- 安全扫描规则（`scan.py`）：`eval/exec + 解码`（eval.decode，high）、反连（/dev/tcp、bash -i、nc -e、pty.spawn）、挖矿（stratum/xmrig）、持久化（authorized_keys、crontab、rc.local、注册表 Run）、破坏性命令、恶意 install hook（package.json postinstall / setup.py 里 os.system、urlopen）、超长编码 blob（medium/low）、硬编码端点（info）、二进制/压缩文件（high，禁止宿主机执行）；`.md/.rst/.txt` 里描述的利用手法自动降级为 low，避免文档误报。Verdict：有 high → `blocked`，有 medium → `review`，否则 `clean`。
+- 已实测本轮结果见 README「采集流水线」一节。`upstream/adhoc/` 放单文件拉取（如 nuclei 模板原文），同样不入库。
+
+## 设计目标（尚未编码的部分：归一化 / 聚类 / 沙箱验收）
 
 ## 流水线
 

@@ -26,7 +26,7 @@ def test_chinese_symptom_search(catalog: Catalog):
 def test_filters(catalog: Catalog):
     res = search(catalog, "", cls="rce", auth="none", oob="none", limit=50)
     ids = {r["id"] for r in res["results"]}
-    assert ids == {"CVE-2025-55182", "CVE-2026-109618"}
+    assert ids == {"CVE-2025-55182", "CVE-2026-109618", "CVE-2026-109619"}
 
     res = search(catalog, "", goal="auth_bypass", limit=50)
     assert [r["id"] for r in res["results"]] == ["CVE-2025-29927"]

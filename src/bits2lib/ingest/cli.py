@@ -1,0 +1,304 @@
+"""b2l ingest 子命令实现。"""
+
+from __future__ import annotations
+
+import json
+import sys
+
+from ..catalog import Catalog
+from .fetch import IngestError, clone_poc, discover_github, fetch_source, load_candidates, save_candidates
+from .manifest import load_lock, load_sources
+from .scan import scan_tree
+
+
+def _emit_json(obj) -> None:
+    print(json.dumps(obj, ensure_ascii=False, indent=2))
+
+
+# --------------------------------------------------------------------------- sources
+def cmd_sources(args) -> int:
+    cat = Catalog.discover()
+    lock = load_lock(cat)
+    rows = []
+    for s in load_sources(cat):
+        pin = lock.get("sources", {}).get(s.id) or {}
+        rows.append(
+            {
+                "id": s.id,
+                "kind": s.kind,
+                "status": s.status,
+                "url": s.url,
+                "purpose": s.purpose,
+                "commit": pin.get("commit", ""),
+                "fetched_at": pin.get("fetched_at", ""),
+            }
+        )
+    if args.json:
+        _emit_json(rows)
+        return 0
+    for r in rows:
+        commit = (r["commit"] or "-")[:12]
+        print(f"{r['id']:<16} {r['kind']:<6} {r['status']:<8} {commit:<12} {r['purpose']}")
+    return 0
+
+
+# --------------------------------------------------------------------------- discover
+def cmd_discover(args) -> int:
+    cat = Catalog.discover()
+    cands = discover_github(args.cve, top=args.top)
+    path = save_candidates(cat, args.cve, cands)
+    cloned = []
+    if args.clone > 0:
+        for it in cands[: args.clone]:
+            try:
+                entry = clone_poc(
+                    cat,
+                    it["full_name"],
+                    url=it.get("clone_url"),
+                    meta={
+                        "cve": args.cve,
+                        "stars": it.get("stars"),
+                        "license": it.get("license"),
+                        "description": it.get("description", ""),
+                    },
+                )
+                cloned.append({"full_name": it["full_name"], "commit": entry["commit"]})
+                if not args.json:
+                    print(f"[cloned] {it['full_name']} @ {entry['commit'][:12]}")
+            except IngestError as exc:
+                cloned.append({"full_name": it["full_name"], "error": str(exc)})
+                if not args.json:
+                    print(f"[skip]   {it['full_name']}: {exc}", file=sys.stderr)
+    if args.json:
+        _emit_json({"cve": args.cve, "candidates_file": str(path), "candidates": cands, "cloned": cloned})
+        return 0
+    print(f"candidates saved: {path.relative_to(cat.root)}  ({len(cands)})")
+    for c in cands:
+        print(f"  {c['stars']:>5}*  {c['full_name']:<48} {c['license']:<9} {c['pushed_at']}  {c['description'][:64]}")
+    return 0
+
+
+# --------------------------------------------------------------------------- clone
+def cmd_clone(args) -> int:
+    cat = Catalog.discover()
+    full_name = args.repo.strip().strip("/")
+    if full_name.startswith("https://github.com/"):
+        full_name = full_name[len("https://github.com/") :]
+    if full_name.endswith(".git"):
+        full_name = full_name[: -len(".git")]
+    if full_name.count("/") != 1:
+        raise IngestError("repo 需要是 owner/name 形式（或 https://github.com/owner/name）")
+    entry = clone_poc(cat, full_name)
+    if args.json:
+        _emit_json(entry)
+    else:
+        print(f"[cloned] {full_name} @ {entry['commit']}  ->  {entry['path']}")
+    return 0
+
+
+# --------------------------------------------------------------------------- scan
+def _scan_targets(cat: Catalog) -> list[tuple[str, dict]]:
+    lock = load_lock(cat)
+    out: list[tuple[str, dict]] = []
+    for key, entry in (lock.get("pocs") or {}).items():
+        out.append((f"poc:{key}", entry))
+    for key, entry in (lock.get("sources") or {}).items():
+        out.append((f"source:{key}", entry))
+    return out
+
+
+def cmd_scan(args) -> int:
+    cat = Catalog.discover()
+    reports = []
+    for label, entry in _scan_targets(cat):
+        rep = scan_tree(cat.root / entry["path"])
+        reports.append(
+            {
+                "label": label,
+                "path": entry["path"],
+                "commit": str(entry.get("commit", ""))[:12],
+                **rep.to_dict(),
+            }
+        )
+    if args.json:
+        _emit_json(reports)
+        return 0
+    if not reports:
+        print("upstream 里还没有已克隆的仓库；先 b2l ingest discover <CVE> --clone N")
+        return 0
+    for r in reports:
+        c = r["counts"]
+        print(
+            f"{r['label']:<48} {r['verdict']:<8} files={r['files_scanned']:<4} "
+            f"high={c['high']} med={c['medium']} low={c['low']} info={c['info']}"
+        )
+        for f in r["findings"]:
+            if f["severity"] in ("high", "medium"):
+                print(f"    [{f['severity']}] {f['rule']} {f['file']}:{f['line']}  {f['excerpt'][:90]}")
+    return 0
+
+
+# --------------------------------------------------------------------------- report
+def build_report(cat: Catalog, cve: str | None = None) -> list[dict]:
+    lock = load_lock(cat)
+    pocs_lock = lock.get("pocs") or {}
+    cands = load_candidates(cat)
+    scanned: dict[str, dict] = {}
+
+    def scan_of(fn: str, path: str) -> dict:
+        if fn not in scanned:
+            scanned[fn] = scan_tree(cat.root / path).to_dict()
+        return scanned[fn]
+
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for cve_id, items in cands.items():
+        if cve and cve_id.lower() != cve.lower():
+            continue
+        for it in items:
+            fn = it["full_name"]
+            seen.add(fn)
+            pinfo = pocs_lock.get(fn)
+            row = {
+                "cve": cve_id,
+                "full_name": fn,
+                "stars": it.get("stars"),
+                "pushed_at": it.get("pushed_at"),
+                "license": it.get("license"),
+                "description": it.get("description", ""),
+                "cloned": bool(pinfo),
+                "commit": (pinfo or {}).get("commit", ""),
+                "verdict": None,
+                "counts": None,
+                "high": [],
+            }
+            if pinfo:
+                info = scan_of(fn, pinfo["path"])
+                row["verdict"] = info["verdict"]
+                row["counts"] = info["counts"]
+                row["high"] = [f"{f['rule']} {f['file']}:{f['line']}" for f in info["findings"] if f["severity"] == "high"][:4]
+            rows.append(row)
+
+    for fn, pinfo in pocs_lock.items():
+        if fn in seen:
+            continue
+        if cve and str(pinfo.get("cve", "")).lower() not in ("", cve.lower()):
+            continue
+        info = scan_of(fn, pinfo["path"])
+        rows.append(
+            {
+                "cve": pinfo.get("cve", "-"),
+                "full_name": fn,
+                "stars": pinfo.get("stars"),
+                "pushed_at": "",
+                "license": pinfo.get("license", "unknown"),
+                "description": pinfo.get("description", ""),
+                "cloned": True,
+                "commit": pinfo.get("commit", ""),
+                "verdict": info["verdict"],
+                "counts": info["counts"],
+                "high": [f"{f['rule']} {f['file']}:{f['line']}" for f in info["findings"] if f["severity"] == "high"][:4],
+            }
+        )
+    rows.sort(key=lambda r: (r["cve"], -(r["stars"] or 0), r["full_name"]))
+    return rows
+
+
+def cmd_report(args) -> int:
+    cat = Catalog.discover()
+    rows = build_report(cat, args.cve)
+    if args.json:
+        _emit_json(rows)
+        return 0
+    if not rows:
+        print("暂无候选。先 b2l ingest discover <CVE> --clone N")
+        return 0
+    current = None
+    for r in rows:
+        if r["cve"] != current:
+            current = r["cve"]
+            print(f"\n== {current} ==")
+        stars = f"{r['stars']}*" if r["stars"] is not None else "-"
+        if r["verdict"]:
+            state = f"{r['verdict']}({r['counts']['high']}H/{r['counts']['medium']}M)"
+        else:
+            state = "candidate"
+        commit = r["commit"][:10] if r["commit"] else "-"
+        print(f"  {stars:>7} {r['full_name']:<50} {str(r['license'] or '-'):<9} {commit:<11} {state}")
+        for h in r["high"][:2]:
+            print(f"            !! {h}")
+    return 0
+
+
+# --------------------------------------------------------------------------- fetch
+def cmd_fetch(args) -> int:
+    cat = Catalog.discover()
+    sources = load_sources(cat)
+    wanted = set(args.ids or [])
+    done, failed = [], []
+    for s in sources:
+        if wanted and s.id not in wanted:
+            continue
+        if s.kind != "git" or not s.url:
+            if wanted:
+                failed.append({"id": s.id, "error": f"kind={s.kind} 暂不支持自动拉取"})
+            continue
+        try:
+            entry = fetch_source(cat, s)
+            done.append({"id": s.id, **entry})
+            if not args.json:
+                print(f"[fetched] {s.id:<18} @ {entry['commit'][:12]}  ->  {entry['path']}")
+        except IngestError as exc:
+            failed.append({"id": s.id, "error": str(exc)})
+            if not args.json:
+                print(f"[failed] {s.id}: {exc}", file=sys.stderr)
+    if args.json:
+        _emit_json({"fetched": done, "failed": failed})
+        return 0 if not failed else 2
+    if not done and not failed:
+        print("没有匹配的 git 源")
+    return 0 if not failed else 2
+
+
+def cmd_ingest(args) -> int:
+    if not getattr(args, "ingest_action", None):
+        args.ingest_parser.print_help()
+        return 0
+    return int(args.ingest_func(args) or 0)
+
+
+def add_parser(sub) -> None:
+    p = sub.add_parser("ingest", help="上游采集：发现 PoC 仓库 / 克隆钉 commit / 静态安全扫描 / 汇总（M2）")
+    s2 = p.add_subparsers(dest="ingest_action")
+
+    ps = s2.add_parser("sources", help="列出 ingest/sources.yaml 中的上游源及锁定 commit")
+    ps.add_argument("--json", action="store_true")
+    ps.set_defaults(ingest_func=cmd_sources)
+
+    pd = s2.add_parser("discover", help="按 CVE 在 GitHub 搜索 PoC 仓库（按 star 排序），可顺手克隆前 N 个")
+    pd.add_argument("cve")
+    pd.add_argument("--top", type=int, default=10)
+    pd.add_argument("--clone", type=int, default=0, dest="clone")
+    pd.add_argument("--json", action="store_true")
+    pd.set_defaults(ingest_func=cmd_discover)
+
+    pc = s2.add_parser("clone", help="克隆/更新 owner/repo 到 upstream/pocs/（钉 commit 进 ingest/lock.json）")
+    pc.add_argument("repo")
+    pc.add_argument("--json", action="store_true")
+    pc.set_defaults(ingest_func=cmd_clone)
+
+    psc = s2.add_parser("scan", help="对已克隆的上游仓库做静态安全扫描")
+    psc.add_argument("--json", action="store_true")
+    psc.set_defaults(ingest_func=cmd_scan)
+
+    pr = s2.add_parser("report", help="汇总候选仓库：star / 许可 / commit / 扫描结论")
+    pr.add_argument("cve", nargs="?")
+    pr.add_argument("--json", action="store_true")
+    pr.set_defaults(ingest_func=cmd_report)
+
+    pf = s2.add_parser("fetch", help="拉取/更新 sources.yaml 中 kind=git 的上游源")
+    pf.add_argument("ids", nargs="*")
+    pf.add_argument("--json", action="store_true")
+    pf.set_defaults(ingest_func=cmd_fetch)
+
+    p.set_defaults(func=cmd_ingest, ingest_parser=p)

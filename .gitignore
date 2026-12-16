@@ -13,5 +13,8 @@ runs/
 ingest/cache/
 upstream/
 
+# recipe 运行产物（如 modphp-oom 的 proof 落盘目录）
+catalog/recipes/**/out/
+
 # 项目内工作数据
 .workbuddy/

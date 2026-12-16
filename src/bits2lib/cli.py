@@ -16,7 +16,9 @@ from . import __version__
 from .catalog import Catalog, CatalogError
 from .embed import EmbedConfig, embed_texts
 from .fingerprint import fingerprint_dir, fingerprint_url
-from .index import _read_meta, build_index, catalog_signature, search
+from .index import _read_meta, build_index, catalog_signature
+from .ingest.cli import add_parser as add_ingest_parser
+from .ingest.fetch import IngestError
 from .lab import compose
 from .new import NewError, new_vuln
 from .runner import RunError, build_plan, execute
@@ -455,6 +457,8 @@ def build_parser() -> argparse.ArgumentParser:
     pt.add_argument("query", nargs="*")
     pt.set_defaults(func=cmd_tui)
 
+    add_ingest_parser(sub)
+
     return p
 
 
@@ -472,7 +476,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     try:
         return int(args.func(args) or 0)
-    except (CatalogError, RunError, NewError) as exc:
+    except (CatalogError, RunError, NewError, IngestError) as exc:
         return _fail(str(exc))
     except KeyboardInterrupt:
         return 130
