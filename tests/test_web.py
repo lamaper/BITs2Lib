@@ -49,9 +49,12 @@ def test_api_search(web_base):
 
 def test_api_search_filters(web_base):
     data = json.loads(_get(web_base + "/api/search?goal=auth_bypass")[2])
-    assert [r["id"] for r in data["results"]] == ["CVE-2025-29927"]
+    ids = [r["id"] for r in data["results"]]
+    assert "CVE-2025-29927" in ids and {"CVE-2026-41940", "CVE-2026-33032"} <= set(ids)
+    assert all(r["goal"] == "auth_bypass" for r in data["results"])
     data = json.loads(_get(web_base + "/api/search?auth=none&oob=none&cls=rce")[2])
-    assert {r["id"] for r in data["results"]} == {"CVE-2025-55182", "CVE-2026-109618", "CVE-2026-109619"}
+    assert {"CVE-2025-55182", "CVE-2026-109618", "CVE-2026-109619"} <= {r["id"] for r in data["results"]}
+    assert all(r["cls"].startswith("rce") for r in data["results"])
 
 
 def test_api_search_chinese(web_base):

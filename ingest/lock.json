@@ -129,6 +129,546 @@
       "stars": 94,
       "license": "unknown",
       "description": "NextSploit is a command-line tool designed to detect and exploit CVE-2025-29927, a security flaw in Next.js"
+    },
+    "theori-io/copy-fail-CVE-2026-31431": {
+      "url": "https://github.com/theori-io/copy-fail-CVE-2026-31431.git",
+      "commit": "09e97bd8f1aa3868b720a7a12a60b1c365798e06",
+      "path": "upstream/pocs/theori-io__copy-fail-CVE-2026-31431",
+      "fetched_at": "2026-12-16T17:14:24+0800",
+      "cve": "CVE-2026-31431",
+      "stars": 4089,
+      "license": "unknown",
+      "description": "Copy Fail (CVE-2026-31431): 9-year-old Linux kernel LPE found by Theori's Xint Code"
+    },
+    "rootsecdev/cve_2026_31431": {
+      "url": "https://github.com/rootsecdev/cve_2026_31431.git",
+      "commit": "f288952034d0d1b21c035d178c7a485dcf6a3618",
+      "path": "upstream/pocs/rootsecdev__cve_2026_31431",
+      "fetched_at": "2026-12-16T17:14:27+0800",
+      "cve": "CVE-2026-31431",
+      "stars": 574,
+      "license": "unknown",
+      "description": "Exploit POC for CVE_2026_31431"
+    },
+    "tgies/copy-fail-c": {
+      "url": "https://github.com/tgies/copy-fail-c.git",
+      "commit": "2361d859962ff6433ee171dbe20af73735111db1",
+      "path": "upstream/pocs/tgies__copy-fail-c",
+      "fetched_at": "2026-12-16T17:14:31+0800",
+      "cve": "CVE-2026-31431",
+      "stars": 449,
+      "license": "unknown",
+      "description": "Cross-platform C port of the Copy Fail Linux LPE (CVE-2026-31431). Disclosed 2026-04-29 by Theori / Xint."
+    },
+    "LSPosed/LSPromise": {
+      "url": "https://github.com/LSPosed/LSPromise.git",
+      "commit": "0258165d91aa72451dcd8406934ba3fc34f52c14",
+      "path": "upstream/pocs/LSPosed__LSPromise",
+      "fetched_at": "2026-12-16T17:14:42+0800",
+      "cve": "CVE-2026-43284",
+      "stars": 583,
+      "license": "unknown",
+      "description": "Android complete exploit chain that enables privilege escalation from a local untrusted app to root/kernel, combination of CVE-2026-49881 and CVE-2026-43284"
+    },
+    "ankitrawatgit/DirtyFrag-Android-Root-Jailbreak": {
+      "url": "https://github.com/ankitrawatgit/DirtyFrag-Android-Root-Jailbreak.git",
+      "commit": "7049e0005cf7452510b5324344a981c4e3a51cc3",
+      "path": "upstream/pocs/ankitrawatgit__DirtyFrag-Android-Root-Jailbreak",
+      "fetched_at": "2026-12-16T17:14:46+0800",
+      "cve": "CVE-2026-43284",
+      "stars": 92,
+      "license": "unknown",
+      "description": "DirtyFrag Android Root is an Android app and helper module chain based on DirtyFrag (CVE-2026-43284). Tested on iQOO Z9 5G."
+    },
+    "combeng6th/DirtyInit": {
+      "url": "https://github.com/combeng6th/DirtyInit.git",
+      "commit": "0b00e38ae18842910a79c4156ee9bda07b8abaf5",
+      "path": "upstream/pocs/combeng6th__DirtyInit",
+      "fetched_at": "2026-12-16T17:14:50+0800",
+      "cve": "CVE-2026-43284",
+      "stars": 83,
+      "license": "unknown",
+      "description": "One-touch, universal root for Samsung devices as u:r:init:s0"
+    },
+    "achrafzaryouh/CVE-2026-46300": {
+      "url": "https://github.com/achrafzaryouh/CVE-2026-46300.git",
+      "commit": "da1d3e913703b8aa8ff5fc41e9538d9b72728986",
+      "path": "upstream/pocs/achrafzaryouh__CVE-2026-46300",
+      "fetched_at": "2026-12-16T17:14:56+0800",
+      "cve": "CVE-2026-46300",
+      "stars": 16,
+      "license": "unknown",
+      "description": "CVE-2026-46300"
+    },
+    "infiniroot/ansible-mitigate-copyfail-dirtyfrag": {
+      "url": "https://github.com/infiniroot/ansible-mitigate-copyfail-dirtyfrag.git",
+      "commit": "c896bef23564982e99d41816554b3f35354d854d",
+      "path": "upstream/pocs/infiniroot__ansible-mitigate-copyfail-dirtyfrag",
+      "fetched_at": "2026-12-16T17:14:59+0800",
+      "cve": "CVE-2026-46300",
+      "stars": 6,
+      "license": "unknown",
+      "description": "Simple Ansible Playbook to mitigate against CopyFail (CVE-2026-31431) and DirtyFrag (CVE-2026-43284) vulnerabilities."
+    },
+    "MadExploits/CVE-2026-46300": {
+      "url": "https://github.com/MadExploits/CVE-2026-46300.git",
+      "commit": "d00116291e576dc150127712a9869d3df9173564",
+      "path": "upstream/pocs/MadExploits__CVE-2026-46300",
+      "fetched_at": "2026-12-16T17:15:02+0800",
+      "cve": "CVE-2026-46300",
+      "stars": 4,
+      "license": "unknown",
+      "description": "CVE-2026-43284 - CVE-2026-43500 - CVE-2026-46300 Variant of dirtyfrag exploit"
+    },
+    "Markakd/Container_escape": {
+      "url": "https://github.com/Markakd/Container_escape.git",
+      "commit": "271a3e88aa47f8e9a3024ccb8d6acc34882e48cf",
+      "path": "upstream/pocs/Markakd__Container_escape",
+      "fetched_at": "2026-12-16T17:15:08+0800",
+      "cve": "CVE-2026-80521",
+      "stars": 53,
+      "license": "unknown",
+      "description": "container escape POCs for CVE-2026-80521 and CVE-2026-52910"
+    },
+    "rifkyards/Container_escape-CVE-2026-80521-CVE-2026-52910": {
+      "url": "https://github.com/rifkyards/Container_escape-CVE-2026-80521-CVE-2026-52910.git",
+      "commit": "271a3e88aa47f8e9a3024ccb8d6acc34882e48cf",
+      "path": "upstream/pocs/rifkyards__Container_escape-CVE-2026-80521-CVE-2026-52910",
+      "fetched_at": "2026-12-16T17:15:12+0800",
+      "cve": "CVE-2026-80521",
+      "stars": 0,
+      "license": "unknown",
+      "description": "container escape POCs for CVE-2026-80521 and CVE-2026-52910"
+    },
+    "PeronGH/CVE-2026-99999": {
+      "url": "https://github.com/PeronGH/CVE-2026-99999.git",
+      "commit": "b9ebe258f01036c55c5f3722de950bb978b31856",
+      "path": "upstream/pocs/PeronGH__CVE-2026-99999",
+      "fetched_at": "2026-12-16T17:15:18+0800",
+      "cve": "CVE-2026-99999",
+      "stars": 22,
+      "license": "unknown",
+      "description": "PoC for CVE-2026-99999 (PwnEscape) on a prepared TAP."
+    },
+    "01luyicheng/CVE-2026-99999": {
+      "url": "https://github.com/01luyicheng/CVE-2026-99999.git",
+      "commit": "ff6ab4bf0e7c002833655ddec27245fadf3d5cb4",
+      "path": "upstream/pocs/01luyicheng__CVE-2026-99999",
+      "fetched_at": "2026-12-16T17:15:22+0800",
+      "cve": "CVE-2026-99999",
+      "stars": 5,
+      "license": "unknown",
+      "description": "CVE-2026-99999 PwnEscape PoC - Linux kernel IPv4 csum_start validation bug guest-to-host memory leak (CVSS 9.3)"
+    },
+    "Quaerendir/cve-2026-99999-audit": {
+      "url": "https://github.com/Quaerendir/cve-2026-99999-audit.git",
+      "commit": "67897a0a0ebebd87c0cfb13295124dbc40051c3d",
+      "path": "upstream/pocs/Quaerendir__cve-2026-99999-audit",
+      "fetched_at": "2026-12-16T17:15:25+0800",
+      "cve": "CVE-2026-99999",
+      "stars": 3,
+      "license": "MIT",
+      "description": "cve-2026-99999-audit script (PwnEscape)"
+    },
+    "ynsmroztas/cPanelSniper": {
+      "url": "https://github.com/ynsmroztas/cPanelSniper.git",
+      "commit": "41bc0de369e8c717b3f5cba95d59e3419d454580",
+      "path": "upstream/pocs/ynsmroztas__cPanelSniper",
+      "fetched_at": "2026-12-16T17:15:33+0800",
+      "cve": "CVE-2026-41940",
+      "stars": 513,
+      "license": "unknown",
+      "description": "CVE-2026-41940 — cPanel & WHM Authentication Bypass via Session-File CRLF Injection"
+    },
+    "assetnote/cpanel2shell-scanner": {
+      "url": "https://github.com/assetnote/cpanel2shell-scanner.git",
+      "commit": "662c91d522715a284d50c9a7b6ad6681ce5717e6",
+      "path": "upstream/pocs/assetnote__cpanel2shell-scanner",
+      "fetched_at": "2026-12-16T17:15:38+0800",
+      "cve": "CVE-2026-41940",
+      "stars": 93,
+      "license": "unknown",
+      "description": "High fidelity scanner for CVE-2026-41940 (cPanel & WHM authentication bypass)"
+    },
+    "XsanFlip/poc-cpanel-cve-2026-41940": {
+      "url": "https://github.com/XsanFlip/poc-cpanel-cve-2026-41940.git",
+      "commit": "076eed70d110445b707d7a90e3b9b967103771ad",
+      "path": "upstream/pocs/XsanFlip__poc-cpanel-cve-2026-41940",
+      "fetched_at": "2026-12-16T17:15:41+0800",
+      "cve": "CVE-2026-41940",
+      "stars": 63,
+      "license": "unknown",
+      "description": ""
+    },
+    "striga-ai/CVE-2026-34486": {
+      "url": "https://github.com/striga-ai/CVE-2026-34486.git",
+      "commit": "b4bb4415bc61ee51d92847a2cbbeaef9ff13a76b",
+      "path": "upstream/pocs/striga-ai__CVE-2026-34486",
+      "fetched_at": "2026-12-16T17:15:47+0800",
+      "cve": "CVE-2026-34486",
+      "stars": 69,
+      "license": "unknown",
+      "description": "EncryptInterceptor fail-open bypass in Apache Tomcat Tribes clustering leading to unauthenticated RCE via Java deserialization."
+    },
+    "AirSkye/CVE-2026-34486-poc": {
+      "url": "https://github.com/AirSkye/CVE-2026-34486-poc.git",
+      "commit": "cf42ceca74bea348640ca22450fa297c457ee81c",
+      "path": "upstream/pocs/AirSkye__CVE-2026-34486-poc",
+      "fetched_at": "2026-12-16T17:15:50+0800",
+      "cve": "CVE-2026-34486",
+      "stars": 12,
+      "license": "unknown",
+      "description": "CVE-2026-34486 Apache Tomcat EncryptInterceptor 绕过漏洞复现（使用GLM5.1复现完成）"
+    },
+    "404-src/CVE-2026-34486": {
+      "url": "https://github.com/404-src/CVE-2026-34486.git",
+      "commit": "1d853b1e8cce73d41e1fddd4290b69c5ff419d60",
+      "path": "upstream/pocs/404-src__CVE-2026-34486",
+      "fetched_at": "2026-12-16T17:15:54+0800",
+      "cve": "CVE-2026-34486",
+      "stars": 9,
+      "license": "unknown",
+      "description": "Apache Tomcat EncryptInterceptor Bypass → Unauthenticated RCE (CVE-2026-34486)"
+    },
+    "Catherines77/ActiveMQ-EXPtools": {
+      "url": "https://github.com/Catherines77/ActiveMQ-EXPtools.git",
+      "commit": "2b03cf05c437fcab306955ca922cf4a992dce8cc",
+      "path": "upstream/pocs/Catherines77__ActiveMQ-EXPtools",
+      "fetched_at": "2026-12-16T17:16:01+0800",
+      "cve": "CVE-2026-34197",
+      "stars": 86,
+      "license": "unknown",
+      "description": "Apache ActiveMQ漏洞综合利用工具(CVE-2015-5254，CVE-2016-3088，CVE-2022-41678，CVE-2023-46604，CVE-2024-32114，CVE-2026-34197，CVE-2026-40466， CVE-2026-42588)"
+    },
+    "dinosn/apache-activemq-rce-research": {
+      "url": "https://github.com/dinosn/apache-activemq-rce-research.git",
+      "commit": "4408b39c87c60fe7ad1b4a61200a95ace0f2dfcf",
+      "path": "upstream/pocs/dinosn__apache-activemq-rce-research",
+      "fetched_at": "2026-12-16T17:16:05+0800",
+      "cve": "CVE-2026-34197",
+      "stars": 9,
+      "license": "unknown",
+      "description": "Apache ActiveMQ Classic RCE research: CVE-2026-34197 / CVE-2026-42588 bypass chain + hardened-6.2.6 audit findings + Crowdfense comparison"
+    },
+    "dinosn/CVE-2026-34197": {
+      "url": "https://github.com/dinosn/CVE-2026-34197.git",
+      "commit": "7d7de86f035b3d6456ba6d7abaed749b90a90b8e",
+      "path": "upstream/pocs/dinosn__CVE-2026-34197",
+      "fetched_at": "2026-12-16T17:16:08+0800",
+      "cve": "CVE-2026-34197",
+      "stars": 8,
+      "license": "unknown",
+      "description": "CVE-2026-34197 activemq PoC"
+    },
+    "keraattin/CVE-2026-33032": {
+      "url": "https://github.com/keraattin/CVE-2026-33032.git",
+      "commit": "c7083b3acb6c5a055e647a869cba9e6bf91dd789",
+      "path": "upstream/pocs/keraattin__CVE-2026-33032",
+      "fetched_at": "2026-12-16T17:17:20+0800",
+      "cve": "CVE-2026-33032",
+      "stars": 5,
+      "license": "unknown",
+      "description": "One missing function call on the route registration was enough to turn the MCP interface into an unauthenticated RCE gateway."
+    },
+    "Twinson333/cve-2026-33032-scanner": {
+      "url": "https://github.com/Twinson333/cve-2026-33032-scanner.git",
+      "commit": "ee8e16b68c014c4cd649f0efd60cd94c4f4e503e",
+      "path": "upstream/pocs/Twinson333__cve-2026-33032-scanner",
+      "fetched_at": "2026-12-16T17:17:23+0800",
+      "cve": "CVE-2026-33032",
+      "stars": 3,
+      "license": "unknown",
+      "description": "Non-destructive vulnerability scanner for Nginx-UI MCP Endpoint Authentication Bypass (CVE-2026-33032)"
+    },
+    "Shreda/CVE-2026-33032-nginx-ui-vuln-lab": {
+      "url": "https://github.com/Shreda/CVE-2026-33032-nginx-ui-vuln-lab.git",
+      "commit": "a566387ee5a5a974426de23e67649619eb83a337",
+      "path": "upstream/pocs/Shreda__CVE-2026-33032-nginx-ui-vuln-lab",
+      "fetched_at": "2026-12-16T17:17:26+0800",
+      "cve": "CVE-2026-33032",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Docker Compose setup to demonstrate the nginx-ui missing authentication vulnerability"
+    },
+    "Firebasky/CVE-2026-39363": {
+      "url": "https://github.com/Firebasky/CVE-2026-39363.git",
+      "commit": "3ede83efd0b0232f14ebe022503ae7ccebc57898",
+      "path": "upstream/pocs/Firebasky__CVE-2026-39363",
+      "fetched_at": "2026-12-16T17:17:33+0800",
+      "cve": "CVE-2026-39363",
+      "stars": 7,
+      "license": "unknown",
+      "description": "CVE-2026-39363 AI  analysis"
+    },
+    "f4s1on/CVE-2026-39363": {
+      "url": "https://github.com/f4s1on/CVE-2026-39363.git",
+      "commit": "4007b2cc01f9afec91c99469e9ab3c9c38d785a4",
+      "path": "upstream/pocs/f4s1on__CVE-2026-39363",
+      "fetched_at": "2026-12-16T17:17:35+0800",
+      "cve": "CVE-2026-39363",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-39363批量检测"
+    },
+    "sunynov/CVE-2026-39363": {
+      "url": "https://github.com/sunynov/CVE-2026-39363.git",
+      "commit": "cd1095f6763754fea86dfbb5149ba9ec1cf565ef",
+      "path": "upstream/pocs/sunynov__CVE-2026-39363",
+      "fetched_at": "2026-12-16T17:17:38+0800",
+      "cve": "CVE-2026-39363",
+      "stars": 0,
+      "license": "unknown",
+      "description": "方便实用的CVE-2026-39363利用工具"
+    },
+    "oscerd/CVE-2026-33453": {
+      "url": "https://github.com/oscerd/CVE-2026-33453.git",
+      "commit": "60c281d2879ceae7eafc308f3b944a51a5e7a8dd",
+      "path": "upstream/pocs/oscerd__CVE-2026-33453",
+      "fetched_at": "2026-12-16T17:17:44+0800",
+      "cve": "CVE-2026-33453",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Reproducer for CVE-2026-33453: Apache Camel camel-coap header injection to RCE via camel-exec"
+    },
+    "dinosn/CVE-2026-33453": {
+      "url": "https://github.com/dinosn/CVE-2026-33453.git",
+      "commit": "36ee55879f21aa69cff14fdea8f184792e104c30",
+      "path": "upstream/pocs/dinosn__CVE-2026-33453",
+      "fetched_at": "2026-12-16T17:17:49+0800",
+      "cve": "CVE-2026-33453",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Apache Camel 4.18.0 — CVE Security Assessment: 3 critical vulnerabilities with working PoC exploits (CVE-2026-33453, CVE-2026-40473, CVE-2026-40858)"
+    },
+    "achrafzaryouh/CVE-2026-45829": {
+      "url": "https://github.com/achrafzaryouh/CVE-2026-45829.git",
+      "commit": "878ae95d58a60793f350cdb085ce30d44df1c105",
+      "path": "upstream/pocs/achrafzaryouh__CVE-2026-45829",
+      "fetched_at": "2026-12-16T17:17:54+0800",
+      "cve": "CVE-2026-45829",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-45829"
+    },
+    "fevar54/FULL-ANALYSIS---CVE-2026-45829-ChromaDB-": {
+      "url": "https://github.com/fevar54/FULL-ANALYSIS---CVE-2026-45829-ChromaDB-.git",
+      "commit": "87e747737f51eb4948e591cd598dac350b9395d3",
+      "path": "upstream/pocs/fevar54__FULL-ANALYSIS---CVE-2026-45829-ChromaDB-",
+      "fetched_at": "2026-12-16T17:17:58+0800",
+      "cve": "CVE-2026-45829",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Analisis completo y PoC de CVE-2026-45829 en ChromaDB."
+    },
+    "ridhinva/litellm-sqli-scanner": {
+      "url": "https://github.com/ridhinva/litellm-sqli-scanner.git",
+      "commit": "3ada363331e9947c13c6937121583a4414befd3f",
+      "path": "upstream/pocs/ridhinva__litellm-sqli-scanner",
+      "fetched_at": "2026-12-16T17:18:09+0800",
+      "cve": "CVE-2026-42208",
+      "stars": 1,
+      "license": "MIT",
+      "description": "Scanner: CVE-2026-42208 LiteLLM SQL Injection — Python scanner for BerriAI LiteLLM proxy instances"
+    },
+    "achrafzaryouh/CVE-2026-42208": {
+      "url": "https://github.com/achrafzaryouh/CVE-2026-42208.git",
+      "commit": "bc390900138139035e4aea110b107b0b5c8b1958",
+      "path": "upstream/pocs/achrafzaryouh__CVE-2026-42208",
+      "fetched_at": "2026-12-16T17:18:12+0800",
+      "cve": "CVE-2026-42208",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-40487"
+    },
+    "imjdl/CVE-2026-42208_lab": {
+      "url": "https://github.com/imjdl/CVE-2026-42208_lab.git",
+      "commit": "1cd205bf8c76b9b6906481bdd0cac5608cb2fdac",
+      "path": "upstream/pocs/imjdl__CVE-2026-42208_lab",
+      "fetched_at": "2026-12-16T17:18:16+0800",
+      "cve": "CVE-2026-42208",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-42208 lab"
+    },
+    "0xABCD01/CVE-2026-41089": {
+      "url": "https://github.com/0xABCD01/CVE-2026-41089.git",
+      "commit": "515e19f375a4ceeec0d7470ab3bae763162b2434",
+      "path": "upstream/pocs/0xABCD01__CVE-2026-41089",
+      "fetched_at": "2026-12-16T17:18:22+0800",
+      "cve": "CVE-2026-41089",
+      "stars": 236,
+      "license": "MIT",
+      "description": "Netlogon and CLDAP vulnerability research with a proof of concept."
+    },
+    "ADScanPro/CVE-2026-41089-LongLogon": {
+      "url": "https://github.com/ADScanPro/CVE-2026-41089-LongLogon.git",
+      "commit": "5c0b86fb957e387c9c3c3f6d56f7d8ee35e159c2",
+      "path": "upstream/pocs/ADScanPro__CVE-2026-41089-LongLogon",
+      "fetched_at": "2026-12-16T17:18:26+0800",
+      "cve": "CVE-2026-41089",
+      "stars": 17,
+      "license": "MIT",
+      "description": "CVE-2026-41089 checker: unauthenticated, non-destructive detection for the Netlogon CLDAP stack buffer overflow (CVSS 9.8). Reports whether a domain controller's domain is long enough to crash, without sending the overflow. The binary-verified analysis the public PoCs got wrong."
+    },
+    "achrafzaryouh/CVE-2026-41089": {
+      "url": "https://github.com/achrafzaryouh/CVE-2026-41089.git",
+      "commit": "adbfc4be928d3be3a67fd7388559ead7658cdb9c",
+      "path": "upstream/pocs/achrafzaryouh__CVE-2026-41089",
+      "fetched_at": "2026-12-16T17:18:29+0800",
+      "cve": "CVE-2026-41089",
+      "stars": 10,
+      "license": "unknown",
+      "description": "CVE-2026-41089"
+    },
+    "dinosn/CVE-2026-42779": {
+      "url": "https://github.com/dinosn/CVE-2026-42779.git",
+      "commit": "dc19e5955192d0dd4ff3fe13cf0690a1d32abfcf",
+      "path": "upstream/pocs/dinosn__CVE-2026-42779",
+      "fetched_at": "2026-12-16T17:19:42+0800",
+      "cve": "CVE-2026-42779",
+      "stars": 11,
+      "license": "unknown",
+      "description": "CVE-2026-42779: Apache MINA AbstractIoBuffer.resolveClass() deserialization filter bypass to RCE (CVSS 9.8)"
+    },
+    "cipherspy/CVE-2026-42945-POC": {
+      "url": "https://github.com/cipherspy/CVE-2026-42945-POC.git",
+      "commit": "41fdbad4adacb81e1623e57ac11797fdfbbfd9f6",
+      "path": "upstream/pocs/cipherspy__CVE-2026-42945-POC",
+      "fetched_at": "2026-12-16T17:19:49+0800",
+      "cve": "CVE-2026-42945",
+      "stars": 68,
+      "license": "unknown",
+      "description": "exploit for CVE-2026-42945"
+    },
+    "MateusVerass/nGixshell": {
+      "url": "https://github.com/MateusVerass/nGixshell.git",
+      "commit": "7ed5e1ca11a738ef6e53ce4182493028bb72f915",
+      "path": "upstream/pocs/MateusVerass__nGixshell",
+      "fetched_at": "2026-12-16T17:19:52+0800",
+      "cve": "CVE-2026-42945",
+      "stars": 38,
+      "license": "unknown",
+      "description": "nginx CVE scanner + RCE exploit framework (CVE-2026-42945 + 16 others)"
+    },
+    "k0nnect/cve-2026-21440-writeup-poc": {
+      "url": "https://github.com/k0nnect/cve-2026-21440-writeup-poc.git",
+      "commit": "9b377c9ee7a9465af82563e728bcf8b9e6763f33",
+      "path": "upstream/pocs/k0nnect__cve-2026-21440-writeup-poc",
+      "fetched_at": "2026-12-16T17:19:58+0800",
+      "cve": "CVE-2026-21440",
+      "stars": 4,
+      "license": "MIT",
+      "description": "poc and writeup for cve-2026-21440: a critical path traversal vulnerability in @adonisjs/bodyparser allowing arbitrary file writing"
+    },
+    "you-ssef9/CVE-2026-21440": {
+      "url": "https://github.com/you-ssef9/CVE-2026-21440.git",
+      "commit": "7992935bc756a31e8421eb8719cd91a802b54221",
+      "path": "upstream/pocs/you-ssef9__CVE-2026-21440",
+      "fetched_at": "2026-12-16T17:20:01+0800",
+      "cve": "CVE-2026-21440",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Advanced detection-only PoC for CVE-2026-21440 affecting AdonisJS BodyParser. No exploitation included."
+    },
+    "WismanSec/sharepoint-2026-poc": {
+      "url": "https://github.com/WismanSec/sharepoint-2026-poc.git",
+      "commit": "2bbdd4638554dddc49a40c846c2a3a671f2c78eb",
+      "path": "upstream/pocs/WismanSec__sharepoint-2026-poc",
+      "fetched_at": "2026-12-16T17:20:08+0800",
+      "cve": "CVE-2026-45659",
+      "stars": 4,
+      "license": "MIT",
+      "description": "PoC, IOCs, and detection logic for the SharePoint /_trust WS-Federation BinaryFormatter deserialization chain. Lab reconstruction covering unauthenticated RCE, in-process machine key theft, and the artifacts each variant leaves behind. SharePoint 2016, 2019, and Subscription Edition. CVE-2026-50522, CVE-2026-45659, CVE-2026-56164, CVE-2026-58644."
+    },
+    "HORKimhab/CVE-2026-45659": {
+      "url": "https://github.com/HORKimhab/CVE-2026-45659.git",
+      "commit": "6fea1b6441285abe425b0db173c133cc60c6900f",
+      "path": "upstream/pocs/HORKimhab__CVE-2026-45659",
+      "fetched_at": "2026-12-16T17:20:12+0800",
+      "cve": "CVE-2026-45659",
+      "stars": 1,
+      "license": "unknown",
+      "description": "CVE-2026-45659"
+    },
+    "imbas007/CVE-2026-48282": {
+      "url": "https://github.com/imbas007/CVE-2026-48282.git",
+      "commit": "49dea0f38eb507fcaafddf9328f5fc3cd788857a",
+      "path": "upstream/pocs/imbas007__CVE-2026-48282",
+      "fetched_at": "2026-12-16T17:20:17+0800",
+      "cve": "CVE-2026-48282",
+      "stars": 24,
+      "license": "unknown",
+      "description": ""
+    },
+    "arpit-bansal15/cve-2026-48282-pentest-lab": {
+      "url": "https://github.com/arpit-bansal15/cve-2026-48282-pentest-lab.git",
+      "commit": "eca47c5bfeb04e8df5e3b6db84c464adb92f576e",
+      "path": "upstream/pocs/arpit-bansal15__cve-2026-48282-pentest-lab",
+      "fetched_at": "2026-12-16T17:20:21+0800",
+      "cve": "CVE-2026-48282",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "evenomn/CVE-2026-133968": {
+      "url": "https://github.com/evenomn/CVE-2026-133968.git",
+      "commit": "ecf2bb8c937e2f7bca15a42974652d5080588c22",
+      "path": "upstream/pocs/evenomn__CVE-2026-133968",
+      "fetched_at": "2026-12-16T17:20:28+0800",
+      "cve": "CVE-2026-133968",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-133968 PoC 与原理分析：MONAI Label（≤ 0.8.5）未认证路径遍历，经 PUT /datastore/image 实现任意文件写入并以服务权限执行命令，0.8.6 修复。"
+    },
+    "cveForge/CVE-2026-133968": {
+      "url": "https://github.com/cveForge/CVE-2026-133968.git",
+      "commit": "f75a5bb053c96c0cb2b78518799acd3907475f18",
+      "path": "upstream/pocs/cveForge__CVE-2026-133968",
+      "fetched_at": "2026-12-16T17:20:32+0800",
+      "cve": "CVE-2026-133968",
+      "stars": 0,
+      "license": "MIT",
+      "description": "MONAI Label Path Traversal to RCE"
+    },
+    "chu0119/vc-strike": {
+      "url": "https://github.com/chu0119/vc-strike.git",
+      "commit": "8704f8a55b4e994566f0de22681f039cd688ffe9",
+      "path": "upstream/pocs/chu0119__vc-strike",
+      "fetched_at": "2026-12-16T17:20:38+0800",
+      "cve": "CVE-2026-59310",
+      "stars": 53,
+      "license": "unknown",
+      "description": "VC-Strike — VMware vCenter CVE-2026-59310 (unauth root RCE) & CVE-2026-59309 (SRP auth bypass) authorized pentest suite. GUI+CLI, multi-session C2, stdlib-only. 授权测试专用"
+    },
+    "zgsfsec/CVE-2026-59310-POC": {
+      "url": "https://github.com/zgsfsec/CVE-2026-59310-POC.git",
+      "commit": "7b8a7a574b124adaae25c3bca8d1ed616eed51c2",
+      "path": "upstream/pocs/zgsfsec__CVE-2026-59310-POC",
+      "fetched_at": "2026-12-16T17:20:42+0800",
+      "cve": "CVE-2026-59310",
+      "stars": 11,
+      "license": "unknown",
+      "description": "CVE-2026-59310-POC 仅用于自测，请勿用于攻击"
+    },
+    "BishopFox/CVE-2026-93616-check": {
+      "url": "https://github.com/BishopFox/CVE-2026-93616-check.git",
+      "commit": "6a474a6def88c37820e6e17b0f41a406498e2190",
+      "path": "upstream/pocs/BishopFox__CVE-2026-93616-check",
+      "fetched_at": "2026-12-16T17:20:48+0800",
+      "cve": "CVE-2026-93616",
+      "stars": 1,
+      "license": "MIT",
+      "description": "Safely detect Check Point CPM RCE CVE-2026-93616"
+    },
+    "WadesWeaponShed/CVE-2026-93616_Checks": {
+      "url": "https://github.com/WadesWeaponShed/CVE-2026-93616_Checks.git",
+      "commit": "21a364ed0e9af9e559a6ae1724708e9f2daf8add",
+      "path": "upstream/pocs/WadesWeaponShed__CVE-2026-93616_Checks",
+      "fetched_at": "2026-12-16T17:20:51+0800",
+      "cve": "CVE-2026-93616",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Simple Checks to look for indicators of compromise"
     }
   }
 }

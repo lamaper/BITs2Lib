@@ -52,6 +52,7 @@ def doc_text(rec: VulnRecord) -> str:
         " ".join(a.product for a in rec.affects),
         " ".join(rec.precondition.need),
         " ".join(f"{ref.dir_name} {ref.summary}" for ref in rec.recipes),
+        " ".join(f"{p.repo} {p.entry or ''} {p.note}" for p in rec.pocs),
         rec.notes[:4000],
     ]
     return "\n".join(p for p in parts if p)
@@ -112,6 +113,7 @@ def build_index(
                 "aliases": r.aliases,
                 "recipes": [ref.dir_name for ref in r.recipes],
                 "verified": verified,
+                "poc_count": len(r.pocs),
             }
             con.execute("INSERT OR REPLACE INTO docs(id, meta) VALUES (?,?)", (r.id, json.dumps(meta, ensure_ascii=False)))
             text = doc_text(r)
@@ -271,6 +273,7 @@ def search(
                 "tags": meta.get("tags", []),
                 "recipes": meta.get("recipes", []),
                 "verified": meta.get("verified", {}),
+                "poc_count": meta.get("poc_count", 0),
                 "matched": matched,
             }
         )

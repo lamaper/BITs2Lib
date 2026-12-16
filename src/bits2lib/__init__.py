@@ -1,3 +1,3 @@
 """BITs2Lib — CTF n-day knowledge base and executable recipe library."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

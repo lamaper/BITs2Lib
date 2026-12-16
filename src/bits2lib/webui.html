@@ -129,6 +129,7 @@ ul.need li::before{content:"";position:absolute;left:2px;top:7px;width:5px;heigh
 .recipe-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .recipe-name{font:600 13px var(--mono)}
 .recipe-sum{font-size:12.5px;color:var(--muted);margin:4px 0 7px}
+.recipe a{font:12px/1.6 var(--mono);word-break:break-all}
 .cmd{display:flex;align-items:stretch;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;background:var(--panel)}
 .cmd code{flex:1;padding:7px 9px;font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all}
 .cmd .copy{border:0;border-left:1px solid var(--line-2);background:transparent;padding:0 10px;font:11.5px var(--mono);color:var(--muted);flex-shrink:0}
@@ -302,6 +303,7 @@ kbd{font:10.5px var(--mono);border:1px solid var(--line-2);border-bottom-width:2
     tags.slice(0, 4).forEach(t => meta.append(h("span", "tag", t)));
     if (tags.length > 4) meta.append(h("span", "tag", "+" + (tags.length - 4)));
     (r.recipes || []).forEach(n => meta.append(recipeChip(n, !!(r.verified && r.verified[n]))));
+    if (r.poc_count) meta.append(h("span", "tag", "poc×" + r.poc_count));
     it.append(meta);
     it.addEventListener("click", () => select(r.id, { scroll: window.matchMedia("(max-width:980px)").matches }));
     return it;
@@ -436,8 +438,35 @@ kbd{font:10.5px var(--mono);border:1px solid var(--line-2);border-bottom-width:2
       }
       bR.append(card);
     });
-    if (!(data.recipes || []).length) bR.append(h("div", "empty-inline", "暂无 recipe"));
+    if (!(data.recipes || []).length) bR.append(h("div", "empty-inline", "暂无已整理的 recipe"));
     d.append(bR);
+
+    if ((v.pocs || []).length) {
+      const bp = block("上游 PoC 收藏 · " + v.pocs.length + " 个变体");
+      v.pocs.forEach(p => {
+        const row = h("div", "recipe");
+        const rh = h("div", "recipe-head");
+        rh.append(h("span", "recipe-name", p.repo));
+        if (p.verdict) rh.append(h("span", "badge plain " + (p.verdict === "clean" ? "ok" : "warn"), p.verdict));
+        if (p.stars != null) rh.append(h("span", "tag", p.stars + "*"));
+        if (p.license && p.license !== "unknown") rh.append(h("span", "tag", p.license));
+        row.append(rh);
+        const metaLine = [];
+        if (p.commit) metaLine.push("commit: " + p.commit.slice(0, 12));
+        if (p.entry) metaLine.push("entry: " + p.entry);
+        if (metaLine.length) row.append(h("div", "vars-line", metaLine.join("   ")));
+        if (p.note) row.append(h("div", "recipe-sum", p.note));
+        const m = p.url ? /^https?:\/\/\S+/.exec(p.url) : null;
+        if (m) {
+          const a = h("a", null, p.url);
+          a.href = m[0];
+          if (!SNAP) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          row.append(a);
+        }
+        bp.append(row);
+      });
+      d.append(bp);
+    }
 
     if (v.notes && v.notes.trim()) {
       const b = block("笔记 · CTF 变体与踩坑");

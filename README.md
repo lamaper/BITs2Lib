@@ -82,6 +82,7 @@ index/  runs/                       # 生成物（gitignore）
 | `fingerprint.headers` / `.body` / `.deps` | 确定性指纹：header 子串（空值=仅检查存在）、body 子串、依赖包名 + 版本区间 |
 | `precondition` | `auth`（none/user/admin）、`oob`（none/dns/http/any）、`need`（人话前置条件列表） |
 | `recipes` | `dir`（相对 `catalog/`）、`name`、`summary` |
+| `pocs` | 上游收藏的原始 PoC 变体（已克隆、钉 `commit`、`entry` 入口猜测、`verdict` 静态扫描结论、`stars`、`license`、`note`）；一个 CVE 可挂多个 exp，尚未整理成 recipe |
 | `notes` | CTF 变体与踩坑（中文可被 FTS 命中） |
 | `references` / `provenance` | 出处链接、来源与许可备注 |
 
@@ -159,6 +160,18 @@ b2l ingest report                                       # 一页看清每个 CVE
 - 扫描 verdict：`blocked`（有 high：禁止在宿主机运行，只能人工审阅其源码）/ `review`（有 medium：需人过目）/ `clean`。本轮实测：`ejpir/CVE-2025-55182-research`、`9bie/php2shell-bypass-aslr-exp` 为 blocked（前者演示脚本里写了持久化代码，后者带 php 源码压缩包和二进制 dump），`ikow/php2shell-poc`、`tani2shell/php2shell-lab` 为 review，其余 clean。
 - 归一化 / 聚类打分 / 断网沙箱自动验收仍是 `ingest/README.md` 里的设计目标，尚未全部编码；本轮的 S 级条目是「机器发现 + 人工精校」入库的。
 
+### 2026 年大洞批量收录（2026-12-16）
+
+`b2l ingest discover --clone` 批量跑了 24 个 2026 CVE，对命中的 22 个建了记录（共 60+ 个 `pocs` 变体，全部浅克隆 + 静态扫描 + 钉 commit）；Flowise `CVE-2026-46442`、NextChat `CVE-2026-7644` 在 GitHub 搜索为 0 结果暂未入库。
+
+- **Linux/虚拟化 pwn**：`CVE-2026-31431` Copy Fail、`CVE-2026-43284` Dirty Frag、`CVE-2026-46300` Fragnesia、`CVE-2026-80521` AF_UNIX GC 容器逃逸、`CVE-2026-99999` PwnEscape（KVM guest→host）
+- **Web/中间件**：`CVE-2026-41940` cPanel & WHM 认证绕过（cpanel2shell）、`CVE-2026-34486` Tomcat Tribes、`CVE-2026-34197` ActiveMQ Jolokia、`CVE-2026-33032` Nginx-UI、`CVE-2026-39363` Vite 任意文件读、`CVE-2026-33453` Camel camel-coap、`CVE-2026-42779` Apache MINA 反序列化、`CVE-2026-42945` NGINX Rift、`CVE-2026-21440` AdonisJS、`CVE-2026-45659` SharePoint WS-Fed
+- **AI 组件**：`CVE-2026-45829` ChromaDB ChromaToast、`CVE-2026-42208` LiteLLM Proxy SQLi、`CVE-2026-133968` MONAI Label（KEV）
+- **企业/Windows**：`CVE-2026-41089` Netlogon LongLogon、`CVE-2026-48282` ColdFusion（CVSS 10，KEV）、`CVE-2026-59310` vCenter Syslog（KEV）、`CVE-2026-93616` Check Point Management Server（KEV）
+- 已有记录也补了 `pocs`：`CVE-2025-55182`（4）、`CVE-2025-29927`（2）、`CVE-2026-109618`（8）、`CVE-2026-109619`（5）
+
+> `pocs` 里的 `verdict=blocked` 很多是内核/逃逸/反连类 PoC 的正常特征（带二进制、`/dev/tcp`、写 `authorized_keys` 等），语义是「别在宿主机直接跑，先人工审阅」；kernel LPE 类不提供可被 `b2l run` 在运行者本机自动执行的 recipe。
+
 ## 写回（赛中沉淀）
 
 ```bash
@@ -187,5 +200,6 @@ uv run b2l validate
   - `CVE-2025-29927` Next.js middleware 绕过 → `middleware-bypass`（多版本头值轮试，含 next@14.2.24 lab）
   - `CVE-2026-109618` PHP2Shell → `session-lfi`（链 A，改编自 ikow，MIT）与 `modphp-oom`（链 D，vendored 0xgh057r3c0n，MIT），共享 php:8.4.26-apache lab
   - 新增 `CVE-2026-109619`（FPM 残留态 UAF，记录入库，暂无公开免费 recipe）
-- [ ] **M2 下半** 首批 4 条 recipe 在 Docker 里跑 lab 验收（置 `verified.lab: true`）；把自动验收接进 CI；继续扩到 30–50 条（phpggc / Shiro / Log4j / Spring / Fastjson / Tomcat / AI 组件 …）
+- [x] **M2 扩展** 2026 年大洞批量收录：新增 `pocs` 收藏层（schema / 索引 / `show` / Web UI 渲染 `poc×N` 与「上游 PoC 收藏」面板），22 条 2026 CVE + 60+ 个变体入库（Copy Fail、cPanel 41940、Tomcat 34486、ChromaDB 45829、Netlogon 41089、ColdFusion 48282、vCenter 59310、MONAI Label 133968 等，见上）
+- [ ] **M2 下半** 首批 4 条 recipe 在 Docker 里跑 lab 验收（置 `verified.lab: true`）；把自动验收接进 CI；把热门的 `pocs` 逐批整理成可执行 recipe；继续扩量（phpggc / Shiro / Log4j / Spring / Fastjson / Tomcat …）
 - [ ] **M3** pi 联调 + 模拟赛演练（造变体题测从拿到题到出 flag 的耗时）

@@ -50,6 +50,21 @@ class RecipeRef(BaseModel):
         return self.name or self.dir.rstrip("/").split("/")[-1]
 
 
+class PocRef(BaseModel):
+    """上游收藏的原始 PoC / 利用变体：已克隆并钉 commit、做过静态扫描，但尚未整理成可执行 recipe。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    repo: str
+    url: str | None = None
+    commit: str | None = None
+    entry: str | None = None
+    note: str = ""
+    stars: int | None = None
+    license: str | None = None
+    verdict: str | None = None  # ingest scan 静态扫描结论：clean / review / blocked
+
+
 class VulnRecord(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
@@ -67,6 +82,7 @@ class VulnRecord(BaseModel):
     fingerprint: Fingerprint = Field(default_factory=Fingerprint)
     precondition: Precondition = Field(default_factory=Precondition)
     recipes: list[RecipeRef] = Field(default_factory=list)
+    pocs: list[PocRef] = Field(default_factory=list)
     notes: str = ""
     references: list[str] = Field(default_factory=list)
     provenance: dict[str, Any] = Field(default_factory=dict)

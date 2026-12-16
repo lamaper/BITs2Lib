@@ -39,3 +39,31 @@ def test_recipe_manifest_loads(catalog: Catalog):
     assert recipe.entry == "exploit.py"
     assert recipe.probe == "probe.py"
     assert any(v.name == "TARGET" and v.required for v in recipe.vars)
+
+
+def test_pocs_layer(catalog: Catalog):
+    """2026 大洞以 pocs 收藏层入库：一个 CVE 多个 exp 变体，且带 commit/verdict。"""
+    rec = catalog.get("CVE-2026-31431")
+    assert rec is not None and rec.goal == "priv_esc"
+    assert len(rec.pocs) >= 3
+    top = rec.pocs[0]
+    assert top.repo == "theori-io/copy-fail-CVE-2026-31431"
+    assert top.commit and len(top.commit) == 40
+    assert top.verdict in ("clean", "review", "blocked")
+    # 多 exp：php2shell 记录下同时有 2 条 recipe + 8 个 pocs
+    php = catalog.get("CVE-2026-109618")
+    assert len(php.recipes) == 2 and len(php.pocs) == 8
+    # 2026 批量收录覆盖多个类别
+    recs = catalog.records()
+    c2026 = [r for r in recs if r.id.startswith("CVE-2026-")]
+    assert len(c2026) >= 20
+    assert {r.goal for r in c2026} >= {"rce", "priv_esc", "auth_bypass", "file_read"}
+
+
+def test_search_by_pocs_text(catalog: Catalog):
+    from bits2lib.index import search
+
+    res = search(catalog, "Copy Fail")
+    ids = [r["id"] for r in res["results"]]
+    assert ids and ids[0] == "CVE-2026-31431"
+    assert res["results"][0]["poc_count"] >= 3

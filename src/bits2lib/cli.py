@@ -153,6 +153,22 @@ def cmd_show(args) -> int:
                     lines.append(f"        {v['name']}: {v['desc']}" + (f" (default {v['default']!r})" if v.get("default") is not None else ""))
         else:
             lines.append(f"      files: {', '.join(item['files']) or '(empty)'}")
+    if rec.pocs:
+        lines.append("pocs (上游收藏，已钉 commit；尚未整理成 recipe):")
+        for p in rec.pocs:
+            bits = []
+            if p.verdict:
+                bits.append(p.verdict)
+            if p.stars is not None:
+                bits.append(f"{p.stars}*")
+            if p.license and p.license != "unknown":
+                bits.append(p.license)
+            head = f"  - {p.repo}" + (f" @ {p.commit[:12]}" if p.commit else "") + (f"  [{', '.join(bits)}]" if bits else "")
+            lines.append(head)
+            if p.entry:
+                lines.append(f"      entry: {p.entry}")
+            if p.note:
+                lines.append(f"      {p.note}")
     if rec.notes.strip():
         lines.append("notes:")
         lines += ["  " + ln for ln in rec.notes.strip().splitlines()]

@@ -102,6 +102,8 @@ class Catalog:
             seen.add(r.id)
             if not r.affects and not r.fingerprint.deps and not r.fingerprint.headers and not r.fingerprint.body:
                 warnings.append(f"{r.id}: 没有任何 affects/fingerprint，无法被指纹命中")
+            if not r.recipes and not r.pocs:
+                warnings.append(f"{r.id}: 既没有 recipe 也没有 pocs 收藏")
             for ref in r.recipes:
                 d = self.recipe_dir(r, ref)
                 if not d.is_dir():
