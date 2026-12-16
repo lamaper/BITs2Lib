@@ -1,0 +1,87 @@
+# 上游源清单（ingest 流水线读取；M2 实现 fetcher）
+# 状态：planned = 尚未接入；active = 已接入并定期同步。
+# 策略与流程见 ingest/README.md：任何上游 PoC 进入 catalog/recipes 前必须经静态扫描 + 断网容器验收。
+version: 1
+policy:
+  license: "记录每个上游仓库的 LICENSE；仅内部竞赛/研究使用，再分发前复核"
+  quarantine: "上游内容只落在 upstream/ 与临时沙箱；只有人审过的 recipe 才进 catalog/"
+  scan: "入库前静态检查：混淆/加密块、eval/exec、硬编码外连、异常依赖、可疑二进制"
+
+sources:
+  # ---- 元数据：版本区间、修复版本、描述 ----
+  - id: osv
+    kind: api
+    url: https://api.osv.dev/v1/
+    purpose: "批量拉取受影响包与版本区间（npm / PyPI / Maven / Go / Packagist）"
+    status: planned
+  - id: ghsa
+    kind: api
+    url: https://github.com/advisories
+    purpose: "GitHub Advisory 数据库（可离线归档）"
+    status: planned
+  - id: nvd
+    kind: api
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0
+    purpose: "CVE 描述、CWE、CVSS、参考链接"
+    status: planned
+  - id: cisa-kev
+    kind: json
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    purpose: "在野利用标记（S 级线索）"
+    status: planned
+
+  # ---- PoC / exploit 语料 ----
+  - id: poc-in-github
+    kind: git
+    url: https://github.com/nomi-sec/PoC-in-GitHub
+    purpose: "按 CVE 索引的 GitHub PoC 仓库清单（最大的 PoC 发现入口）"
+    status: planned
+  - id: trickest-cve
+    kind: git
+    url: https://github.com/trickest/cve
+    purpose: "CVE → 公开 PoC 链接 + 复现说明"
+    status: planned
+  - id: nuclei-templates
+    kind: git
+    url: https://github.com/projectdiscovery/nuclei-templates
+    purpose: "http/cves/** 里的检测与利用模板（很多 n-day 的一手可用载荷）"
+    status: planned
+  - id: exploitdb
+    kind: git
+    url: https://gitlab.com/exploit-database/exploitdb
+    purpose: "ExploitDB 镜像（本地 searchsploit 数据源）"
+    status: planned
+
+  # ---- 可复现靶场 ----
+  - id: vulhub
+    kind: git
+    url: https://github.com/vulhub/vulhub
+    purpose: "经典漏洞 docker 靶场（labs/ 复用其 compose，注明来源）"
+    status: planned
+
+  # ---- 框架级利用工具（gadget 库） ----
+  - id: phpggc
+    kind: git
+    url: https://github.com/ambionics/phpggc
+    purpose: "PHP 反序列化 gadget 链（Laravel / ThinkPHP / Monolog / Symfony …）"
+    status: planned
+  - id: ysoserial
+    kind: git
+    url: https://github.com/frohoff/ysoserial
+    purpose: "Java 反序列化 gadget 链"
+    status: planned
+  - id: ysoserial-net
+    kind: git
+    url: https://github.com/pwntester/ysoserial.net
+    purpose: ".NET 反序列化 gadget 链"
+    status: planned
+
+  # ---- 重点类别（2026 赛季优先） ----
+  - id: two-shell-family
+    kind: topic
+    purpose: "react2shell(CVE-2025-55182 / CVE-2025-66478) 与 php2shell(CVE-2026-109618 / CVE-2026-109619) 及其同源变体"
+    status: planned
+  - id: ai-components
+    kind: topic
+    purpose: "Langflow / Dify / n8n / Gradio / Ollama / vLLM / ComfyUI 等出题高频组件"
+    status: planned

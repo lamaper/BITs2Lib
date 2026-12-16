@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# 本地生成物：索引与运行日志不入库
+index/
+runs/
+ingest/cache/
+upstream/
+
+# 项目内工作数据
+.workbuddy/
