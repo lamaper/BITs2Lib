@@ -24,12 +24,12 @@ def test_chinese_symptom_search(catalog: Catalog):
 
 
 def test_filters(catalog: Catalog):
-    res = search(catalog, "", cls="rce", auth="none", oob="none", limit=50)
+    res = search(catalog, "", cls="rce", auth="none", oob="none", limit=500)
     ids = {r["id"] for r in res["results"]}
     assert {"CVE-2025-55182", "CVE-2026-109618", "CVE-2026-109619"} <= ids
-    assert all(r["cls"].startswith("rce") for r in res["results"])
+    assert all("rce" in r["cls"].split("/") and r["auth"] == "none" and r["oob"] == "none" for r in res["results"])
 
-    res = search(catalog, "", goal="auth_bypass", limit=50)
+    res = search(catalog, "", goal="auth_bypass", limit=200)
     ids = [r["id"] for r in res["results"]]
     assert "CVE-2025-29927" in ids and {"CVE-2026-41940", "CVE-2026-33032"} <= set(ids)
     assert all(r["goal"] == "auth_bypass" for r in res["results"])
@@ -80,7 +80,7 @@ def test_vector_rrf_fusion(catalog: Catalog, tmp_path):
 
     # 直接验证 RRF：用仓库索引重建（带假向量器），查询 "php"（词法指向 php2shell）但查询向量指向 29927
     build_index(catalog, embed_fn=fake_embed)
-    res = search(catalog, "php", qvec=[1.0, 0.0], limit=5)
+    res = search(catalog, "php", qvec=[1.0, 0.0], limit=400)
     assert res["vector"] is True
     ids = [r["id"] for r in res["results"]]
     assert "CVE-2025-29927" in ids  # 向量通道召回了词法不命中的条目

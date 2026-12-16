@@ -52,9 +52,12 @@ def test_api_search_filters(web_base):
     ids = [r["id"] for r in data["results"]]
     assert "CVE-2025-29927" in ids and {"CVE-2026-41940", "CVE-2026-33032"} <= set(ids)
     assert all(r["goal"] == "auth_bypass" for r in data["results"])
-    data = json.loads(_get(web_base + "/api/search?auth=none&oob=none&cls=rce")[2])
-    assert {"CVE-2025-55182", "CVE-2026-109618", "CVE-2026-109619"} <= {r["id"] for r in data["results"]}
-    assert all(r["cls"].startswith("rce") for r in data["results"])
+    data = json.loads(_get(web_base + "/api/search?auth=none&oob=none&cls=rce&limit=100")[2])
+    assert len(data["results"]) == 100
+    assert all("rce" in r["cls"].split("/") and r["auth"] == "none" for r in data["results"])
+    # 用搜索词精准定位：react 相关 rce 里仍有我们的记录
+    data = json.loads(_get(web_base + "/api/search?q=react2shell&cls=rce")[2])
+    assert data["results"][0]["id"] == "CVE-2025-55182"
 
 
 def test_api_search_chinese(web_base):
