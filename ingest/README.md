@@ -5,6 +5,7 @@
 ## 已实现（`b2l ingest`）
 
 ```bash
+b2l ingest harvest --file list.txt --clone 2 --top 8 --meta-file meta.json   # 批量：搜索→克隆→扫描→写入/合并 pocs（主命令）
 b2l ingest discover CVE-2025-55182 --top 12 --clone 4   # GitHub 仓库搜索 → upstream/candidates/<CVE>.json + 浅克隆前 N 个
 b2l ingest clone owner/repo                             # 克隆/更新单个仓库（钉 commit 进 ingest/lock.json）
 b2l ingest fetch [source-id ...]                        # 拉取 sources.yaml 里 kind=git 的源到 upstream/sources/<id>
@@ -12,6 +13,11 @@ b2l ingest scan [--json]                                # 静态安全扫描（�
 b2l ingest report [CVE] [--json]                        # 候选汇总：star / 许可 / commit / 扫描 verdict
 b2l ingest sources                                      # 源清单 + 锁定 commit
 ```
+
+**当前阶段（广泛搜集期）的节奏**：先用 `harvest` 把 2026 大洞（CISA KEV 251 条 CVE-2026-*、月度必修清单等）批量入库成 `pocs` 收藏层；**不做 lab 验收、不赶着整理 recipe**——能否跑通、如何精校留到搜集完成后再做。`verified.lab` 字段保持 false 即可，`validate` 的未验证告警是预期噪音。
+- 选源口径示例：CISA KEV JSON（`known_exploited_vulnerabilities.json`，2026 年 `dateAdded` 的 `CVE-2026-*` 条目）→ 自动生成 `--meta-file`（title 取 `vulnerabilityName`，notes 记 `dateAdded`/勒索标记/`requiredAction`）→ 按 CVE 列表 harvest。
+- `harvest` 写入规则：新 CVE → 自动记录（`class`/`goal` 由仓库描述关键词启发式推断，`tags` 含 `auto-collected`，notes 标注待人工精校）；已存在 → 只按 repo 合并/更新 `pocs`（保留人工 note），不动标题/notes/recipes。
+- 限流：无 token 时 GitHub 搜索 10 次/分钟 → `--sleep 6.5`；403/429 时自动等 65s 重试一次。有 `GITHUB_TOKEN` 可把 `--sleep` 降到 2.2s（30 次/分钟）。
 
 - 代码：`src/bits2lib/ingest/{manifest,fetch,scan,cli}.py`；锁定文件 `ingest/lock.json`（入库），`upstream/` 不入库。
 - 安全扫描规则（`scan.py`）：`eval/exec + 解码`（eval.decode，high）、反连（/dev/tcp、bash -i、nc -e、pty.spawn）、挖矿（stratum/xmrig）、持久化（authorized_keys、crontab、rc.local、注册表 Run）、破坏性命令、恶意 install hook（package.json postinstall / setup.py 里 os.system、urlopen）、超长编码 blob（medium/low）、硬编码端点（info）、二进制/压缩文件（high，禁止宿主机执行）；`.md/.rst/.txt` 里描述的利用手法自动降级为 low，避免文档误报。Verdict：有 high → `blocked`，有 medium → `review`，否则 `clean`。

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from ..catalog import Catalog
 from .fetch import IngestError, clone_poc, discover_github, fetch_source, load_candidates, save_candidates
+from .harvest import harvest_many, load_meta_file
 from .manifest import load_lock, load_sources
 from .scan import scan_tree
 
@@ -260,6 +262,35 @@ def cmd_fetch(args) -> int:
     return 0 if not failed else 2
 
 
+# --------------------------------------------------------------------------- harvest
+def cmd_harvest(args) -> int:
+    cat = Catalog.discover()
+    cves: list[str] = list(args.cves or [])
+    if args.file:
+        for line in Path(args.file).read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                cves.append(line.split()[0])
+    if not cves:
+        raise IngestError("没有 CVE：给位置参数，或用 --file 指定名单文件（每行一个 CVE，可带 # 注释）")
+    meta_map = load_meta_file(args.meta_file)
+    log = (lambda s: None) if args.json else print
+    results = harvest_many(
+        cat, cves, top=args.top, clone=args.clone, sleep_s=args.sleep, refresh=args.refresh, meta_map=meta_map, log=log
+    )
+    if args.json:
+        _emit_json(results)
+        return 0 if all(r["status"] != "error" for r in results) else 2
+    ok = [r for r in results if r["status"] != "error"]
+    err = [r for r in results if r["status"] == "error"]
+    print(
+        f"harvest done: {len(ok)} ok "
+        f"({sum(1 for r in results if r['status'] == 'created')} created, {sum(1 for r in results if r['status'] == 'merged')} merged), "
+        f"{len(err)} error(s); next: b2l validate && b2l ingest report"
+    )
+    return 0 if not err else 2
+
+
 def cmd_ingest(args) -> int:
     if not getattr(args, "ingest_action", None):
         args.ingest_parser.print_help()
@@ -300,5 +331,16 @@ def add_parser(sub) -> None:
     pf.add_argument("ids", nargs="*")
     pf.add_argument("--json", action="store_true")
     pf.set_defaults(ingest_func=cmd_fetch)
+
+    ph = s2.add_parser("harvest", help="批量采集：给一批 CVE，自动 搜索→克隆→静态扫描→写入/合并记录 pocs（广泛搜集期主命令）")
+    ph.add_argument("cves", nargs="*", help="一个或多个 CVE 编号")
+    ph.add_argument("--file", help="名单文件：每行一个 CVE（可用 # 注释，行内可跟备注）")
+    ph.add_argument("--top", type=int, default=8, help="每个 CVE 取 GitHub 搜索结果前 N 个（默认 8）")
+    ph.add_argument("--clone", type=int, default=2, help="每个 CVE 克隆 star 最高的前 N 个（默认 2）")
+    ph.add_argument("--sleep", type=float, default=6.5, help="每次 GitHub 搜索后的间隔秒数（无 token 限 10 次/分钟，默认 6.5）")
+    ph.add_argument("--refresh", action="store_true", help="忽略候选缓存，重新搜索")
+    ph.add_argument("--meta-file", help="可选 JSON：{CVE: {title, cls, goal, tags, notes, ...}} 覆盖/补充自动推断")
+    ph.add_argument("--json", action="store_true")
+    ph.set_defaults(ingest_func=cmd_harvest)
 
     p.set_defaults(func=cmd_ingest, ingest_parser=p)

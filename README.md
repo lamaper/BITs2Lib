@@ -34,6 +34,7 @@ uv run b2l validate                       # schema + recipe 完整性校验（CI
 | `b2l index build [--embed]` / `b2l index stats` | 构建 / 查看本地索引（`--embed` 需配置 embedding 服务） |
 | `b2l validate` | 校验 catalog 与 recipe；有 error 退出码 1 |
 | `b2l new <CVE> --class <cls> [--goal] [--title] [--recipe name]` | 为赛中新漏洞 / 新变体建骨架（不覆盖已有文件） |
+| `b2l ingest harvest <CVE...> \| --file list.txt [--clone N] [--meta-file m.json]` | **批量采集（主命令）**：给一批 CVE，自动 搜索→克隆→静态扫描→写入/合并记录 `pocs`；新 CVE 生成自动记录（启发式 cls/goal），已有记录只合并 pocs |
 | `b2l ingest discover <CVE> [--top N] [--clone N]` | 按 CVE 在 GitHub 搜 PoC 仓库（按 star 排序），可顺手浅克隆前 N 个到 `upstream/pocs/` 并把 commit 钉进 `ingest/lock.json` |
 | `b2l ingest clone <owner/repo>` / `b2l ingest fetch [id...]` | 克隆/更新单个 PoC 仓库；或拉取 `ingest/sources.yaml` 里的 git 源 |
 | `b2l ingest scan` | 对已克隆上游做静态安全扫描（high→blocked / medium→review / clean） |
@@ -151,11 +152,15 @@ uv run b2l index build --embed
 `upstream/`（克隆的上游源码）与 `ingest/cache/` 不入库，入库存 `ingest/lock.json`（url + commit + 许可 + star）与 `upstream/candidates/<CVE>.json` 的发现记录。已实现的流程：
 
 ```bash
-b2l ingest discover CVE-2025-55182 --top 12 --clone 4   # GitHub 仓库搜索 → 候选表 + 克隆前 4 个（钉 commit）
+b2l ingest harvest --file 2026_kev.txt --clone 2 --top 8 --meta-file meta.json   # 批量采集（推荐入口）
+b2l ingest discover CVE-2025-55182 --top 12 --clone 4   # 单 CVE：GitHub 仓库搜索 → 候选表 + 克隆前 4 个（钉 commit）
 b2l ingest clone tani2shell/php2shell-lab               # 补一个指定仓库
 b2l ingest scan                                         # 静态安全扫描（混淆 eval、反连、挖矿、持久化、恶意 install hook、二进制…）
 b2l ingest report                                       # 一页看清每个 CVE 有哪些候选、哪些已克隆、扫描结论
 ```
+
+- `harvest` 是**广泛搜集期**的主命令：不做 lab 验收、不整理 recipe。新 CVE 自动建记录（标题/分类/标签由 `--meta-file` 或仓库描述启发式推断，标 `auto-collected`，notes 写明「待人工精校」）；已有记录只按 repo 合并/更新 `pocs`，不动人工字段。GitHub 搜索无 token 限 10 次/分钟，`--sleep`（默认 6.5s）自动控速，遇 403/429 会等 65s 重试。
+- `--meta-file` 是可选 JSON：`{CVE: {title, cls, goal, tags, notes, references, ...}}`，本轮从 CISA KEV 的 `vulnerabilityName / vendorProject / product / dateAdded / requiredAction` 自动生成，所以自动记录的标题与 KEV 备注是准的。
 
 - 扫描 verdict：`blocked`（有 high：禁止在宿主机运行，只能人工审阅其源码）/ `review`（有 medium：需人过目）/ `clean`。本轮实测：`ejpir/CVE-2025-55182-research`、`9bie/php2shell-bypass-aslr-exp` 为 blocked（前者演示脚本里写了持久化代码，后者带 php 源码压缩包和二进制 dump），`ikow/php2shell-poc`、`tani2shell/php2shell-lab` 为 review，其余 clean。
 - 归一化 / 聚类打分 / 断网沙箱自动验收仍是 `ingest/README.md` 里的设计目标，尚未全部编码；本轮的 S 级条目是「机器发现 + 人工精校」入库的。
@@ -171,6 +176,8 @@ b2l ingest report                                       # 一页看清每个 CVE
 - 已有记录也补了 `pocs`：`CVE-2025-55182`（4）、`CVE-2025-29927`（2）、`CVE-2026-109618`（8）、`CVE-2026-109619`（5）
 
 > `pocs` 里的 `verdict=blocked` 很多是内核/逃逸/反连类 PoC 的正常特征（带二进制、`/dev/tcp`、写 `authorized_keys` 等），语义是「别在宿主机直接跑，先人工审阅」；kernel LPE 类不提供可被 `b2l run` 在运行者本机自动执行的 recipe。
+
+**批量 harvest 两轮（2026-12-16 晚）**：用 `b2l ingest harvest --file … --clone 2 --meta-file kev_meta.json` 从 CISA KEV 的 251 条 `CVE-2026-*` 里挑 CTF 相关的 web / AI / 企业软件条目，自动收录 **40 个**（全部 0 error，均生成自动记录，`auto-collected` 标签，KEV 的 title/日期/requiredAction 写进 notes）：Langflow ×3、LiteLLM ×2、Marimo、Metabase、MLflow、Kestra、GPUStack、Drupal ×2、Gitea、GitLab、WordPress ×2、TeamCity ×2、Apache Axis、Apache Roller、GeoServer ×2、Starlette、Vite、Puppet Enterprise、JFrog Artifactory、FortiMail、Zimbra、GNU InetUtils、LiteSpeed cPanel 插件、vCenter、WSO2、Plex ×2、Barracuda ESG、Rejetto HFS、Adobe Commerce/Magento、IBM Aspera Faspex、N-able MailAssure、OpenSSH 等。当前合计 **66 条记录 / 147 个 pocs 变体 / 138 个钉 commit 的上游仓库**（clean 107 · review 10 · blocked 30）。
 
 ## 写回（赛中沉淀）
 
@@ -201,5 +208,6 @@ uv run b2l validate
   - `CVE-2026-109618` PHP2Shell → `session-lfi`（链 A，改编自 ikow，MIT）与 `modphp-oom`（链 D，vendored 0xgh057r3c0n，MIT），共享 php:8.4.26-apache lab
   - 新增 `CVE-2026-109619`（FPM 残留态 UAF，记录入库，暂无公开免费 recipe）
 - [x] **M2 扩展** 2026 年大洞批量收录：新增 `pocs` 收藏层（schema / 索引 / `show` / Web UI 渲染 `poc×N` 与「上游 PoC 收藏」面板），22 条 2026 CVE + 60+ 个变体入库（Copy Fail、cPanel 41940、Tomcat 34486、ChromaDB 45829、Netlogon 41089、ColdFusion 48282、vCenter 59310、MONAI Label 133968 等，见上）
-- [ ] **M2 下半** 首批 4 条 recipe 在 Docker 里跑 lab 验收（置 `verified.lab: true`）；把自动验收接进 CI；把热门的 `pocs` 逐批整理成可执行 recipe；继续扩量（phpggc / Shiro / Log4j / Spring / Fastjson / Tomcat …）
+- [~] **M2 下半（进行中，策略调整）** 当前阶段以**广泛搜集**为唯一目标：`b2l ingest harvest` 批量把 2026 大洞（CISA KEV 的 `CVE-2026-*` 251 条、月度必修清单等）收进 `pocs` 层。**lab 验收 / recipe 精校 / 跑通验证暂缓**——先广撒网，跑通问题后置；已有 4 条 recipe 的 lab 文件保留，`verified.lab` 一律保持 false。
+- [ ] **之后** 搜集够了再回头：从热门 `pocs` 里挑条目整理成可执行 recipe、写 lab、置 `verified`、接 CI
 - [ ] **M3** pi 联调 + 模拟赛演练（造变体题测从拿到题到出 flag 的耗时）

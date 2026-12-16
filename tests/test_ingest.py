@@ -148,3 +148,80 @@ def test_clone_poc_local_repo_and_update(tmp_path):
     entry2 = clone_poc(cat, "local/demo", url=str(src))
     assert entry2["commit"] == head2 and entry2["commit"] != head
     assert (root / "upstream" / "pocs" / "local__demo" / "poc2.py").is_file()
+
+
+# --------------------------------------------------------------------------- harvest
+def test_harvest_infer_and_merge():
+    from bits2lib.ingest.harvest import infer_class_goal, make_auto_record, merge_pocs
+
+    assert infer_class_goal("Langflow Code Injection Vulnerability") == ("rce/auto", "rce")
+    assert infer_class_goal("WordPress Core SQL Injection Vulnerability") == ("sqli/auto", "leak")
+    assert infer_class_goal("VMware vCenter Authentication Bypass")[1] == "auth_bypass"
+    assert infer_class_goal("Linux Kernel privilege escalation")[0] == "priv-esc/auto"
+    assert infer_class_goal("Vite Improper Encoding")[0] == "unknown/auto"
+
+    existing = [
+        {"repo": "a/b", "commit": "old", "stars": 1, "note": "人工备注", "verdict": "clean", "entry": None, "license": None, "url": "u"}
+    ]
+    new = [
+        {"repo": "a/b", "commit": "new", "stars": 2, "note": "auto", "verdict": "review", "entry": "x.py", "license": "MIT", "url": "u"},
+        {"repo": "c/d", "commit": "c1", "stars": 5, "note": "", "verdict": "clean", "entry": None, "license": None, "url": "u2"},
+    ]
+    merged, added, updated = merge_pocs(existing, new)
+    assert added == 1 and updated == 1
+    assert merged[0]["commit"] == "new" and merged[0]["note"] == "人工备注" and merged[0]["verdict"] == "review"
+    assert merged[1]["repo"] == "c/d"
+
+    rec = make_auto_record(
+        "CVE-2099-11111",
+        [{"description": "Test Product Remote Code Execution Vulnerability"}],
+        new[:1],
+        {"title": "T", "tags": ["kev"]},
+    )
+    assert rec["id"] == "CVE-2099-11111" and rec["class"] == "rce/auto" and rec["pocs"][0]["repo"] == "a/b"
+    assert "auto-collected" in rec["tags"] and "kev" in rec["tags"]
+
+
+def test_harvest_one_offline_with_local_repo(tmp_path):
+    from bits2lib.ingest.harvest import harvest_one, load_record
+
+    src = tmp_path / "src"
+    src.mkdir()
+    _git(src, "init", "-q")
+    _git(src, "config", "user.email", "t@t")
+    _git(src, "config", "user.name", "t")
+    (src / "exploit.py").write_text("print('poc')\n", encoding="utf-8")
+    _git(src, "add", "-A")
+    _git(src, "commit", "-q", "-m", "init")
+
+    root = tmp_path / "root"
+    (root / "catalog" / "vulns" / "2099").mkdir(parents=True)
+    cat = Catalog(root)
+    # 预置候选缓存：clone_url 指向本地 git 仓库，不走网络
+    save_candidates(
+        cat,
+        "CVE-2099-12345",
+        [
+            {
+                "full_name": "local/demo-poc",
+                "url": "https://github.com/local/demo-poc",
+                "clone_url": str(src),
+                "stars": 42,
+                "pushed_at": "2026-12-01",
+                "description": "Demo Remote Code Execution PoC",
+                "license": "MIT",
+                "language": "Python",
+                "archived": False,
+            }
+        ],
+    )
+    res = harvest_one(cat, "CVE-2099-12345", top=5, clone=1, meta={"title": "Demo RCE", "tags": ["kev"]})
+    assert res["status"] == "created" and res["cloned_new"] == 1 and res["added"] == 1
+    rec, _ = load_record(cat, "CVE-2099-12345")
+    assert rec["class"] == "rce/auto" and rec["pocs"][0]["repo"] == "local/demo-poc"
+    assert rec["pocs"][0]["entry"] == "exploit.py" and rec["pocs"][0]["verdict"] == "clean"
+    assert len(rec["pocs"][0]["commit"]) == 40
+    assert rec["title"] == "Demo RCE" and "kev" in rec["tags"]
+
+    res2 = harvest_one(cat, "CVE-2099-12345", top=5, clone=1)
+    assert res2["status"] == "merged" and res2["added"] == 0 and res2["total_pocs"] == 1

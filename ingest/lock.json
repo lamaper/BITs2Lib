@@ -669,6 +669,706 @@
       "stars": 0,
       "license": "unknown",
       "description": "Simple Checks to look for indicators of compromise"
+    },
+    "EQSTLab/CVE-2026-33017": {
+      "url": "https://github.com/EQSTLab/CVE-2026-33017.git",
+      "commit": "68e4f20d75b576beeecd124fe5b43abe6038306f",
+      "path": "upstream/pocs/EQSTLab__CVE-2026-33017",
+      "fetched_at": "2026-12-16T17:33:12+0800",
+      "cve": "CVE-2026-33017",
+      "stars": 14,
+      "license": "unknown",
+      "description": "Langflow RCE"
+    },
+    "MaxMnMl/langflow-CVE-2026-33017-poc": {
+      "url": "https://github.com/MaxMnMl/langflow-CVE-2026-33017-poc.git",
+      "commit": "672ae482b447336b28b72ffd5bb68f8279266e5c",
+      "path": "upstream/pocs/MaxMnMl__langflow-CVE-2026-33017-poc",
+      "fetched_at": "2026-12-16T17:33:14+0800",
+      "cve": "CVE-2026-33017",
+      "stars": 10,
+      "license": "unknown",
+      "description": "CVE-2026-33017 - An unauthenticated remote code execution in Langflow <= 1.8.1 via Public Flow Build Endpoint"
+    },
+    "rootdirective-sec/CVE-2026-55255-Lab": {
+      "url": "https://github.com/rootdirective-sec/CVE-2026-55255-Lab.git",
+      "commit": "81b8b13f5fc45d0351970681a43c26b444030758",
+      "path": "upstream/pocs/rootdirective-sec__CVE-2026-55255-Lab",
+      "fetched_at": "2026-12-16T17:33:26+0800",
+      "cve": "CVE-2026-55255",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "affix/CVE-2026-0770-PoC": {
+      "url": "https://github.com/affix/CVE-2026-0770-PoC.git",
+      "commit": "2110691556836f1c3abe1e613a577a7580f36a26",
+      "path": "upstream/pocs/affix__CVE-2026-0770-PoC",
+      "fetched_at": "2026-12-16T17:33:37+0800",
+      "cve": "CVE-2026-0770",
+      "stars": 7,
+      "license": "unknown",
+      "description": "Proof of Concept for CVE-2026-0770 - Langflow Remote Code Execution"
+    },
+    "achrafzaryouh/CVE-2026-0770": {
+      "url": "https://github.com/achrafzaryouh/CVE-2026-0770.git",
+      "commit": "f34dc1b44d1984fb23a8d510d8f47b1e21148e31",
+      "path": "upstream/pocs/achrafzaryouh__CVE-2026-0770",
+      "fetched_at": "2026-12-16T17:33:40+0800",
+      "cve": "CVE-2026-0770",
+      "stars": 1,
+      "license": "unknown",
+      "description": "CVE-2026-0770"
+    },
+    "Th3Purge/CVE-2026-39987": {
+      "url": "https://github.com/Th3Purge/CVE-2026-39987.git",
+      "commit": "780cf51a7260d70a96768428559ff3c55a3953f5",
+      "path": "upstream/pocs/Th3Purge__CVE-2026-39987",
+      "fetched_at": "2026-12-16T17:33:51+0800",
+      "cve": "CVE-2026-39987",
+      "stars": 9,
+      "license": "unknown",
+      "description": "Marimo Pre Authentication RCE"
+    },
+    "M3PH1569/CVE-2026-39987-POC": {
+      "url": "https://github.com/M3PH1569/CVE-2026-39987-POC.git",
+      "commit": "1f8551ea26c0f92ceb6e8c92b2ae47f6190acb93",
+      "path": "upstream/pocs/M3PH1569__CVE-2026-39987-POC",
+      "fetched_at": "2026-12-16T17:33:54+0800",
+      "cve": "CVE-2026-39987",
+      "stars": 5,
+      "license": "MIT",
+      "description": "CVE-2026-39987 Exploitation Tool - Marimo < 0.23.0 Pre-Auth RCE (WebSocket)"
+    },
+    "learner202649/CVE-2026-42271-PoC": {
+      "url": "https://github.com/learner202649/CVE-2026-42271-PoC.git",
+      "commit": "63df031cad7c703da965aa1544983b2388f37d51",
+      "path": "upstream/pocs/learner202649__CVE-2026-42271-PoC",
+      "fetched_at": "2026-12-16T17:34:05+0800",
+      "cve": "CVE-2026-42271",
+      "stars": 1,
+      "license": "unknown",
+      "description": "The code for personally reproducing the corresponding vulnerability"
+    },
+    "HORKimhab/CVE-2026-42271": {
+      "url": "https://github.com/HORKimhab/CVE-2026-42271.git",
+      "commit": "a448fc7e34099143748ec3b1a153c1153249c6b8",
+      "path": "upstream/pocs/HORKimhab__CVE-2026-42271",
+      "fetched_at": "2026-12-16T17:34:09+0800",
+      "cve": "CVE-2026-42271",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-42271 - Draft"
+    },
+    "HORKimhab/CVE-2026-59822": {
+      "url": "https://github.com/HORKimhab/CVE-2026-59822.git",
+      "commit": "d7d356f8f4c6aa73dc3a8979d0523b804c8a8f02",
+      "path": "upstream/pocs/HORKimhab__CVE-2026-59822",
+      "fetched_at": "2026-12-16T17:34:20+0800",
+      "cve": "CVE-2026-59822",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-59822 - Draft or TODO"
+    },
+    "EQSTLab/CVE-2026-72898": {
+      "url": "https://github.com/EQSTLab/CVE-2026-72898.git",
+      "commit": "123392d97ffaf80e39a0d7c9aa0f5bb1601edc6d",
+      "path": "upstream/pocs/EQSTLab__CVE-2026-72898",
+      "fetched_at": "2026-12-16T17:34:31+0800",
+      "cve": "CVE-2026-72898",
+      "stars": 22,
+      "license": "unknown",
+      "description": "Metabase SQLi"
+    },
+    "4minx/CVE-2026-72898": {
+      "url": "https://github.com/4minx/CVE-2026-72898.git",
+      "commit": "78cf4289ede9a314c68a2c3d7b2608c5affd007b",
+      "path": "upstream/pocs/4minx__CVE-2026-72898",
+      "fetched_at": "2026-12-16T17:34:35+0800",
+      "cve": "CVE-2026-72898",
+      "stars": 11,
+      "license": "unknown",
+      "description": "CVE-2026-72898 PoC : Metabase Unauthenticated SQL Injection"
+    },
+    "BiuTrap/CVE-2026-64849": {
+      "url": "https://github.com/BiuTrap/CVE-2026-64849.git",
+      "commit": "832945487cb602a691999ff650509b612426a1b6",
+      "path": "upstream/pocs/BiuTrap__CVE-2026-64849",
+      "fetched_at": "2026-12-16T17:34:47+0800",
+      "cve": "CVE-2026-64849",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "description": "CVE-2026-64849 PoC"
+    },
+    "maxprog-svg/CVE-2026-64849": {
+      "url": "https://github.com/maxprog-svg/CVE-2026-64849.git",
+      "commit": "a5239b4a6b57cb285605dd4bb293049bf1e60e84",
+      "path": "upstream/pocs/maxprog-svg__CVE-2026-64849",
+      "fetched_at": "2026-12-16T17:34:49+0800",
+      "cve": "CVE-2026-64849",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-64849 — MLflow SSRF"
+    },
+    "EQSTLab/CVE-2026-49869": {
+      "url": "https://github.com/EQSTLab/CVE-2026-49869.git",
+      "commit": "73e160a0946096ecfb65164b2090ddf6eea4263e",
+      "path": "upstream/pocs/EQSTLab__CVE-2026-49869",
+      "fetched_at": "2026-12-16T17:35:00+0800",
+      "cve": "CVE-2026-49869",
+      "stars": 4,
+      "license": "unknown",
+      "description": "Kestra Unauthenticated RCE"
+    },
+    "Ap0dexMe0/CVE-2026-49869": {
+      "url": "https://github.com/Ap0dexMe0/CVE-2026-49869.git",
+      "commit": "cf1f084d65d430f6979cf5e490ff61afe9ec8561",
+      "path": "upstream/pocs/Ap0dexMe0__CVE-2026-49869",
+      "fetched_at": "2026-12-16T17:35:03+0800",
+      "cve": "CVE-2026-49869",
+      "stars": 3,
+      "license": "unknown",
+      "description": "Kestra Auth-Bypass Vulnerability Checker"
+    },
+    "fixedbyreboot/CVE-2026-102895-POC": {
+      "url": "https://github.com/fixedbyreboot/CVE-2026-102895-POC.git",
+      "commit": "123dc712d689bd783df9938ec0f2d6fd371eec61",
+      "path": "upstream/pocs/fixedbyreboot__CVE-2026-102895-POC",
+      "fetched_at": "2026-12-16T17:35:15+0800",
+      "cve": "CVE-2026-102895",
+      "stars": 0,
+      "license": "MIT",
+      "description": "POC for CVE-2026-102895 + CVE-2026-102894 - authentication bypass pair in GPUStack: default loopback-source trust promotes unauthenticated requests to admin, plus unverified SAML callback takeover. KEV-listed. Vulnerable vs fixed controls included."
+    },
+    "i2319900-netizen/dz10python": {
+      "url": "https://github.com/i2319900-netizen/dz10python.git",
+      "commit": "58b6148543121f672184938e29197f854ec68353",
+      "path": "upstream/pocs/i2319900-netizen__dz10python",
+      "fetched_at": "2026-12-16T17:35:18+0800",
+      "cve": "CVE-2026-102895",
+      "stars": 0,
+      "license": "unknown",
+      "description": "ДЗ 10 по Python: PoC для CVE-2026-102895 (GPUStack, обход аутентификации)"
+    },
+    "7h30th3r0n3/CVE-2026-9082-Drupal-PoC": {
+      "url": "https://github.com/7h30th3r0n3/CVE-2026-9082-Drupal-PoC.git",
+      "commit": "8b2a4499cdf1a0ed1da14499ae1baf06bcabcddd",
+      "path": "upstream/pocs/7h30th3r0n3__CVE-2026-9082-Drupal-PoC",
+      "fetched_at": "2026-12-16T17:35:29+0800",
+      "cve": "CVE-2026-9082",
+      "stars": 24,
+      "license": "unknown",
+      "description": "Drupal Core PostgreSQL SQL Injection PoC - CVE-2026-9082. Ethical PoC for the Drupal vulnerability allowing anonymous SQL injection through the JSON:API module on PostgreSQL-backed sites."
+    },
+    "ambionics/cve-2026-9082-drupal-postgresql-rce": {
+      "url": "https://github.com/ambionics/cve-2026-9082-drupal-postgresql-rce.git",
+      "commit": "1e24e15c35384a75079fc101ec82f133a29acc78",
+      "path": "upstream/pocs/ambionics__cve-2026-9082-drupal-postgresql-rce",
+      "fetched_at": "2026-12-16T17:35:32+0800",
+      "cve": "CVE-2026-9082",
+      "stars": 11,
+      "license": "unknown",
+      "description": ""
+    },
+    "abraxas/drupal-install-takeover": {
+      "url": "https://github.com/abraxas/drupal-install-takeover.git",
+      "commit": "ece95eaab56582b7084ce47f9b698caf551b96ae",
+      "path": "upstream/pocs/abraxas__drupal-install-takeover",
+      "fetched_at": "2026-12-16T17:35:44+0800",
+      "cve": "CVE-2026-132165",
+      "stars": 9,
+      "license": "AGPL-3.0",
+      "description": "CVE-2026-132165 - Drupal - Critical: 18/25 - Remote - Site takeover - installer resume replaces the admin account. No password. A finished site whose installer never marked itself done lets the next anonymous request choose a new admin. Lab pins 11.4.12 vs 11.4.13."
+    },
+    "lxdwnpiper/CVE-2026-132165-Drupal": {
+      "url": "https://github.com/lxdwnpiper/CVE-2026-132165-Drupal.git",
+      "commit": "71a5654c7c04a62324c55993d59182e3ea1ccced",
+      "path": "upstream/pocs/lxdwnpiper__CVE-2026-132165-Drupal",
+      "fetched_at": "2026-12-16T17:35:47+0800",
+      "cve": "CVE-2026-132165",
+      "stars": 6,
+      "license": "unknown",
+      "description": "Drupal CVE-2026-132165 POC RCE"
+    },
+    "imbas007/CVE-2026-60004-POC": {
+      "url": "https://github.com/imbas007/CVE-2026-60004-POC.git",
+      "commit": "9e16dcdcd2d6c6cfbcc9ee543b589215444c716f",
+      "path": "upstream/pocs/imbas007__CVE-2026-60004-POC",
+      "fetched_at": "2026-12-16T17:36:00+0800",
+      "cve": "CVE-2026-60004",
+      "stars": 19,
+      "license": "unknown",
+      "description": "CVE-2026-60004 Pre-Auth RCE Exploit — Gitea <= 1.27.0 diffpatch git hook injection (CVSS 9.8)"
+    },
+    "achrafzaryouh/CVE-2026-60004": {
+      "url": "https://github.com/achrafzaryouh/CVE-2026-60004.git",
+      "commit": "0f454b471efc81c9c3e3a2bfd82fecdabc75dcfc",
+      "path": "upstream/pocs/achrafzaryouh__CVE-2026-60004",
+      "fetched_at": "2026-12-16T17:36:03+0800",
+      "cve": "CVE-2026-60004",
+      "stars": 5,
+      "license": "unknown",
+      "description": "CVE-2026-60004"
+    },
+    "guneykabel/cve-2026-85706": {
+      "url": "https://github.com/guneykabel/cve-2026-85706.git",
+      "commit": "bb85f6206ed748534965c3481304ae0992490424",
+      "path": "upstream/pocs/guneykabel__cve-2026-85706",
+      "fetched_at": "2026-12-16T17:36:15+0800",
+      "cve": "CVE-2026-85706",
+      "stars": 46,
+      "license": "unknown",
+      "description": "Exploit poc for CVE-2026-85706 an unauthenticated arbitrary file read on Gitlab CE-EE affecting versions: 18.7–19.1.7; 19.2.0–19.2.5; 19.3.0–19.3.1"
+    },
+    "EQSTLab/CVE-2026-85706": {
+      "url": "https://github.com/EQSTLab/CVE-2026-85706.git",
+      "commit": "e898db8d1bdfaf159175141bce78997994eec2e2",
+      "path": "upstream/pocs/EQSTLab__CVE-2026-85706",
+      "fetched_at": "2026-12-16T17:36:18+0800",
+      "cve": "CVE-2026-85706",
+      "stars": 30,
+      "license": "unknown",
+      "description": "GitLab Unauthenticated Arbitrary File Read"
+    },
+    "Icex0/wp2shell-poc": {
+      "url": "https://github.com/Icex0/wp2shell-poc.git",
+      "commit": "033149fe089cc833df6c89149555d3eeba45f660",
+      "path": "upstream/pocs/Icex0__wp2shell-poc",
+      "fetched_at": "2026-12-16T17:36:30+0800",
+      "cve": "CVE-2026-60137",
+      "stars": 813,
+      "license": "MIT",
+      "description": "wp2shell (CVE-2026-63030 & CVE-2026-60137) - full RCE chain"
+    },
+    "0xsha/wp2shell": {
+      "url": "https://github.com/0xsha/wp2shell.git",
+      "commit": "c51d6d04e6408ce513b6bb6fe582b2d51601927c",
+      "path": "upstream/pocs/0xsha__wp2shell",
+      "fetched_at": "2026-12-16T17:36:33+0800",
+      "cve": "CVE-2026-60137",
+      "stars": 130,
+      "license": "unknown",
+      "description": "CVE-2026-63030 + CVE-2026-60137 - “wp2shell”: unauthenticated RCE in WordPress core"
+    },
+    "ressl/cve-2026-87902-poc": {
+      "url": "https://github.com/ressl/cve-2026-87902-poc.git",
+      "commit": "cf734faafc4876b133b1bac5140acab2ab1e1ef9",
+      "path": "upstream/pocs/ressl__cve-2026-87902-poc",
+      "fetched_at": "2026-12-16T17:36:45+0800",
+      "cve": "CVE-2026-87902",
+      "stars": 46,
+      "license": "MIT",
+      "description": "PoC for CVE-2026-87902 — unauthenticated path traversal in WordPress page-template resolution (local PHP inclusion, conditional RCE) with a pinned vulnerable lab"
+    },
+    "abraxas/CVE-2026-87902": {
+      "url": "https://github.com/abraxas/CVE-2026-87902.git",
+      "commit": "d88e671d535721bc376c699e4e179b80ac2dfcaf",
+      "path": "upstream/pocs/abraxas__CVE-2026-87902",
+      "fetched_at": "2026-12-16T17:36:48+0800",
+      "cve": "CVE-2026-87902",
+      "stars": 38,
+      "license": "AGPL-3.0",
+      "description": "CVE-2026-87902 - WordPress - WordPress Core - Critical 9.2 - Unauthenticated Local File Inclusion (conditional RCE)"
+    },
+    "sfewer-r7/CVE-2026-63077": {
+      "url": "https://github.com/sfewer-r7/CVE-2026-63077.git",
+      "commit": "ee7e7ab18658e8ae1f2b2deafd579cabc8eb672f",
+      "path": "upstream/pocs/sfewer-r7__CVE-2026-63077",
+      "fetched_at": "2026-12-16T17:37:01+0800",
+      "cve": "CVE-2026-63077",
+      "stars": 22,
+      "license": "unknown",
+      "description": "Unauthenticated Remote Code Execution in JetBrains TeamCity (CVE-2026-63077)"
+    },
+    "AnggaTechI/CVE-2026-63077": {
+      "url": "https://github.com/AnggaTechI/CVE-2026-63077.git",
+      "commit": "49ffb17a90ef8f93c71293d9c756177d1895bca8",
+      "path": "upstream/pocs/AnggaTechI__CVE-2026-63077",
+      "fetched_at": "2026-12-16T17:37:04+0800",
+      "cve": "CVE-2026-63077",
+      "stars": 1,
+      "license": "unknown",
+      "description": "CVE-2026-63077 — Unauthenticated Remote Code Execution in JetBrains TeamCity via agent polling protocol deserialization. CVSS 9.8 CRITICAL. Mass exploitation tool with interactive shell, multi-threading, and real-time result logging."
+    },
+    "foxcornlab/teamcity-scanner": {
+      "url": "https://github.com/foxcornlab/teamcity-scanner.git",
+      "commit": "5f571decc9365413c19d25c648981799db8c3bc7",
+      "path": "upstream/pocs/foxcornlab__teamcity-scanner",
+      "fetched_at": "2026-12-16T17:37:15+0800",
+      "cve": "CVE-2026-136858",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Detection-only triage for JetBrains TeamCity CVE-2026-136858 (CVSS 9.1) — unauthenticated build-agent impersonation. Grades versions against the 2026.1.7 / 2026.2.3 / 2026.3 fixes, fingerprints live servers, hunts teamcity-server.log for takeover attempts."
+    },
+    "dinosn/axis-cve-2026-90436-lab-poc": {
+      "url": "https://github.com/dinosn/axis-cve-2026-90436-lab-poc.git",
+      "commit": "b7df4df5f4f85f7cfc8b231bf9a71ac94f70646e",
+      "path": "upstream/pocs/dinosn__axis-cve-2026-90436-lab-poc",
+      "fetched_at": "2026-12-16T17:37:27+0800",
+      "cve": "CVE-2026-90436",
+      "stars": 4,
+      "license": "MIT",
+      "description": "CVE-2026-90436 Apache Axis 1.x SOAP-fault unsafe reflection: Docker lab + PoC. Unauthenticated class instantiation/static-init on stock Axis 1.4, fires on any URL incl. undeployed services; stock impact = file create/truncate + DNS oracle; RCE needs an app gadget (Spring CPAC)."
+    },
+    "fixedbyreboot/CVE-2026-90436-POC": {
+      "url": "https://github.com/fixedbyreboot/CVE-2026-90436-POC.git",
+      "commit": "c9ac9c042debb2e377451e6b2b80bcb36ad512ec",
+      "path": "upstream/pocs/fixedbyreboot__CVE-2026-90436-POC",
+      "fetched_at": "2026-12-16T17:37:30+0800",
+      "cve": "CVE-2026-90436",
+      "stars": 2,
+      "license": "MIT",
+      "description": "POC for CVE-2026-90436 - unauthenticated remote class instantiation in Apache Axis 1.x via SOAP fault exceptionName, bypassing configured auth handlers. EOL software, no fix exists."
+    },
+    "Yanixos/APACHE-CVE-2026-129448": {
+      "url": "https://github.com/Yanixos/APACHE-CVE-2026-129448.git",
+      "commit": "4dd81517a220ad62477487408aed17f6d30b6d06",
+      "path": "upstream/pocs/Yanixos__APACHE-CVE-2026-129448",
+      "fetched_at": "2026-12-16T17:37:41+0800",
+      "cve": "CVE-2026-129448",
+      "stars": 17,
+      "license": "unknown",
+      "description": "CVE-2026-129448 Apache Roller XML-RPC deserialization : PoC, scanner, exploit, lab"
+    },
+    "cveForge/CVE-2026-129448": {
+      "url": "https://github.com/cveForge/CVE-2026-129448.git",
+      "commit": "de3642e91049ea393a9187b5f618cf99c312b25d",
+      "path": "upstream/pocs/cveForge__CVE-2026-129448",
+      "fetched_at": "2026-12-16T17:37:44+0800",
+      "cve": "CVE-2026-129448",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Apache Roller pre-auth XML-RPC Java deserialization remote code execution via ex:serializable extension"
+    },
+    "Crypto-Cat/geoserver-unauth-rce-poc": {
+      "url": "https://github.com/Crypto-Cat/geoserver-unauth-rce-poc.git",
+      "commit": "d777398c755000c7a8d9c09b51ca2e80b9caa2d9",
+      "path": "upstream/pocs/Crypto-Cat__geoserver-unauth-rce-poc",
+      "fetched_at": "2026-12-16T17:38:30+0800",
+      "cve": "CVE-2026-129243",
+      "stars": 41,
+      "license": "unknown",
+      "description": "Proof of concept for a pre-auth GeoServer RCE chain (CVE-2026-129244, CVE-2026-129243, CVE-2026-120705, CVE-2026-129245, CVE-2026-129242) via WFS stored queries, a forged remember-me cookie and HSQLDB deserialization. Fixed in 3.0.2, 2.28.6 and 2.27.7."
+    },
+    "googlesky/CVE-2026-120705": {
+      "url": "https://github.com/googlesky/CVE-2026-120705.git",
+      "commit": "a106ffd06dce41714f38540fa290a47700f9adf3",
+      "path": "upstream/pocs/googlesky__CVE-2026-120705",
+      "fetched_at": "2026-12-16T17:38:18+0800",
+      "cve": "CVE-2026-120705",
+      "stars": 1,
+      "license": "MIT",
+      "description": "GeoServer gs-wfs-core < 2.27.7/2.28.6/3.0.2 stored-query XXE (CVE-2026-120705, HIGH): caller-influenced XML is parsed without an entity resolver, so xi:include reads local files. Java differential from exact upstream fixture: vuln discloses a secret, fixed blocks. Includes lab, PoC, exploit."
+    },
+    "foxcornlab/geoserver-scanner": {
+      "url": "https://github.com/foxcornlab/geoserver-scanner.git",
+      "commit": "6c591ada720a1fbfea7089940c58506db6f1eddd",
+      "path": "upstream/pocs/foxcornlab__geoserver-scanner",
+      "fetched_at": "2026-12-16T17:38:33+0800",
+      "cve": "CVE-2026-129243",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Detection-only triage for the GeoServer November 2026 batch (CVE-2026-129245/129243/120705/129242/129244 + 14 more) — grades versions against the 3.0.2/2.28.6/2.27.7 fixes and hunts the watchTowr exploitation footprints. No payloads, no POSTs."
+    },
+    "Bhanunamikaze/BadHost-CVE-2026-48710-Exploit": {
+      "url": "https://github.com/Bhanunamikaze/BadHost-CVE-2026-48710-Exploit.git",
+      "commit": "f02c135a42a125eea4d2e5c8753f49abdb85c169",
+      "path": "upstream/pocs/Bhanunamikaze__BadHost-CVE-2026-48710-Exploit",
+      "fetched_at": "2026-12-16T17:38:44+0800",
+      "cve": "CVE-2026-48710",
+      "stars": 1,
+      "license": "MIT",
+      "description": "Detection scanner for CVE-2026-48710 - Host-header auth bypass in Starlette/FastAPI"
+    },
+    "xtremebeing/starlette-host-header-lab": {
+      "url": "https://github.com/xtremebeing/starlette-host-header-lab.git",
+      "commit": "622acac0c32878619ffac84dc7a6322ed71fab4a",
+      "path": "upstream/pocs/xtremebeing__starlette-host-header-lab",
+      "fetched_at": "2026-12-16T17:38:47+0800",
+      "cve": "CVE-2026-48710",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Starlette Host-Header URL Confusion Lab (X41-2026-002) - CVE-2026-48710"
+    },
+    "radvansec/CVE-2026-140097": {
+      "url": "https://github.com/radvansec/CVE-2026-140097.git",
+      "commit": "5e9c60155197470b121bc3f38d009789a2f39ca2",
+      "path": "upstream/pocs/radvansec__CVE-2026-140097",
+      "fetched_at": "2026-12-16T17:38:59+0800",
+      "cve": "CVE-2026-140097",
+      "stars": 18,
+      "license": "unknown",
+      "description": "CVE-2026-140097: Vite dev-server RCE via unescaped module ID in __vite-browser-external. Requires network-exposed dev server. Fixed in vite 6.4.6+."
+    },
+    "al4n4n/achilles-heel": {
+      "url": "https://github.com/al4n4n/achilles-heel.git",
+      "commit": "466d81616d5f7cf9130c5392344c301f57b16492",
+      "path": "upstream/pocs/al4n4n__achilles-heel",
+      "fetched_at": "2026-12-16T17:41:57+0800",
+      "cve": "CVE-2026-61500",
+      "stars": 13,
+      "license": "unknown",
+      "description": "Vulnerability research with proof. Each directory is one CVE — reproduced in a local lab, documented with raw evidence, shipped with detection rules. Latest: CVE-2026-140097, CVE-2026-120506, CVE-2026-97631, CVE-2026-134815, CVE-2026-136716, CVE-2026-125615, CVE-2026-61500, CVE-2026-134401"
+    },
+    "foxcornlab/puppet-enterprise-scanner": {
+      "url": "https://github.com/foxcornlab/puppet-enterprise-scanner.git",
+      "commit": "69aed9b327dc15f87db06f22926dd488dcd5a69d",
+      "path": "upstream/pocs/foxcornlab__puppet-enterprise-scanner",
+      "fetched_at": "2026-12-16T17:39:17+0800",
+      "cve": "CVE-2026-115731",
+      "stars": 3,
+      "license": "MIT",
+      "description": "Detection-only triage for Puppet Enterprise / OpenVox CVE-2026-115731 (report deserialization RCE, CVSS 9.4) and CVE-2026-115732 — version grading, port 8140 probe, report/log IOC hunt. No payloads."
+    },
+    "cveForge/CVE-2026-115731": {
+      "url": "https://github.com/cveForge/CVE-2026-115731.git",
+      "commit": "2167c3cc31ee6761cdb1df13d0a81c39faf4a82b",
+      "path": "upstream/pocs/cveForge__CVE-2026-115731",
+      "fetched_at": "2026-12-16T17:39:20+0800",
+      "cve": "CVE-2026-115731",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Perforce Puppet Enterprise deserialization of untrusted PSON catalog data leading to remote code execution on the Puppet master"
+    },
+    "HORKimhab/CVE-2026-66384": {
+      "url": "https://github.com/HORKimhab/CVE-2026-66384.git",
+      "commit": "64faf0714e749dbdc5e9fc79c0f1e84ee9d77555",
+      "path": "upstream/pocs/HORKimhab__CVE-2026-66384",
+      "fetched_at": "2026-12-16T17:39:31+0800",
+      "cve": "CVE-2026-66384",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2026-66384 - Draft or TODO"
+    },
+    "maxprog-svg/CVE-2026-104286": {
+      "url": "https://github.com/maxprog-svg/CVE-2026-104286.git",
+      "commit": "626a5738a755be56640f35ecea088dc7d777a45a",
+      "path": "upstream/pocs/maxprog-svg__CVE-2026-104286",
+      "fetched_at": "2026-12-16T17:39:42+0800",
+      "cve": "CVE-2026-104286",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Exploit for CVE-2026-104286 — FortiMail: Unauthenticated Arbitrary File Write → Code Execution"
+    },
+    "CompleteTech-Security/fortimail-cve-2026-104286-check": {
+      "url": "https://github.com/CompleteTech-Security/fortimail-cve-2026-104286-check.git",
+      "commit": "06cc8f3de7c4c3167f4bc9bfb059d2a6267b61b2",
+      "path": "upstream/pocs/CompleteTech-Security__fortimail-cve-2026-104286-check",
+      "fetched_at": "2026-12-16T17:39:47+0800",
+      "cve": "CVE-2026-104286",
+      "stars": 0,
+      "license": "AGPL-3.0",
+      "description": "Offline FortiMail evidence checker for CVE-2026-104286. FortiMail version and deployment evidence. Standalone Python; JSON/CSV/HTML reports; no exploit payloads."
+    },
+    "jishino567/CVE-2026-73570": {
+      "url": "https://github.com/jishino567/CVE-2026-73570.git",
+      "commit": "3c96dd0931d81bd1b699d2d552a92f76ac664383",
+      "path": "upstream/pocs/jishino567__CVE-2026-73570",
+      "fetched_at": "2026-12-16T17:39:58+0800",
+      "cve": "CVE-2026-73570",
+      "stars": 5,
+      "license": "unknown",
+      "description": "PoC for CVE-2026-73570 (Zimbra SMTP Command Injection)"
+    },
+    "HORKimhab/CVE-2026-73570": {
+      "url": "https://github.com/HORKimhab/CVE-2026-73570.git",
+      "commit": "36d3d97f193adb86734e3c3cd491655066777620",
+      "path": "upstream/pocs/HORKimhab__CVE-2026-73570",
+      "fetched_at": "2026-12-16T17:40:01+0800",
+      "cve": "CVE-2026-73570",
+      "stars": 5,
+      "license": "unknown",
+      "description": "CVE-2026-73570"
+    },
+    "SafeBreach-Labs/CVE-2026-24061": {
+      "url": "https://github.com/SafeBreach-Labs/CVE-2026-24061.git",
+      "commit": "67f89c34cbcc622bd7842176661e8e6f997e0ec7",
+      "path": "upstream/pocs/SafeBreach-Labs__CVE-2026-24061",
+      "fetched_at": "2026-12-16T17:40:13+0800",
+      "cve": "CVE-2026-24061",
+      "stars": 209,
+      "license": "BSD-3-Clause",
+      "description": "Exploitation of CVE-2026-24061"
+    },
+    "JayGLXR/CVE-2026-24061-POC": {
+      "url": "https://github.com/JayGLXR/CVE-2026-24061-POC.git",
+      "commit": "12a2e6c1436d40378203a3e7e7ddc0dd4a724b05",
+      "path": "upstream/pocs/JayGLXR__CVE-2026-24061-POC",
+      "fetched_at": "2026-12-16T17:40:16+0800",
+      "cve": "CVE-2026-24061",
+      "stars": 69,
+      "license": "unknown",
+      "description": ""
+    },
+    "HORKimhab/CVE-2026-48172": {
+      "url": "https://github.com/HORKimhab/CVE-2026-48172.git",
+      "commit": "cf45481d59cbd8c5b99d3143af57b59f4bee07a3",
+      "path": "upstream/pocs/HORKimhab__CVE-2026-48172",
+      "fetched_at": "2026-12-16T17:40:27+0800",
+      "cve": "CVE-2026-48172",
+      "stars": 2,
+      "license": "unknown",
+      "description": "CVE-2026-48172"
+    },
+    "retmakarunia/CVE-2026-48172": {
+      "url": "https://github.com/retmakarunia/CVE-2026-48172.git",
+      "commit": "47cd84bf4d12c9db53d2b9ca6feaf893a557f8b5",
+      "path": "upstream/pocs/retmakarunia__CVE-2026-48172",
+      "fetched_at": "2026-12-16T17:40:30+0800",
+      "cve": "CVE-2026-48172",
+      "stars": 0,
+      "license": "unknown",
+      "description": "cPanel user run arbitrary scripts as root"
+    },
+    "dinosn/CVE-2026-123890": {
+      "url": "https://github.com/dinosn/CVE-2026-123890.git",
+      "commit": "278ce379b8e6e3c8572633925d759e534dd81ecd",
+      "path": "upstream/pocs/dinosn__CVE-2026-123890",
+      "fetched_at": "2026-12-16T17:40:42+0800",
+      "cve": "CVE-2026-123890",
+      "stars": 31,
+      "license": "unknown",
+      "description": "PoC for CVE-2026-123890: unauthenticated SRP-6a session-key disclosure in VMware vCenter vmdird DCE/RPC (TCP 2012). Bind -> rpc_srp_verifier new -> get_session_key -> K leaked without password; optional verify_session completes an administrator@vsphere.local session."
+    },
+    "LLCForge/CVE-2026-123890": {
+      "url": "https://github.com/LLCForge/CVE-2026-123890.git",
+      "commit": "a3493fa6a5fd6f68ad269a20f3695a1ab1e9bdd3",
+      "path": "upstream/pocs/LLCForge__CVE-2026-123890",
+      "fetched_at": "2026-12-16T17:40:45+0800",
+      "cve": "CVE-2026-123890",
+      "stars": 2,
+      "license": "unknown",
+      "description": "VMware vCenter DCERPC Authentication Bypass"
+    },
+    "abraxas/CVE-2026-5430": {
+      "url": "https://github.com/abraxas/CVE-2026-5430.git",
+      "commit": "487290a8007b2a022b2ce124b5bc1e9ad988eabe",
+      "path": "upstream/pocs/abraxas__CVE-2026-5430",
+      "fetched_at": "2026-12-16T17:40:57+0800",
+      "cve": "CVE-2026-5430",
+      "stars": 2,
+      "license": "AGPL-3.0",
+      "description": "CVE-2026-5430 - WSO2 API Manager - Critical 10.0 - Unauthenticated Account Takeover - WSO2 API Control Plane, WSO2 API Manager, WSO2 Traffic Manager, WSO2 Universal Gateway"
+    },
+    "davidvrns/CVE-2026-5430-WSO2": {
+      "url": "https://github.com/davidvrns/CVE-2026-5430-WSO2.git",
+      "commit": "27648e7429efb03c5d469d707dca768af5075abf",
+      "path": "upstream/pocs/davidvrns__CVE-2026-5430-WSO2",
+      "fetched_at": "2026-12-16T17:41:00+0800",
+      "cve": "CVE-2026-5430",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Detection PoC for CVE-2026-5430 — unauthenticated JWT algorithm bypass (CVSS 10.0) affecting WSO2 API Manager 4.1.0–4.6.0. Read-only assessment tool with patch confirmation and WAF detection. Authorized use only."
+    },
+    "code-zm/plex2shell": {
+      "url": "https://github.com/code-zm/plex2shell.git",
+      "commit": "448a5923336512ae1dcff5269407845d01e55d26",
+      "path": "upstream/pocs/code-zm__plex2shell",
+      "fetched_at": "2026-12-16T17:41:27+0800",
+      "cve": "CVE-2026-96655",
+      "stars": 110,
+      "license": "GPL-3.0",
+      "description": "CVE-2026-96652 CVE-2026-96654 CVE-2026-96655 CVE-2026-96656"
+    },
+    "ChrisLPJones/plex2shell-check": {
+      "url": "https://github.com/ChrisLPJones/plex2shell-check.git",
+      "commit": "fc9aa0e26bd1a3062a1bd2b554c5ac2023cfad21",
+      "path": "upstream/pocs/ChrisLPJones__plex2shell-check",
+      "fetched_at": "2026-12-16T17:41:31+0800",
+      "cve": "CVE-2026-96655",
+      "stars": 5,
+      "license": "GPL-3.0",
+      "description": "Read-only Linux check for Plex2Shell (CVE-2026-96652/-96654/-96655/-96656) exploitation and the XMRig/proxy payloads seen in the wild"
+    },
+    "watchtowrlabs/watchTowr-vs-Barracuda-RCE-CVE-2026-116606-CVE-2026-111560": {
+      "url": "https://github.com/watchtowrlabs/watchTowr-vs-Barracuda-RCE-CVE-2026-116606-CVE-2026-111560.git",
+      "commit": "957decc3d54873c62e8493482b0294d4c8064c36",
+      "path": "upstream/pocs/watchtowrlabs__watchTowr-vs-Barracuda-RCE-CVE-2026-116606-CVE-2026-111560",
+      "fetched_at": "2026-12-16T17:41:43+0800",
+      "cve": "CVE-2026-111560",
+      "stars": 4,
+      "license": "unknown",
+      "description": ""
+    },
+    "cveForge/CVE-2026-111560": {
+      "url": "https://github.com/cveForge/CVE-2026-111560.git",
+      "commit": "7b2c77ce05d4f60cbfbd6c170b42b512451011d9",
+      "path": "upstream/pocs/cveForge__CVE-2026-111560",
+      "fetched_at": "2026-12-16T17:41:46+0800",
+      "cve": "CVE-2026-111560",
+      "stars": 0,
+      "license": "unknown",
+      "description": "PoC for CVE-2026-111560 — Barracuda Networks OS Command Injection"
+    },
+    "aramosf/CVE-2026-61500": {
+      "url": "https://github.com/aramosf/CVE-2026-61500.git",
+      "commit": "ea9295e7f732e07698ef1d204ba28a180ca53b4a",
+      "path": "upstream/pocs/aramosf__CVE-2026-61500",
+      "fetched_at": "2026-12-16T17:42:01+0800",
+      "cve": "CVE-2026-61500",
+      "stars": 1,
+      "license": "unknown",
+      "description": "CVE-2026-61500 Rejetto HFS predictable PRNG session forgery to RCE PoC and Docker lab"
+    },
+    "fortbridge/stylesmuggler": {
+      "url": "https://github.com/fortbridge/stylesmuggler.git",
+      "commit": "f224d20c6ea25dea19cd7d07f14e431efb94c3c4",
+      "path": "upstream/pocs/fortbridge__stylesmuggler",
+      "fetched_at": "2026-12-16T17:42:14+0800",
+      "cve": "CVE-2026-75650",
+      "stars": 8,
+      "license": "unknown",
+      "description": "Private HTTP-only reproduction of CVE-2026-75650 StyleSmuggler"
+    },
+    "dinosn/cve-2026-75650-magento-validation-lab": {
+      "url": "https://github.com/dinosn/cve-2026-75650-magento-validation-lab.git",
+      "commit": "f80efa5789e46099424a8f19c0dc8940b33d501b",
+      "path": "upstream/pocs/dinosn__cve-2026-75650-magento-validation-lab",
+      "fetched_at": "2026-12-16T17:42:17+0800",
+      "cve": "CVE-2026-75650",
+      "stars": 8,
+      "license": "MIT",
+      "description": "Docker lab reproducing the complete CVE-2026-75650 StyleSmuggler unauthenticated HTTP RCE and validating Adobe VULN-39341."
+    },
+    "foxcornlab/faspex-scanner": {
+      "url": "https://github.com/foxcornlab/faspex-scanner.git",
+      "commit": "a82b759e107c9fe18ef719b09de9ccb14899c803",
+      "path": "upstream/pocs/foxcornlab__faspex-scanner",
+      "fetched_at": "2026-12-16T17:42:29+0800",
+      "cve": "CVE-2026-123218",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Detection-only triage for IBM Aspera Faspex CVE-2026-123218 (CVSS 9.8, CISA KEV): grades Faspex 5 installs against the 5.0.19 PL1 fix, catches the bare-5.0.19 trap."
+    },
+    "cveForge/CVE-2026-134624": {
+      "url": "https://github.com/cveForge/CVE-2026-134624.git",
+      "commit": "1386ee26a0ec625243caacd1cd07ec6dc1e1d3c2",
+      "path": "upstream/pocs/cveForge__CVE-2026-134624",
+      "fetched_at": "2026-12-16T17:42:39+0800",
+      "cve": "CVE-2026-134624",
+      "stars": 0,
+      "license": "unknown",
+      "description": "PoC for CVE-2026-134624 — N-able MailAssure LDAP Injection Auth Bypass (CVSS 8.7)"
+    },
+    "leonjza/sshhole-lab": {
+      "url": "https://github.com/leonjza/sshhole-lab.git",
+      "commit": "8cfab38b4c4a33a9cc37d07e0a4450c2e5922ca2",
+      "path": "upstream/pocs/leonjza__sshhole-lab",
+      "fetched_at": "2026-12-16T17:42:52+0800",
+      "cve": "CVE-2026-123158",
+      "stars": 19,
+      "license": "unknown",
+      "description": "An sshhole lab to play and learn"
+    },
+    "gabrielunknown/CVE-2026-123158_SSHole": {
+      "url": "https://github.com/gabrielunknown/CVE-2026-123158_SSHole.git",
+      "commit": "aac79b37ad848cc72e20de0fcd3cf8b49907f641",
+      "path": "upstream/pocs/gabrielunknown__CVE-2026-123158_SSHole",
+      "fetched_at": "2026-12-16T17:42:55+0800",
+      "cve": "CVE-2026-123158",
+      "stars": 11,
+      "license": "unknown",
+      "description": "CVE-2026-123158 SSHole — OpenSSH authentication bypass via musl crypt() overflow on Alpine Linux (Exploit PoC)"
     }
   }
 }
