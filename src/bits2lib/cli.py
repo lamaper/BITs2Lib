@@ -20,6 +20,7 @@ from .index import _read_meta, build_index, catalog_signature, search
 from .lab import compose
 from .new import NewError, new_vuln
 from .runner import RunError, build_plan, execute
+from .views import search_service, show_payload
 
 
 def _emit_json(obj) -> None:
@@ -49,20 +50,9 @@ def cmd_find(args) -> int:
             pass
         query = (query + "\n" + text[:8000]).strip()
 
-    cfg = None if args.lexical else EmbedConfig.from_env()
-    embed_fn = None
-    qvec = None
-    if cfg is not None:
-        embed_fn = lambda texts: embed_texts(cfg, texts)  # noqa: E731
-        if query:
-            try:
-                qvec = embed_texts(cfg, [query])[0]
-            except Exception as exc:  # noqa: BLE001
-                print(f"[b2l] embedding 服务不可用，降级为 lexical: {exc}", file=sys.stderr)
-
     auth = "none" if args.no_auth else args.auth
     oob = "none" if args.no_oob else args.oob
-    res = search(
+    res = search_service(
         cat,
         query,
         cls=args.cls,
@@ -71,8 +61,8 @@ def cmd_find(args) -> int:
         auth=auth,
         oob=oob,
         limit=args.top,
-        qvec=qvec,
-        embed_fn=embed_fn,
+        lexical=args.lexical,
+        on_warn=lambda msg: print(msg, file=sys.stderr),
     )
 
     if args.json:
@@ -119,32 +109,11 @@ def cmd_show(args) -> int:
     if rec is None:
         return _fail(f"catalog 中没有 {args.id}（别名也可以查）")
 
-    recipes_out = []
-    for ref in rec.recipes:
-        d = cat.recipe_dir(rec, ref)
-        item: dict = {
-            "ref": ref.model_dump(),
-            "name": ref.dir_name,
-            "path": str(d),
-            "exists": d.is_dir(),
-            "manifest": None,
-            "notes_md": None,
-            "files": [],
-        }
-        if d.is_dir():
-            item["files"] = sorted(p.name for p in d.iterdir())
-            if (d / "recipe.yaml").is_file():
-                try:
-                    item["manifest"] = cat.load_recipe(d).model_dump()
-                except Exception as exc:  # noqa: BLE001
-                    item["error"] = str(exc)
-            if (d / "notes.md").is_file():
-                item["notes_md"] = (d / "notes.md").read_text(encoding="utf-8")
-        recipes_out.append(item)
-
+    data = show_payload(cat, rec)
     if args.json:
-        _emit_json({"vuln": rec.model_dump(by_alias=True), "recipes": recipes_out})
+        _emit_json(data)
         return 0
+    recipes_out = data["recipes"]
 
     lines: list[str] = [f"{rec.id}  {rec.title}"]
     if rec.aliases:
@@ -400,6 +369,14 @@ def cmd_tui(args) -> int:
     return cmd_show(argparse.Namespace(id=vid, json=False))
 
 
+# --------------------------------------------------------------------------- web
+def cmd_web(args) -> int:
+    cat = Catalog.discover()
+    from .web import serve
+
+    return serve(cat, host=args.host, port=args.port, open_browser=not args.no_open)
+
+
 # --------------------------------------------------------------------------- parser
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="b2l", description="BITs2Lib — CTF n-day 知识库与可执行 recipe 库（人机共用，离线可用）")
@@ -467,6 +444,12 @@ def build_parser() -> argparse.ArgumentParser:
     pn.add_argument("-r", "--recipe", action="append", help="同时创建 recipe 骨架（可多次）")
     pn.add_argument("--json", action="store_true")
     pn.set_defaults(func=cmd_new)
+
+    pw = sub.add_parser("web", help="启动本地 Web UI（给人类查索引、看详情、复制命令、做指纹匹配）")
+    pw.add_argument("--host", default="127.0.0.1", help="监听地址（默认仅本机）")
+    pw.add_argument("--port", type=int, default=8787)
+    pw.add_argument("--no-open", action="store_true", help="不自动打开浏览器")
+    pw.set_defaults(func=cmd_web)
 
     pt = sub.add_parser("tui", help="人类用：fzf 模糊搜 + 右侧预览")
     pt.add_argument("query", nargs="*")

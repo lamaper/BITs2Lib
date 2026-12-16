@@ -38,6 +38,7 @@ b2l find --response runs/xxx.json --json                           # 6. 失败�
 - 向量：仅当 `index` 里有向量且本地 embedding 服务可达（`B2L_EMBED_BASE_URL`）时启用，与词法做 RRF 融合；服务不可达会自动降级为词法，不要因此卡住。
 - 过滤：`--cls` 前缀匹配（`rce` 命中 `rce/deserialization`）；`--no-auth` / `--no-oob` 优先用，赛场上免认证免外带的洞最值钱。
 - 索引：`index/` 是生成物，catalog 变化后首次检索自动重建，无需手动 `index build`。
+- `b2l web` / `b2l tui` 是给人类队友的入口（同一套 `views.py` 逻辑），你不需要启动或调用它们；人类可能同时在 Web UI 里查同一个库。
 
 ## 赛中新发现怎么沉淀
 

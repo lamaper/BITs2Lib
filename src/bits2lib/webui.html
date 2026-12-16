@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BITs2Lib — CTF n-day 索引</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c2410c'/><text x='16' y='21.5' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23fff7ed'>b2</text></svg>">
+<style>
+:root{
+  --bg:#f4f1ec; --panel:#fffdf8; --panel-2:#f8f5ef; --ink:#1b1815; --muted:#6d665e; --faint:#9b9389;
+  --line:#e5dfd5; --line-2:#d2cabd;
+  --accent:#c2410c; --accent-2:#9a3412; --accent-soft:#ffedd5; --accent-ink:#fff7ed;
+  --ok:#166534; --ok-soft:#dcfce7; --warn:#92400e; --warn-soft:#fef3c7; --bad:#b91c1c; --bad-soft:#fee2e2;
+  --blue:#1d4ed8; --blue-soft:#dbeafe; --violet:#6d28d9; --violet-soft:#ede9fe;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131110; --panel:#1b1816; --panel-2:#221e1b; --ink:#f0eae2; --muted:#a89f95; --faint:#7d746a;
+    --line:#2d2824; --line-2:#3c3530;
+    --accent:#ff7a45; --accent-2:#ff9466; --accent-soft:#3a1f12; --accent-ink:#1c110a;
+    --ok:#4ade80; --ok-soft:#12301d; --warn:#fbbf24; --warn-soft:#33250c; --bad:#f87171; --bad-soft:#3b1717;
+    --blue:#7db4ff; --blue-soft:#152740; --violet:#c4b5fd; --violet-soft:#2a2145;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 28px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 14px/1 var(--mono);letter-spacing:-.02em}
+.name{font-weight:650;font-size:15px;letter-spacing:-.01em;line-height:1.2}
+.sub{font-size:11.5px;color:var(--muted)}
+.pill{font:500 11.5px/1 var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);background:var(--panel);white-space:nowrap}
+
+main{max-width:1280px;margin:0 auto;padding:20px 28px 40px}
+.controls{display:flex;flex-direction:column;gap:11px;margin-bottom:16px}
+.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;align-self:flex-start}
+.tab{border:0;background:transparent;padding:6px 15px;border-radius:7px;font-size:13px;color:var(--muted);font-weight:550}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--ink);color:var(--bg)}
+#searchPane,#fpPane{display:flex;flex-direction:column;gap:11px}
+#fpPane[hidden],#searchPane[hidden],#clearQ[hidden]{display:none}
+.searchbox{display:flex;gap:8px}
+.searchbox input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-size:15px;outline:none;font-family:var(--sans)}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#fpInput{font-family:var(--mono);font-size:13px}
+.btn{border:1px solid var(--line-2);background:var(--panel);border-radius:10px;padding:0 16px;height:46px;font-weight:550;font-size:13.5px;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-2);color:var(--accent-ink)}
+.ghost{border:0;background:transparent;color:var(--muted);font-size:12.5px;padding:0 6px}
+.ghost:hover{color:var(--accent)}
+
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chipgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flabel{font:500 10.5px var(--mono);color:var(--faint);letter-spacing:.08em;margin-right:2px}
+.chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12.5px;font-weight:500}
+.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sep{width:1px;height:18px;background:var(--line-2);margin:0 2px}
+.toggle{height:30px;padding:0 12px;border-radius:999px;border:1px dashed var(--line-2);background:transparent;color:var(--muted);font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.toggle::before{content:"";width:7px;height:7px;border-radius:2px;border:1px solid currentColor}
+.toggle:hover{color:var(--ink);border-color:var(--line-2)}
+.toggle.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.toggle.on::before{background:var(--accent);border-color:var(--accent)}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,.95fr);gap:18px;align-items:start}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);padding:2px 4px 8px;font-variant-numeric:tabular-nums}
+.list-head .hint{font:11px var(--mono);color:var(--faint);white-space:nowrap}
+.results{display:flex;flex-direction:column;gap:8px}
+.item{position:relative;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px 14px 11px 16px;cursor:pointer;transition:border-color .12s}
+.item:hover{border-color:var(--line-2)}
+.item.active{border-color:var(--accent)}
+.item.active::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--accent)}
+.item-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:2px}
+.cid{font:600 12.5px var(--mono);letter-spacing:.01em}
+.score{font:11px var(--mono);color:var(--faint);white-space:nowrap}
+.item-title{font-size:14.5px;font-weight:600;letter-spacing:-.005em;line-height:1.45;margin-bottom:7px;word-break:break-word}
+.meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font:600 11px var(--mono);letter-spacing:.02em;white-space:nowrap}
+.g-rce{background:var(--bad-soft);color:var(--bad)}
+.g-auth_bypass{background:var(--warn-soft);color:var(--warn)}
+.g-file_read{background:var(--blue-soft);color:var(--blue)}
+.g-file_write,.g-ssrf{background:var(--violet-soft);color:var(--violet)}
+.g-leak,.g-other{background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
+.badge.plain{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.badge.plain.ok{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.badge.plain.warn{border-color:transparent;background:var(--warn-soft);color:var(--warn)}
+.tag{font:11.5px var(--mono);color:var(--muted);background:var(--panel-2);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.recipe-chip{font:11.5px var(--mono);color:var(--ink);border:1px solid var(--line-2);border-radius:4px;padding:1px 6px;display:inline-flex;gap:5px;align-items:center;background:var(--panel)}
+.recipe-chip i{width:6px;height:6px;border-radius:50%;background:var(--faint);display:inline-block}
+.recipe-chip.v i{background:var(--ok)}
+.matched{margin-top:7px;display:flex;flex-direction:column;gap:2px}
+.matched span{font:11.5px/1.55 var(--mono);color:var(--muted);word-break:break-all}
+.matched span::before{content:"· ";color:var(--accent)}
+
+.detail-col{position:sticky;top:68px;max-height:calc(100vh - 88px);overflow:auto;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px 18px;scrollbar-width:thin}
+.detail-col.empty{display:grid;place-items:center;min-height:300px;padding:28px;text-align:center}
+.ph-title{font-weight:600;color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.ph-sub{font-size:12.5px;color:var(--faint);margin-top:4px;line-height:1.7}
+.d-id{font:600 12.5px var(--mono);color:var(--accent);letter-spacing:.01em}
+.d-title{font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.4;margin:4px 0 9px}
+.d-alias{font:12px var(--mono);color:var(--muted);margin-top:9px}
+.block{margin-top:15px;padding-top:13px;border-top:1px dashed var(--line)}
+.block h3{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+ul.need{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+ul.need li{position:relative;padding-left:15px;font-size:13px}
+ul.need li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:1px;background:var(--accent);transform:rotate(45deg)}
+.aff{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.aff:last-child{border-bottom:0;padding-bottom:0}
+.aff:first-of-type{padding-top:0}
+.aff .prod{font-weight:600;margin-bottom:4px}
+.aff .ver{font:12px/1.55 var(--mono);display:block;background:var(--panel-2);padding:4px 7px;border-radius:5px;white-space:pre-wrap;word-break:break-word}
+.aff .fixed{font:11.5px/1.5 var(--mono);color:var(--ok);display:block;margin-top:4px;word-break:break-word}
+.fp-row{display:flex;gap:8px;font:12px/1.6 var(--mono);margin-bottom:3px}
+.fp-row .k{color:var(--faint);min-width:46px;flex-shrink:0}
+.fp-row .v{word-break:break-all}
+.recipe{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--panel-2)}
+.recipe:last-child{margin-bottom:0}
+.recipe-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.recipe-name{font:600 13px var(--mono)}
+.recipe-sum{font-size:12.5px;color:var(--muted);margin:4px 0 7px}
+.cmd{display:flex;align-items:stretch;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;background:var(--panel)}
+.cmd code{flex:1;padding:7px 9px;font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all}
+.cmd .copy{border:0;border-left:1px solid var(--line-2);background:transparent;padding:0 10px;font:11.5px var(--mono);color:var(--muted);flex-shrink:0}
+.cmd .copy:hover{color:var(--accent);background:var(--accent-soft)}
+.vars-line{font:11.5px/1.6 var(--mono);color:var(--muted);margin-top:6px;word-break:break-word}
+details.md{margin-top:8px}
+details.md summary{cursor:pointer;color:var(--muted);font:11.5px var(--mono)}
+details.md pre{white-space:pre-wrap;word-break:break-word;font:12px/1.65 var(--mono);background:var(--panel);border:1px solid var(--line);padding:8px 10px;border-radius:6px;margin:6px 0 0}
+.notes{white-space:pre-wrap;font-size:13px;line-height:1.7}
+.refs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.refs a{font:12px/1.6 var(--mono);word-break:break-all}
+.d-next{margin-top:14px;font:11px/1.6 var(--mono);color:var(--faint);word-break:break-all}
+.empty-inline{font-size:12.5px;color:var(--faint)}
+.empty-note{padding:26px 14px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line-2);border-radius:10px}
+.empty-sub{font-size:12px;color:var(--faint);margin-top:5px;line-height:1.6}
+footer{max-width:1280px;margin:0 auto;padding:0 28px 28px;font:11px var(--mono);color:var(--faint);display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+kbd{font:10.5px var(--mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--muted);background:var(--panel);margin-right:2px}
+
+@media (max-width:980px){
+  .workspace{grid-template-columns:1fr}
+  .detail-col{position:static;max-height:none}
+  main{padding:16px 16px 32px}
+  .top{padding:10px 16px}
+  footer{padding:0 16px 22px}
+  .list-head .hint{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">b2</span>
+    <div>
+      <div class="name">BITs2Lib</div>
+      <div class="sub">CTF n-day 索引 · 人机共用 · 离线</div>
+    </div>
+  </div>
+  <span id="modeBadge" class="pill">…</span>
+</header>
+
+<main>
+  <section class="controls">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="search" role="tab">漏洞检索</button>
+      <button class="tab" data-tab="fp" role="tab">指纹匹配</button>
+    </div>
+
+    <div id="searchPane">
+      <div class="searchbox">
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜 CVE 号 / React2Shell / 反序列化 / 报错症状…    按 / 聚焦">
+        <button id="clearQ" class="ghost" hidden>清空</button>
+      </div>
+      <div class="filters">
+        <div class="chipgroup" id="goalChips">
+          <span class="flabel">GOAL</span>
+          <button class="chip on" data-goal="">全部</button>
+          <button class="chip" data-goal="rce">RCE</button>
+          <button class="chip" data-goal="file_read">文件读</button>
+          <button class="chip" data-goal="auth_bypass">认证绕过</button>
+        </div>
+        <span class="sep"></span>
+        <button class="toggle" data-toggle="auth">免认证</button>
+        <button class="toggle" data-toggle="oob">免外带</button>
+      </div>
+    </div>
+
+    <div id="fpPane" hidden>
+      <div class="searchbox">
+        <input id="fpInput" type="text" autocomplete="off" spellcheck="false" placeholder="题目源码目录（含 package.json / composer.json / requirements.txt …）或 http://10.1.3.7:8080">
+        <button id="fpBtn" class="btn primary">指纹匹配</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="list-col">
+      <div class="list-head">
+        <span id="listMeta">加载中…</span>
+        <span class="hint">↑↓ 选择 · / 搜索</span>
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+    <aside id="detail" class="detail-col empty">
+      <div>
+        <div class="ph-title">选中一条漏洞查看详情</div>
+        <div class="ph-sub">前置条件 · 指纹 · 可复制的 <code>b2l run</code> 命令 · 踩坑笔记</div>
+        <div class="ph-sub">没有线索时，切到「指纹匹配」把源码目录或 URL 丢进来</div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <span><kbd>/</kbd>聚焦搜索</span>
+  <span><kbd>↑</kbd><kbd>↓</kbd>选择</span>
+  <span><kbd>Esc</kbd>取消选中</span>
+  <span>数据来自本地 catalog/ · 命令默认带 --dry，不会直接发请求</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const SNAP = window.__SNAPSHOT__ || null;
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  const GOAL_LABEL = { rce: "RCE", file_read: "文件读", file_write: "文件写", auth_bypass: "认证绕过", ssrf: "SSRF", leak: "信息泄露", other: "其他" };
+  const AUTH_LABEL = { none: "免认证", user: "需登录", admin: "需管理员" };
+  const OOB_LABEL = { none: "免外带", dns: "需 DNS 外带", http: "需 HTTP 外带", any: "需外带" };
+
+  const state = { tab: "search", q: "", goal: "", auth: false, oob: false, selected: null, cache: new Map(), seq: 0, fpSeq: 0 };
+
+  function h(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  async function getJSON(url) {
+    const r = await fetch(url, { headers: { Accept: "application/json" } });
+    let data = null;
+    try { data = await r.json(); } catch (e) { data = { error: "响应解析失败" }; }
+    if (!r.ok) throw new Error((data && data.error) || ("HTTP " + r.status));
+    return data;
+  }
+
+  async function apiSearch(params) { return SNAP ? SNAP.search : getJSON("/api/search?" + params.toString()); }
+  async function apiShow(id) { return SNAP ? SNAP.show : getJSON("/api/show?id=" + encodeURIComponent(id)); }
+  async function apiFp(target) { return SNAP ? (SNAP.fp || { error: "demo" }) : getJSON("/api/fp?target=" + encodeURIComponent(target)); }
+
+  function badgeGoal(goal) {
+    return h("span", "badge g-" + (goal || "other"), GOAL_LABEL[goal] || goal || "其他");
+  }
+  function recipeChip(name, verified) {
+    const c = h("span", "recipe-chip" + (verified ? " v" : ""));
+    c.append(h("i"), document.createTextNode(name));
+    c.title = verified ? "已通过 lab 验证" : "未验证（骨架/草稿）";
+    return c;
+  }
+
+  async function loadMeta() {
+    const b = $("#modeBadge");
+    if (SNAP) { b.textContent = SNAP.meta || "词法 FTS5"; return; }
+    try {
+      const m = await getJSON("/api/meta");
+      if (m.embed_configured && m.vectors > 0) b.textContent = "混合检索 · " + m.records + " 条";
+      else if (m.embed_configured) b.textContent = "FTS5 词法 · " + m.records + " 条 · 向量未构建";
+      else b.textContent = "FTS5 词法 · " + m.records + " 条";
+      b.title = "向量数 " + m.vectors + (m.embed_configured ? " · embedding 服务已配置" : " · 未配置 B2L_EMBED_BASE_URL，纯词法检索");
+    } catch (e) { b.textContent = "离线"; }
+  }
+
+  function emptyNote(text, sub) {
+    const w = h("div", "empty-note");
+    w.append(h("div", null, text));
+    if (sub) w.append(h("div", "empty-sub", sub));
+    return w;
+  }
+
+  function resultItem(r) {
+    const it = h("article", "item");
+    it.dataset.id = r.id;
+    const top = h("div", "item-top");
+    top.append(h("span", "cid", r.id), h("span", "score", r.score != null ? Number(r.score).toFixed(4) : ""));
+    it.append(top, h("div", "item-title", r.title));
+    const meta = h("div", "meta");
+    meta.append(badgeGoal(r.goal));
+    meta.append(h("span", "badge plain", AUTH_LABEL[r.auth] || ("auth:" + r.auth)));
+    meta.append(h("span", "badge plain", OOB_LABEL[r.oob] || ("oob:" + r.oob)));
+    const tags = r.tags || [];
+    tags.slice(0, 4).forEach(t => meta.append(h("span", "tag", t)));
+    if (tags.length > 4) meta.append(h("span", "tag", "+" + (tags.length - 4)));
+    (r.recipes || []).forEach(n => meta.append(recipeChip(n, !!(r.verified && r.verified[n]))));
+    it.append(meta);
+    it.addEventListener("click", () => select(r.id, { scroll: window.matchMedia("(max-width:980px)").matches }));
+    return it;
+  }
+
+  function renderResults(res) {
+    const box = $("#results");
+    box.replaceChildren();
+    if (res.error) { box.append(emptyNote("检索失败: " + res.error)); return; }
+    const n = res.results.length;
+    $("#listMeta").textContent = n + " 条结果" + (res.vector ? " · 混合召回" : "") + (res.rebuilt ? " · 已重建索引" : "");
+    if (!n) {
+      box.append(emptyNote("没有命中的记录", "换个更宽的关键词，或去掉过滤条件；也可以用 b2l new 把新漏洞入库"));
+      return;
+    }
+    res.results.forEach(r => box.append(resultItem(r)));
+    const prefer = (SNAP && SNAP.select) || state.selected;
+    const keep = res.results.find(r => r.id === prefer) || res.results[0];
+    select(keep.id, { scroll: false });
+  }
+
+  function block(title) {
+    const b = h("section", "block");
+    b.append(h("h3", null, title));
+    return b;
+  }
+  function fpRow(parent, k, v) {
+    const r = h("div", "fp-row");
+    r.append(h("span", "k", k), h("span", "v", v));
+    parent.append(r);
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.append(ta); ta.select();
+        const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch (_) { return false; }
+    }
+  }
+  function cmdBox(text) {
+    const wrap = h("div", "cmd");
+    wrap.append(h("code", null, text));
+    const btn = h("button", "copy", "复制");
+    btn.type = "button";
+    btn.addEventListener("click", async (ev) => {
+      ev.stopPropagation();
+      const ok = await copyText(text);
+      btn.textContent = ok ? "已复制" : "失败";
+      setTimeout(() => { btn.textContent = "复制"; }, 1200);
+    });
+    wrap.append(btn);
+    return wrap;
+  }
+
+  function renderDetail(data) {
+    const d = $("#detail");
+    d.classList.remove("empty");
+    d.replaceChildren();
+    if (data.error) { d.append(emptyNote("加载失败: " + data.error)); return; }
+    const v = data.vuln;
+
+    const head = h("div", "d-head");
+    head.append(h("div", "d-id", v.id), h("div", "d-title", v.title));
+    const meta = h("div", "meta");
+    meta.append(badgeGoal(v.goal));
+    meta.append(h("span", "badge plain", AUTH_LABEL[v.precondition.auth] || v.precondition.auth));
+    meta.append(h("span", "badge plain", OOB_LABEL[v.precondition.oob] || v.precondition.oob));
+    if (v.cwe) meta.append(h("span", "tag", v.cwe));
+    if (v.severity) meta.append(h("span", "tag", v.severity));
+    (v.tags || []).forEach(t => meta.append(h("span", "tag", t)));
+    head.append(meta);
+    if ((v.aliases || []).length) head.append(h("div", "d-alias", "alias: " + v.aliases.join(" · ")));
+    d.append(head);
+
+    const pc = v.precondition;
+    const b1 = block("前置条件");
+    if ((pc.need || []).length) {
+      const ul = h("ul", "need");
+      pc.need.forEach(n => ul.append(h("li", null, n)));
+      b1.append(ul);
+    } else {
+      b1.append(h("div", "empty-inline", "无额外前置条件"));
+    }
+    d.append(b1);
+
+    if ((v.affects || []).length) {
+      const b = block("受影响版本");
+      v.affects.forEach(a => {
+        const row = h("div", "aff");
+        row.append(h("div", "prod", a.product + (a.ecosystem ? "  ·  " + a.ecosystem : "")));
+        if (a.versions) row.append(h("code", "ver", a.versions));
+        if (a.fixed) row.append(h("span", "fixed", "fixed: " + a.fixed));
+        b.append(row);
+      });
+      d.append(b);
+    }
+
+    const fp = v.fingerprint || {};
+    const hasFp = (fp.headers && Object.keys(fp.headers).length) || (fp.body || []).length || (fp.deps || []).length;
+    if (hasFp) {
+      const b = block("指纹规则");
+      Object.entries(fp.headers || {}).forEach(([k, val]) => fpRow(b, "hdr", k + ": " + (val || "(present)")));
+      (fp.body || []).forEach(s => fpRow(b, "body", s));
+      (fp.deps || []).forEach(dep => fpRow(b, "dep", dep.pkg + " [" + (dep.ecosystem || "*") + "]  " + dep.range));
+      d.append(b);
+    }
+
+    const bR = block("Recipes");
+    (data.recipes || []).forEach(item => {
+      const m = item.manifest || {};
+      const card = h("div", "recipe");
+      const rh = h("div", "recipe-head");
+      rh.append(h("span", "recipe-name", item.name));
+      const verified = !!(m.verified && m.verified.lab);
+      rh.append(h("span", "badge plain " + (verified ? "ok" : "warn"), verified ? "已验证 lab" : "未验证"));
+      if (m.noise) rh.append(h("span", "tag", "noise: " + m.noise));
+      if (m.timeout) rh.append(h("span", "tag", m.timeout + "s"));
+      card.append(rh);
+      if (item.ref && item.ref.summary) card.append(h("div", "recipe-sum", item.ref.summary));
+      card.append(cmdBox("b2l run " + v.id + " -r " + item.name + " -t http://TARGET --dry"));
+      const vars = (m.vars || []).map(x => x.name + (x.required ? "*" : "") + (x.default != null && x.default !== "" ? "=" + x.default : "")).join("  ");
+      if (vars) card.append(h("div", "vars-line", "vars: " + vars + "   (* 必填，--var K=V 覆盖)"));
+      if (m.expected_regex) card.append(h("div", "vars-line", "expected_regex: " + m.expected_regex));
+      if (item.notes_md) {
+        const det = h("details", "md");
+        det.append(h("summary", null, "notes.md"), h("pre", null, item.notes_md.trim()));
+        card.append(det);
+      }
+      bR.append(card);
+    });
+    if (!(data.recipes || []).length) bR.append(h("div", "empty-inline", "暂无 recipe"));
+    d.append(bR);
+
+    if (v.notes && v.notes.trim()) {
+      const b = block("笔记 · CTF 变体与踩坑");
+      b.append(h("div", "notes", v.notes.trim()));
+      d.append(b);
+    }
+    if ((v.references || []).length) {
+      const b = block("参考");
+      const ul = h("ul", "refs");
+      v.references.forEach(u => {
+        const li = h("li");
+        const m = /^https?:\/\/\S+/.exec(u);
+        const a = h("a", null, u);
+        if (m) {
+          a.href = m[0];
+          if (!SNAP) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        }
+        li.append(a);
+        ul.append(li);
+      });
+      b.append(ul);
+      d.append(b);
+    }
+    const dir = (data.recipes[0] && data.recipes[0].path) || "-";
+    d.append(h("div", "d-next", "recipe dir: " + dir));
+  }
+
+  async function select(id, opts) {
+    opts = opts || {};
+    state.selected = id;
+    document.querySelectorAll(".item").forEach(el => el.classList.toggle("active", el.dataset.id === id));
+    if (!state.cache.has(id)) {
+      try { state.cache.set(id, await apiShow(id)); }
+      catch (e) { state.cache.set(id, { error: e.message }); }
+    }
+    if (state.selected !== id) return;
+    renderDetail(state.cache.get(id));
+    if (opts.scroll) $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  let timer = null;
+  function scheduleSearch() { clearTimeout(timer); timer = setTimeout(loadResults, 130); }
+
+  async function loadResults() {
+    const my = ++state.seq;
+    const params = new URLSearchParams();
+    if (state.q) params.set("q", state.q);
+    if (state.goal) params.set("goal", state.goal);
+    if (state.auth) params.set("auth", "none");
+    if (state.oob) params.set("oob", "none");
+    params.set("limit", "30");
+    try {
+      const res = await apiSearch(params);
+      if (my !== state.seq || state.tab !== "search") return;
+      renderResults(res);
+    } catch (e) {
+      if (my !== state.seq) return;
+      $("#results").replaceChildren(emptyNote("检索失败: " + e.message, "确认 b2l web 仍在运行，然后刷新页面"));
+      $("#listMeta").textContent = "出错";
+    }
+  }
+
+  async function runFp() {
+    const target = $("#fpInput").value.trim();
+    if (!target) { $("#fpInput").focus(); return; }
+    const my = ++state.fpSeq;
+    $("#listMeta").textContent = "匹配中…";
+    $("#results").replaceChildren(emptyNote("正在指纹匹配 " + target + " …"));
+    try {
+      const res = await apiFp(target);
+      if (my !== state.fpSeq) return;
+      renderFp(res);
+    } catch (e) {
+      if (my !== state.fpSeq) return;
+      $("#listMeta").textContent = "指纹失败";
+      $("#results").replaceChildren(emptyNote("指纹匹配失败: " + e.message, "目录不存在或目标不可达；检查路径 / URL 后重试"));
+    }
+  }
+
+  function renderFp(res) {
+    const box = $("#results");
+    box.replaceChildren();
+    let head = "";
+    if (res.kind === "dir") head = "扫描到 " + (res.deps || []).length + " 个依赖";
+    else head = Object.entries(res.status_headers || {}).map(([k, v]) => k + ": " + v).join("  ·  ") || "目标未返回可识别头";
+    const cands = res.candidates || [];
+    $("#listMeta").textContent = head + "  ·  " + cands.length + " 条候选";
+    if (!cands.length) {
+      box.append(emptyNote("没有候选命中", "可回到「漏洞检索」用关键词或报错症状查；长期解法是给该漏洞补 fingerprint 规则"));
+      return;
+    }
+    cands.forEach(c => {
+      const it = h("article", "item");
+      it.dataset.id = c.id;
+      const top = h("div", "item-top");
+      top.append(h("span", "cid", c.id), h("span", "score", c.score + "/" + c.rules + " 规则 · 置信 " + c.confidence));
+      it.append(top, h("div", "item-title", c.title));
+      const meta = h("div", "meta");
+      meta.append(badgeGoal(c.goal));
+      meta.append(h("span", "badge plain", AUTH_LABEL[c.auth] || ("auth:" + c.auth)));
+      meta.append(h("span", "badge plain", OOB_LABEL[c.oob] || ("oob:" + c.oob)));
+      it.append(meta);
+      const matched = h("div", "matched");
+      (c.matched || []).forEach(m => matched.append(h("span", null, m)));
+      it.append(matched);
+      it.addEventListener("click", () => select(c.id, { scroll: window.matchMedia("(max-width:980px)").matches }));
+      box.append(it);
+    });
+    select(cands[0].id, { scroll: false });
+  }
+
+  // ---------- 交互 ----------
+  $("#q").addEventListener("input", (e) => {
+    state.q = e.target.value.trim();
+    $("#clearQ").hidden = !e.target.value;
+    scheduleSearch();
+  });
+  $("#clearQ").addEventListener("click", () => {
+    const q = $("#q");
+    q.value = ""; state.q = ""; $("#clearQ").hidden = true; q.focus(); scheduleSearch();
+  });
+  $("#goalChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    state.goal = btn.dataset.goal || "";
+    Array.from($("#goalChips").children).forEach(c => c.classList.toggle("on", c === btn));
+    scheduleSearch();
+  });
+  document.querySelectorAll(".toggle").forEach(t => t.addEventListener("click", () => {
+    const key = t.dataset.toggle;
+    state[key] = !state[key];
+    t.classList.toggle("on", state[key]);
+    scheduleSearch();
+  }));
+  document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+    state.tab = tab.dataset.tab;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === tab));
+    $("#searchPane").hidden = state.tab !== "search";
+    $("#fpPane").hidden = state.tab !== "fp";
+    if (state.tab === "search") loadResults();
+    else { $("#fpInput").focus(); $("#listMeta").textContent = "输入目录或 URL 后回车"; $("#results").replaceChildren(); }
+  }));
+  $("#fpBtn").addEventListener("click", runFp);
+  $("#fpInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runFp(); });
+
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea";
+    if (e.key === "/" && !typing) {
+      e.preventDefault();
+      const el = state.tab === "search" ? $("#q") : $("#fpInput");
+      el.focus();
+      if (el.select) el.select();
+      return;
+    }
+    if (e.key === "Escape") {
+      if (typing) e.target.blur();
+      return;
+    }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const items = Array.from(document.querySelectorAll(".item"));
+      if (!items.length) return;
+      e.preventDefault();
+      const idx = items.findIndex(el => el.classList.contains("active"));
+      let next = idx < 0 ? 0 : idx + (e.key === "ArrowDown" ? 1 : -1);
+      next = Math.max(0, Math.min(items.length - 1, next));
+      select(items[next].dataset.id, { scroll: window.matchMedia("(max-width:980px)").matches });
+    }
+  });
+
+  (async function init() {
+    await loadMeta();
+    if (SNAP) {
+      if (SNAP.q) { $("#q").value = SNAP.q; }
+      renderResults(SNAP.search);
+      return;
+    }
+    loadResults();
+  })();
+})();
+</script>
+</body>
+</html>

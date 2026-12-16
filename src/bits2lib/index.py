@@ -92,6 +92,16 @@ def build_index(
                 con.execute("INSERT INTO vectors(id, dim, vec) VALUES (?,?,?)", (r.id, dim, array.array("f", v).tobytes()))
                 vectors += 1
         for r in recs:
+            verified: dict[str, bool] = {}
+            for ref in r.recipes:
+                rdir = cat.recipe_dir(r, ref)
+                ok = False
+                try:
+                    if (rdir / "recipe.yaml").is_file():
+                        ok = bool(cat.load_recipe(rdir).verified.lab)
+                except Exception:  # noqa: BLE001
+                    ok = False
+                verified[ref.dir_name] = ok
             meta = {
                 "title": r.title,
                 "cls": r.cls,
@@ -101,6 +111,7 @@ def build_index(
                 "tags": r.tags,
                 "aliases": r.aliases,
                 "recipes": [ref.dir_name for ref in r.recipes],
+                "verified": verified,
             }
             con.execute("INSERT OR REPLACE INTO docs(id, meta) VALUES (?,?)", (r.id, json.dumps(meta, ensure_ascii=False)))
             text = doc_text(r)
@@ -259,6 +270,7 @@ def search(
                 "oob": meta.get("oob", "none"),
                 "tags": meta.get("tags", []),
                 "recipes": meta.get("recipes", []),
+                "verified": meta.get("verified", {}),
                 "matched": matched,
             }
         )

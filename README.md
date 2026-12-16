@@ -15,6 +15,7 @@ uv run b2l find react                     # 混合检索（默认 FTS5；配置�
 uv run b2l fp ./src                       # 题目源码依赖指纹 → 候选 CVE 排序
 uv run b2l fp http://10.1.3.7:8080        # 在线指纹（header / body 标记）
 uv run b2l show CVE-2025-55182            # 前置条件 / 指纹 / recipe / 踩坑
+uv run b2l web                            # 本地 Web UI（给人用）：http://127.0.0.1:8787/
 uv run b2l run CVE-2025-55182 -r rsc-rce -t http://10.1.3.7:8080 --dry
 uv run b2l validate                       # schema + recipe 完整性校验（CI 也跑）
 ```
@@ -33,9 +34,17 @@ uv run b2l validate                       # schema + recipe 完整性校验（CI
 | `b2l index build [--embed]` / `b2l index stats` | 构建 / 查看本地索引（`--embed` 需配置 embedding 服务） |
 | `b2l validate` | 校验 catalog 与 recipe；有 error 退出码 1 |
 | `b2l new <CVE> --class <cls> [--goal] [--title] [--recipe name]` | 为赛中新漏洞 / 新变体建骨架（不覆盖已有文件） |
-| `b2l tui [query...]` | 人类用：fzf 模糊搜 + 右侧预览（无 fzf 时退回普通列表） |
+| `b2l web [--port 8787] [--host 127.0.0.1] [--no-open]` | 本地 Web UI（给人查索引）：检索 + goal/免认证/免外带过滤 + 详情面板 + 一键复制 `b2l run ... --dry` + 指纹匹配页（目录路径或 URL） |
+| `b2l tui [query...]` | 终端版：fzf 模糊搜 + 右侧预览（无 fzf 时退回普通列表） |
 
 所有子命令都支持 `--json`，输出为**纯 JSON**（stdout 只有 JSON），智能体直接解析。
+
+### Web UI（`b2l web`）
+
+- 纯 stdlib `http.server` + 单个 `webui.html`（内联 CSS/JS），**零前端构建、零 CDN**，断网可用；只监听 `127.0.0.1`，数据全部来自本地 catalog。
+- 「漏洞检索」页：输入即搜（130ms 防抖）、`GOAL` 筛选 / 免认证 / 免外带开关、`↑↓` 选条目，右侧详情含前置条件、受影响版本、指纹规则、recipe 命令（复制的是带 `--dry` 的安全版）、notes.md、踩坑笔记与参考链接；自动适配系统暗色模式与窄屏。
+- 「指纹匹配」页：粘贴题目源码目录（服务端本机路径）或 `http://target`，列出候选 CVE、命中规则与置信度。
+- JSON 接口（同 CLI 语义）：`GET /api/search`（参数 `q/cls/goal/tag/auth/oob/limit/lexical`）、`GET /api/show?id=`、`GET /api/fp?target=`、`GET /api/meta`。
 
 ## 仓库结构
 
@@ -46,7 +55,7 @@ catalog/
 ingest/
   sources.yaml                      # 上游源清单（M2 采集流水线读取）
   README.md                         # 抓取/归一/去重/打分/沙箱验收 设计
-src/bits2lib/                       # b2l 实现
+src/bits2lib/                       # b2l 实现（cli / index / fingerprint / runner …；web.py + webui.html 为 Web UI）
 tests/                              # pytest
 labs/                               # 跨 recipe 共享靶场（可选）
 AGENTS.md                           # 给 pi 的仓库级操作手册
@@ -152,5 +161,6 @@ uv run b2l validate
 
 - [x] **M0** 骨架：schema、catalog 加载/校验、`find/show/validate/new`、3 条种子记录（`CVE-2025-55182`、`CVE-2025-29927`、`CVE-2026-109618`，recipe 为桩）
 - [x] **M1** 检索与指纹：FTS5+CJK、可选向量 RRF、目录/URL 指纹、`run --dry` / 运行日志 / 断言
+- [x] **M1+** 本地 Web UI：`b2l web`（检索 / 过滤 / 详情 / 命令复制 / 指纹匹配 / 暗色与窄屏适配，离线零新依赖）
 - [ ] **M2** 采集流水线（`ingest/`）+ 首批 30–50 条 S 级精校 + `labs/` + CI 自动取 flag 置 `verified`
 - [ ] **M3** pi 联调 + 模拟赛演练（造变体题测从拿到题到出 flag 的耗时）
