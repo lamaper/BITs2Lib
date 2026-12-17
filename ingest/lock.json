@@ -1444,8 +1444,8 @@
       "url": "https://github.com/WuliRuler/SBSCAN.git",
       "commit": "3a2d59af672d3929e25be8f8308aa5a81dc7b7ef",
       "path": "upstream/pocs/WuliRuler__SBSCAN",
-      "fetched_at": "2026-12-16T17:49:00+0800",
-      "cve": "CVE-2018-1273",
+      "fetched_at": "2026-12-17T15:42:46+0800",
+      "cve": "CVE-2020-5410",
       "stars": 119,
       "license": "MIT",
       "description": "🎭 SBSCAN是一款专注于spring框架的渗透测试工具，可以对指定站点进行springboot未授权扫描/敏感信息扫描以及进行spring框架漏洞扫描与验证的综合利用工具。      [SBSCAN is a penetration testing tool focused on the spring framework that can scan springboot sensitive information/unauthorized for specified sites and scan and validate spring related vulnerabilities]"
@@ -1544,9 +1544,9 @@
       "url": "https://github.com/zhzyker/vulmap.git",
       "commit": "3694afb7a3adec0b7f7c9027aab596e7b147c585",
       "path": "upstream/pocs/zhzyker__vulmap",
-      "fetched_at": "2026-12-16T18:15:19+0800",
-      "cve": "CVE-2021-21972",
-      "stars": 3512,
+      "fetched_at": "2026-12-17T15:46:33+0800",
+      "cve": "CVE-2020-13942",
+      "stars": 3510,
       "license": "GPL-3.0",
       "description": "Vulmap 是一款 web 漏洞扫描和验证工具, 可对 webapps 进行漏洞扫描, 并且具备漏洞验证功能"
     },
@@ -1684,8 +1684,8 @@
       "url": "https://github.com/daybreak-kits/weblogicScanner.git",
       "commit": "ddce09c43f34aec1c66b6e19b9db530cfd9da53d",
       "path": "upstream/pocs/daybreak-kits__weblogicScanner",
-      "fetched_at": "2026-12-16T17:55:15+0800",
-      "cve": "CVE-2018-2628",
+      "fetched_at": "2026-12-17T15:51:29+0800",
+      "cve": "CVE-2020-2551",
       "stars": 2077,
       "license": "unknown",
       "description": "weblogic 漏洞扫描工具。目前包含对以下漏洞的检测能力：CVE-2014-4210、CVE-2016-0638、CVE-2016-3510、CVE-2017-3248、CVE-2017-3506、CVE-2017-10271、CVE-2018-2628、CVE-2018-2893、CVE-2018-2894、CVE-2018-3191、CVE-2018-3245、CVE-2018-3252、CVE-2019-2618、CVE-2019-2725、CVE-2019-2729、CVE-2019-2890、CVE-2020-2551、CVE-2020-14750、CVE-2020-14882、CVE-2020-14883"
@@ -1704,8 +1704,8 @@
       "url": "https://github.com/zhzyker/exphub.git",
       "commit": "946405b3447dbaf2a5eb49e2f56ec33fe1165e49",
       "path": "upstream/pocs/zhzyker__exphub",
-      "fetched_at": "2026-12-16T18:13:08+0800",
-      "cve": "CVE-2020-5902",
+      "fetched_at": "2026-12-17T15:55:13+0800",
+      "cve": "CVE-2019-6340",
       "stars": 4292,
       "license": "unknown",
       "description": "Exphub[漏洞利用脚本库] 包括Webloigc、Struts2、Tomcat、Nexus、Solr、Jboss、Drupal的漏洞利用脚本，最新添加CVE-2020-14882、CVE-2020-11444、CVE-2020-10204、CVE-2020-10199、CVE-2020-1938、CVE-2020-2551、CVE-2020-2555、CVE-2020-2883、CVE-2019-17558、CVE-2019-6340"
@@ -1844,8 +1844,8 @@
       "url": "https://github.com/W01fh4cker/Serein.git",
       "commit": "1a042986dde337c7d44a1d95077b743e94633fa3",
       "path": "upstream/pocs/W01fh4cker__Serein",
-      "fetched_at": "2026-12-16T18:14:57+0800",
-      "cve": "CVE-2021-34473",
+      "fetched_at": "2026-12-17T16:02:00+0800",
+      "cve": "CVE-2019-5418",
       "stars": 1245,
       "license": "unknown",
       "description": "【懒人神器】一款图形化、批量采集url、批量对采集的url进行各种nday检测的工具。可用于src挖掘、cnvd挖掘、0day利用、打造自己的武器库等场景。可以批量利用Actively Exploited Atlassian Confluence 0Day CVE-2022-26134和DedeCMS v5.7.87 SQL注入 CVE-2022-23337。"
@@ -1994,8 +1994,8 @@
       "url": "https://github.com/Imanfeng/Apache-Solr-RCE.git",
       "commit": "12768d160006d58f620039e463bf33bde67d254d",
       "path": "upstream/pocs/Imanfeng__Apache-Solr-RCE",
-      "fetched_at": "2026-12-16T18:01:28+0800",
-      "cve": "CVE-2019-17558",
+      "fetched_at": "2026-12-17T15:47:50+0800",
+      "cve": "CVE-2017-12629",
       "stars": 341,
       "license": "unknown",
       "description": "Apache Solr Exploits  🌟"
@@ -2424,8 +2424,8 @@
       "url": "https://github.com/CLincat/vulcat.git",
       "commit": "4ac98801f331920dd8c0840b8332164176edcab8",
       "path": "upstream/pocs/CLincat__vulcat",
-      "fetched_at": "2026-12-16T18:09:58+0800",
-      "cve": "CVE-2021-35042",
+      "fetched_at": "2026-12-17T15:46:06+0800",
+      "cve": "CVE-2020-10204",
       "stars": 133,
       "license": "GPL-3.0",
       "description": "vulcat可用于扫描Web端常见的CVE、CNVD等编号的漏洞，发现漏洞时会返回Payload信息。部分漏洞还支持命令行交互模式，可以持续利用漏洞"
@@ -2654,8 +2654,8 @@
       "url": "https://github.com/Schira4396/VcenterKiller.git",
       "commit": "f0138d40d574f29a2efd90ff50a76cbc236b3f77",
       "path": "upstream/pocs/Schira4396__VcenterKiller",
-      "fetched_at": "2026-12-16T18:15:09+0800",
-      "cve": "CVE-2021-22005",
+      "fetched_at": "2026-12-17T15:43:01+0800",
+      "cve": "CVE-2022-22954",
       "stars": 1486,
       "license": "Apache-2.0",
       "description": "一款针对Vcenter的综合利用工具，包含目前最主流的CVE-2021-21972、CVE-2021-21985以及CVE-2021-22005、One Access的CVE-2022-22954、CVE-2022-22972/31656以及log4j，提供一键上传webshell，命令执行或者上传公钥使用SSH免密连接"
@@ -2769,6 +2769,1526 @@
       "stars": null,
       "license": "unknown",
       "description": "vm2 sandbox escape"
+    },
+    "tpt11fb/SpringVulScan": {
+      "url": "https://github.com/tpt11fb/SpringVulScan.git",
+      "commit": "0df9b322c8538b81201fdc66f57fffebd64ff979",
+      "path": "upstream/pocs/tpt11fb__SpringVulScan",
+      "fetched_at": "2026-12-17T15:41:25+0800",
+      "cve": "CVE-2016-4977",
+      "stars": 152,
+      "license": "unknown",
+      "description": "burpsuite 的Spring漏洞扫描插件。SpringVulScan：支持检测：路由泄露|CVE-2022-22965|CVE-2022-22963|CVE-2022-22947|CVE-2016-4977"
+    },
+    "CyberCTF/vulhub-spring-cve-2016-4977": {
+      "url": "https://github.com/CyberCTF/vulhub-spring-cve-2016-4977.git",
+      "commit": "46a55c10ec06d8fed8f68646640cf477fa77aadf",
+      "path": "upstream/pocs/CyberCTF__vulhub-spring-cve-2016-4977",
+      "fetched_at": "2026-12-17T15:41:29+0800",
+      "cve": "CVE-2016-4977",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Vulhub spring/CVE-2016-4977: Spring Security OAuth2 Whitelabel SpEL RCE (CVE-2016-4977), run with Isoloom"
+    },
+    "trganda/CVE-2022-22980": {
+      "url": "https://github.com/trganda/CVE-2022-22980.git",
+      "commit": "5646ee7dd98ac907edfa3eb24a5b3e03e2843b16",
+      "path": "upstream/pocs/trganda__CVE-2022-22980",
+      "fetched_at": "2026-12-17T15:41:51+0800",
+      "cve": "CVE-2022-22980",
+      "stars": 32,
+      "license": "MIT",
+      "description": "Poc of CVE-2022-22980"
+    },
+    "WULINPIN/CVE-2024-38816-PoC": {
+      "url": "https://github.com/WULINPIN/CVE-2024-38816-PoC.git",
+      "commit": "15419c298906cd70955dcdb72131c8cf2d3e428e",
+      "path": "upstream/pocs/WULINPIN__CVE-2024-38816-PoC",
+      "fetched_at": "2026-12-17T15:42:04+0800",
+      "cve": "CVE-2024-38816",
+      "stars": 9,
+      "license": "MIT",
+      "description": "CVE-2024-38816 Proof of Concept"
+    },
+    "startsw1th/cve-2024-38816-demo": {
+      "url": "https://github.com/startsw1th/cve-2024-38816-demo.git",
+      "commit": "be7dcd402ea7f19949ef4dd806146e2c82909a95",
+      "path": "upstream/pocs/startsw1th__cve-2024-38816-demo",
+      "fetched_at": "2026-12-17T15:42:07+0800",
+      "cve": "CVE-2024-38816",
+      "stars": 2,
+      "license": "unknown",
+      "description": ""
+    },
+    "masa42/CVE-2024-38819-POC": {
+      "url": "https://github.com/masa42/CVE-2024-38819-POC.git",
+      "commit": "fb5971c131d3882c2003e1e2bf8d6d13938ce87d",
+      "path": "upstream/pocs/masa42__CVE-2024-38819-POC",
+      "fetched_at": "2026-12-17T15:42:20+0800",
+      "cve": "CVE-2024-38819",
+      "stars": 39,
+      "license": "MIT",
+      "description": ""
+    },
+    "GhostS3c/CVE-2024-38819": {
+      "url": "https://github.com/GhostS3c/CVE-2024-38819.git",
+      "commit": "f5f6105704086c6b57ca16bb71c7b87232e1ea68",
+      "path": "upstream/pocs/GhostS3c__CVE-2024-38819",
+      "fetched_at": "2026-12-17T15:42:23+0800",
+      "cve": "CVE-2024-38819",
+      "stars": 3,
+      "license": "unknown",
+      "description": "CVE-2024-38819 nuclei template"
+    },
+    "dead5nd/config-demo": {
+      "url": "https://github.com/dead5nd/config-demo.git",
+      "commit": "2ddffa2483a441d76119a2a310d6323133a37149",
+      "path": "upstream/pocs/dead5nd__config-demo",
+      "fetched_at": "2026-12-17T15:42:50+0800",
+      "cve": "CVE-2020-5410",
+      "stars": 0,
+      "license": "unknown",
+      "description": "CVE-2020-5410"
+    },
+    "W01fh4cker/VcenterKit": {
+      "url": "https://github.com/W01fh4cker/VcenterKit.git",
+      "commit": "570a2ec82a6f65e03b8abb73b89f87dbd3a7488b",
+      "path": "upstream/pocs/W01fh4cker__VcenterKit",
+      "fetched_at": "2026-12-17T15:43:05+0800",
+      "cve": "CVE-2022-22954",
+      "stars": 1283,
+      "license": "Apache-2.0",
+      "description": "Vcenter综合渗透利用工具包 | Vcenter Comprehensive Penetration and Exploitation Toolkit"
+    },
+    "karthikuj/cve-2022-42889-text4shell-docker": {
+      "url": "https://github.com/karthikuj/cve-2022-42889-text4shell-docker.git",
+      "commit": "288959eddad312218ec31c7bc06cf2622b26e91e",
+      "path": "upstream/pocs/karthikuj__cve-2022-42889-text4shell-docker",
+      "fetched_at": "2026-12-17T15:43:17+0800",
+      "cve": "CVE-2022-42889",
+      "stars": 76,
+      "license": "unknown",
+      "description": "Dockerized POC for CVE-2022-42889 Text4Shell"
+    },
+    "kljunowsky/CVE-2022-42889-text4shell": {
+      "url": "https://github.com/kljunowsky/CVE-2022-42889-text4shell.git",
+      "commit": "8fc197d4c53e96992461e4c76e95b67cb6fc848f",
+      "path": "upstream/pocs/kljunowsky__CVE-2022-42889-text4shell",
+      "fetched_at": "2026-12-17T15:43:20+0800",
+      "cve": "CVE-2022-42889",
+      "stars": 56,
+      "license": "MIT",
+      "description": "Apache commons text - CVE-2022-42889 Text4Shell proof of concept exploit."
+    },
+    "SkyBlueEternal/CVE-2018-1335-EXP-GUI": {
+      "url": "https://github.com/SkyBlueEternal/CVE-2018-1335-EXP-GUI.git",
+      "commit": "82923e4b394afb4f1aa74e87790fdda65703d802",
+      "path": "upstream/pocs/SkyBlueEternal__CVE-2018-1335-EXP-GUI",
+      "fetched_at": "2026-12-17T15:43:32+0800",
+      "cve": "CVE-2018-1335",
+      "stars": 13,
+      "license": "unknown",
+      "description": "GUI版 EXP"
+    },
+    "canumay/cve-2018-1335": {
+      "url": "https://github.com/canumay/cve-2018-1335.git",
+      "commit": "316ed3a3e867f7a569a2ddc9be49a5c7314ecc17",
+      "path": "upstream/pocs/canumay__cve-2018-1335",
+      "fetched_at": "2026-12-17T15:43:36+0800",
+      "cve": "CVE-2018-1335",
+      "stars": 1,
+      "license": "unknown",
+      "description": "CENG 325 - Principles of Information Security And Privacy"
+    },
+    "g33xter/CVE-2020-9496": {
+      "url": "https://github.com/g33xter/CVE-2020-9496.git",
+      "commit": "f1669cd6b40f63c92ed97faafcbd6bc530f52ade",
+      "path": "upstream/pocs/g33xter__CVE-2020-9496",
+      "fetched_at": "2026-12-17T15:43:47+0800",
+      "cve": "CVE-2020-9496",
+      "stars": 6,
+      "license": "unknown",
+      "description": "Apache OFBiz unsafe deserialization of XMLRPC arguments"
+    },
+    "yuaneuro/ofbiz-poc": {
+      "url": "https://github.com/yuaneuro/ofbiz-poc.git",
+      "commit": "61f1599832b80cc1d3dcc703bc82fa03a3fc2249",
+      "path": "upstream/pocs/yuaneuro__ofbiz-poc",
+      "fetched_at": "2026-12-17T15:44:16+0800",
+      "cve": "CVE-2021-26295",
+      "stars": 5,
+      "license": "unknown",
+      "description": "CVE-2020-9496和CVE-2021-26295利用dnslog批量验证漏洞poc及exp"
+    },
+    "yumusb/CVE-2021-26295": {
+      "url": "https://github.com/yumusb/CVE-2021-26295.git",
+      "commit": "b0efb6345a0f3fc95c1315f2392bb4088ed2bf3e",
+      "path": "upstream/pocs/yumusb__CVE-2021-26295",
+      "fetched_at": "2026-12-17T15:44:12+0800",
+      "cve": "CVE-2021-26295",
+      "stars": 23,
+      "license": "unknown",
+      "description": ""
+    },
+    "jakabakos/Apache-OFBiz-Authentication-Bypass": {
+      "url": "https://github.com/jakabakos/Apache-OFBiz-Authentication-Bypass.git",
+      "commit": "8924bdb954b1845731dd3e4dbc8e4e512809ecd1",
+      "path": "upstream/pocs/jakabakos__Apache-OFBiz-Authentication-Bypass",
+      "fetched_at": "2026-12-17T15:44:51+0800",
+      "cve": "CVE-2023-51467",
+      "stars": 73,
+      "license": "unknown",
+      "description": "This repo is a PoC with to exploit CVE-2023-51467 and CVE-2023-49070 preauth RCE vulnerabilities found in Apache OFBiz."
+    },
+    "abdoghazy2015/ofbiz-CVE-2023-49070-RCE-POC": {
+      "url": "https://github.com/abdoghazy2015/ofbiz-CVE-2023-49070-RCE-POC.git",
+      "commit": "a191b18fb87d885623e015876adad25f5ecebb54",
+      "path": "upstream/pocs/abdoghazy2015__ofbiz-CVE-2023-49070-RCE-POC",
+      "fetched_at": "2026-12-17T15:44:36+0800",
+      "cve": "CVE-2023-49070",
+      "stars": 61,
+      "license": "unknown",
+      "description": ""
+    },
+    "notdls/CVE-2022-36804": {
+      "url": "https://github.com/notdls/CVE-2022-36804.git",
+      "commit": "40df10de0401d1fbb2ba9626bce74a6994556a07",
+      "path": "upstream/pocs/notdls__CVE-2022-36804",
+      "fetched_at": "2026-12-17T15:45:20+0800",
+      "cve": "CVE-2022-36804",
+      "stars": 35,
+      "license": "unknown",
+      "description": "A real exploit for BitBucket RCE CVE-2022-36804"
+    },
+    "notxesh/CVE-2022-36804-PoC": {
+      "url": "https://github.com/notxesh/CVE-2022-36804-PoC.git",
+      "commit": "7dd79d5266118d912e9469510a4e27acc9da118a",
+      "path": "upstream/pocs/notxesh__CVE-2022-36804-PoC",
+      "fetched_at": "2026-12-17T15:45:22+0800",
+      "cve": "CVE-2022-36804",
+      "stars": 18,
+      "license": "unknown",
+      "description": "Multithreaded exploit script for CVE-2022-36804 affecting BitBucket versions <8.3.1"
+    },
+    "mpgn/CVE-2019-7238": {
+      "url": "https://github.com/mpgn/CVE-2019-7238.git",
+      "commit": "be8f24636923eb4c4f921e0008dca78da11a43bd",
+      "path": "upstream/pocs/mpgn__CVE-2019-7238",
+      "fetched_at": "2026-12-17T15:45:34+0800",
+      "cve": "CVE-2019-7238",
+      "stars": 154,
+      "license": "unknown",
+      "description": "🐱‍💻 Poc of CVE-2019-7238 - Nexus Repository Manager 3 Remote Code Execution 🐱‍💻"
+    },
+    "jas502n/CVE-2019-7238": {
+      "url": "https://github.com/jas502n/CVE-2019-7238.git",
+      "commit": "18b5afb5d4459ebc27149e80f7400b13e2b7e28d",
+      "path": "upstream/pocs/jas502n__CVE-2019-7238",
+      "fetched_at": "2026-12-17T15:45:38+0800",
+      "cve": "CVE-2019-7238",
+      "stars": 85,
+      "license": "unknown",
+      "description": "Nexus Repository Manager 3 Remote Code Execution without authentication < 3.15.0"
+    },
+    "zhzyker/CVE-2020-10199_POC-EXP": {
+      "url": "https://github.com/zhzyker/CVE-2020-10199_POC-EXP.git",
+      "commit": "a1f349193d6d3cceca238c565de434dbfb91f79a",
+      "path": "upstream/pocs/zhzyker__CVE-2020-10199_POC-EXP",
+      "fetched_at": "2026-12-17T15:45:52+0800",
+      "cve": "CVE-2020-10199",
+      "stars": 43,
+      "license": "unknown",
+      "description": "CVE-2020-10199 Nexus <= 3.21.1 远程代码执行脚本(有回显)"
+    },
+    "tangxiaofeng7/CVE-2023-32315-Openfire-Bypass": {
+      "url": "https://github.com/tangxiaofeng7/CVE-2023-32315-Openfire-Bypass.git",
+      "commit": "85ac74e37b4d87abf6498928f6d8e17dc9f53a74",
+      "path": "upstream/pocs/tangxiaofeng7__CVE-2023-32315-Openfire-Bypass",
+      "fetched_at": "2026-12-17T15:46:20+0800",
+      "cve": "CVE-2023-32315",
+      "stars": 143,
+      "license": "unknown",
+      "description": "rce"
+    },
+    "miko550/CVE-2023-32315": {
+      "url": "https://github.com/miko550/CVE-2023-32315.git",
+      "commit": "a7c40e15c862ffcaaf137324a2347b11ff2ec868",
+      "path": "upstream/pocs/miko550__CVE-2023-32315",
+      "fetched_at": "2026-12-17T15:46:23+0800",
+      "cve": "CVE-2023-32315",
+      "stars": 62,
+      "license": "unknown",
+      "description": "Openfire Console Authentication Bypass Vulnerability with RCE plugin"
+    },
+    "eugenebmx/CVE-2020-13942": {
+      "url": "https://github.com/eugenebmx/CVE-2020-13942.git",
+      "commit": "50b093c60c89ee5444253666e3a2afea2c3b1d24",
+      "path": "upstream/pocs/eugenebmx__CVE-2020-13942",
+      "fetched_at": "2026-12-17T15:46:36+0800",
+      "cve": "CVE-2020-13942",
+      "stars": 28,
+      "license": "unknown",
+      "description": "CVE-2020-13942 unauthenticated RCE POC through MVEL and OGNL injection"
+    },
+    "hillu/local-log4j-vuln-scanner": {
+      "url": "https://github.com/hillu/local-log4j-vuln-scanner.git",
+      "commit": "7f7ae46134b03b1fbeea39cf7335f87638720292",
+      "path": "upstream/pocs/hillu__local-log4j-vuln-scanner",
+      "fetched_at": "2026-12-17T15:46:52+0800",
+      "cve": "CVE-2019-17571",
+      "stars": 370,
+      "license": "GPL-3.0",
+      "description": "[Moved to Codeberg] Simple local scanner for vulnerable log4j instances"
+    },
+    "shadow-horse/CVE-2019-17571": {
+      "url": "https://github.com/shadow-horse/CVE-2019-17571.git",
+      "commit": "470c73c3e4611d86595006fe8f75e4e094834aa6",
+      "path": "upstream/pocs/shadow-horse__CVE-2019-17571",
+      "fetched_at": "2026-12-17T15:46:54+0800",
+      "cve": "CVE-2019-17571",
+      "stars": 78,
+      "license": "unknown",
+      "description": "Apache Log4j 1.2.X存在反序列化远程代码执行漏洞"
+    },
+    "vulhub/CVE-2017-1000353": {
+      "url": "https://github.com/vulhub/CVE-2017-1000353.git",
+      "commit": "c924381fa146c2312bfcc78b1fd6ac3e2a7524ff",
+      "path": "upstream/pocs/vulhub__CVE-2017-1000353",
+      "fetched_at": "2026-12-17T15:47:12+0800",
+      "cve": "CVE-2017-1000353",
+      "stars": 57,
+      "license": "unknown",
+      "description": "jenkins CVE-2017-1000353 POC"
+    },
+    "r00t4dm/Jenkins-CVE-2017-1000353": {
+      "url": "https://github.com/r00t4dm/Jenkins-CVE-2017-1000353.git",
+      "commit": "9d8210ec7cb367349e1ddbbd60a976f1ae8ce41d",
+      "path": "upstream/pocs/r00t4dm__Jenkins-CVE-2017-1000353",
+      "fetched_at": "2026-12-17T15:47:24+0800",
+      "cve": "CVE-2017-1000353",
+      "stars": 3,
+      "license": "BSD-3-Clause",
+      "description": ""
+    },
+    "jas502n/CVE-2019-0193": {
+      "url": "https://github.com/jas502n/CVE-2019-0193.git",
+      "commit": "3e587cf9cea76e45cebf95f176c3d036c13305dc",
+      "path": "upstream/pocs/jas502n__CVE-2019-0193",
+      "fetched_at": "2026-12-17T15:47:40+0800",
+      "cve": "CVE-2019-0193",
+      "stars": 90,
+      "license": "unknown",
+      "description": "Apache Solr DataImport Handler RCE"
+    },
+    "tdwyer/PoC_CVE-2017-3164_CVE-2017-1262": {
+      "url": "https://github.com/tdwyer/PoC_CVE-2017-3164_CVE-2017-1262.git",
+      "commit": "3e09858d243929a5dc69f7eaec23d3a3be39ab9f",
+      "path": "upstream/pocs/tdwyer__PoC_CVE-2017-3164_CVE-2017-1262",
+      "fetched_at": "2026-12-17T15:47:52+0800",
+      "cve": "CVE-2017-12629",
+      "stars": 3,
+      "license": "BSD-2-Clause",
+      "description": "Apache Solr Poc CVE-2017-3164 CVE-2017-12629"
+    },
+    "jas502n/CVE-2019-12384": {
+      "url": "https://github.com/jas502n/CVE-2019-12384.git",
+      "commit": "20605173b86136247c5358e7d41a804d4dad73bc",
+      "path": "upstream/pocs/jas502n__CVE-2019-12384",
+      "fetched_at": "2026-12-17T15:48:11+0800",
+      "cve": "CVE-2019-12384",
+      "stars": 100,
+      "license": "unknown",
+      "description": "Jackson Rce For CVE-2019-12384"
+    },
+    "MagicZer0/Jackson_RCE-CVE-2019-12384": {
+      "url": "https://github.com/MagicZer0/Jackson_RCE-CVE-2019-12384.git",
+      "commit": "41f15a5efc67f57a57d635aa5de03733cff1ad01",
+      "path": "upstream/pocs/MagicZer0__Jackson_RCE-CVE-2019-12384",
+      "fetched_at": "2026-12-17T15:48:14+0800",
+      "cve": "CVE-2019-12384",
+      "stars": 20,
+      "license": "Apache-2.0",
+      "description": "CVE-2019-12384 漏洞测试环境"
+    },
+    "zwjjustdoit/Xstream-1.4.17": {
+      "url": "https://github.com/zwjjustdoit/Xstream-1.4.17.git",
+      "commit": "5f9ef0eb48dff1ca85ad5749a478c7e521759ca2",
+      "path": "upstream/pocs/zwjjustdoit__Xstream-1.4.17",
+      "fetched_at": "2026-12-17T15:48:32+0800",
+      "cve": "CVE-2021-39144",
+      "stars": 62,
+      "license": "unknown",
+      "description": "XSTREAM<=1.4.17漏洞复现（CVE-2021-39141、CVE-2021-39144、CVE-2021-39150）"
+    },
+    "Dor-Tumarkin/CVE-2021-25641-Proof-of-Concept": {
+      "url": "https://github.com/Dor-Tumarkin/CVE-2021-25641-Proof-of-Concept.git",
+      "commit": "c7b08726f8541eabc9fab6b0b5039a58f504f923",
+      "path": "upstream/pocs/Dor-Tumarkin__CVE-2021-25641-Proof-of-Concept",
+      "fetched_at": "2026-12-17T15:48:43+0800",
+      "cve": "CVE-2021-25641",
+      "stars": 51,
+      "license": "unknown",
+      "description": "Apache/Alibaba Dubbo <= 2.7.3 PoC Code for CVE-2021-25641 RCE via Deserialization of Untrusted Data; Affects Versions <= 2.7.6 With Different Gadgets"
+    },
+    "l0n3rs/CVE-2021-25641": {
+      "url": "https://github.com/l0n3rs/CVE-2021-25641.git",
+      "commit": "5814702821f83c232cde0aec2bee674a885ca4f3",
+      "path": "upstream/pocs/l0n3rs__CVE-2021-25641",
+      "fetched_at": "2026-12-17T15:48:46+0800",
+      "cve": "CVE-2021-25641",
+      "stars": 4,
+      "license": "unknown",
+      "description": "A Exploit Tool For CVE-2021-25641."
+    },
+    "longofo/Apache-Dubbo-Hessian2-CVE-2021-43297": {
+      "url": "https://github.com/longofo/Apache-Dubbo-Hessian2-CVE-2021-43297.git",
+      "commit": "7a8b2873f509f8b9aa481dff8fe7fdc7670d0a8f",
+      "path": "upstream/pocs/longofo__Apache-Dubbo-Hessian2-CVE-2021-43297",
+      "fetched_at": "2026-12-17T15:48:57+0800",
+      "cve": "CVE-2021-43297",
+      "stars": 46,
+      "license": "unknown",
+      "description": "Apache Dubbo Hessian2 CVE-2021-43297 demo"
+    },
+    "bitterzzZZ/CVE-2021-43297-POC": {
+      "url": "https://github.com/bitterzzZZ/CVE-2021-43297-POC.git",
+      "commit": "54d8a9c70feda904bda6de35a297974d22cf0a68",
+      "path": "upstream/pocs/bitterzzZZ__CVE-2021-43297-POC",
+      "fetched_at": "2026-12-17T15:49:00+0800",
+      "cve": "CVE-2021-43297",
+      "stars": 39,
+      "license": "unknown",
+      "description": "CVE-2021-43297 POC，Apache Dubbo<= 2.7.13时可以实现RCE"
+    },
+    "xiaoqiMikko/shiro-check": {
+      "url": "https://github.com/xiaoqiMikko/shiro-check.git",
+      "commit": "d9c968444a64758b489919bed16be1ba0071d1b3",
+      "path": "upstream/pocs/xiaoqiMikko__shiro-check",
+      "fetched_at": "2026-12-17T15:49:38+0800",
+      "cve": "CVE-2020-17523",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "description": "扫出你实际装的 Apache Shiro 模块与版本,逐条判定官方 26 条 CVE 里哪些真的落在你身上。按「CVE × 模块」判定,零依赖单 jar。 CVE-2026-49268"
+    },
+    "EXP-Docs/CVE-2020-13933": {
+      "url": "https://github.com/EXP-Docs/CVE-2020-13933.git",
+      "commit": "6438c9d9e5260362c43863e520d2d5bd9dda17ab",
+      "path": "upstream/pocs/EXP-Docs__CVE-2020-13933",
+      "fetched_at": "2026-12-17T15:49:21+0800",
+      "cve": "CVE-2020-13933",
+      "stars": 14,
+      "license": "unknown",
+      "description": "CVE-2020-13933 靶场： shiro 认证绕过漏洞"
+    },
+    "0xkami/cve-2020-13933": {
+      "url": "https://github.com/0xkami/cve-2020-13933.git",
+      "commit": "929f7c6362a0c34bb0b9c0b87f6f3e8a65571864",
+      "path": "upstream/pocs/0xkami__cve-2020-13933",
+      "fetched_at": "2026-12-17T15:49:24+0800",
+      "cve": "CVE-2020-13933",
+      "stars": 2,
+      "license": "unknown",
+      "description": "cve-2020-13933 apache shiro权限绕过漏洞"
+    },
+    "jweny/shiro-cve-2020-17523": {
+      "url": "https://github.com/jweny/shiro-cve-2020-17523.git",
+      "commit": "74790105aaf7dfaea2f402fd6079e1f8997e636f",
+      "path": "upstream/pocs/jweny__shiro-cve-2020-17523",
+      "fetched_at": "2026-12-17T15:49:36+0800",
+      "cve": "CVE-2020-17523",
+      "stars": 116,
+      "license": "unknown",
+      "description": "shiro-cve-2020-17523 漏洞的两种绕过姿势分析 以及配套的漏洞环境"
+    },
+    "TAM-K592/CVE-2024-53677-S2-067": {
+      "url": "https://github.com/TAM-K592/CVE-2024-53677-S2-067.git",
+      "commit": "71b4363e63474b0e96011b331a449cbad00fc7df",
+      "path": "upstream/pocs/TAM-K592__CVE-2024-53677-S2-067",
+      "fetched_at": "2026-12-17T15:50:10+0800",
+      "cve": "CVE-2024-53677",
+      "stars": 96,
+      "license": "unknown",
+      "description": "A critical vulnerability, CVE-2024-53677, has been identified in the popular Apache Struts framework, potentially allowing attackers to execute arbitrary code remotely. This vulnerability arises from flaws in the file upload logic, which can be exploited to perform path traversal and malicious file uploads."
+    },
+    "EQSTLab/CVE-2024-53677": {
+      "url": "https://github.com/EQSTLab/CVE-2024-53677.git",
+      "commit": "39533de878b702d78aa7ad76a4df537a6772ea54",
+      "path": "upstream/pocs/EQSTLab__CVE-2024-53677",
+      "fetched_at": "2026-12-17T15:50:13+0800",
+      "cve": "CVE-2024-53677",
+      "stars": 17,
+      "license": "unknown",
+      "description": "File upload logic flaw in Apache Struts2 exploit"
+    },
+    "cybersecurityworks553/CVE-2021-42392-Detect": {
+      "url": "https://github.com/cybersecurityworks553/CVE-2021-42392-Detect.git",
+      "commit": "4208fa22669b0611f17dad47a98313512d581876",
+      "path": "upstream/pocs/cybersecurityworks553__CVE-2021-42392-Detect",
+      "fetched_at": "2026-12-17T15:50:23+0800",
+      "cve": "CVE-2021-42392",
+      "stars": 6,
+      "license": "unknown",
+      "description": ""
+    },
+    "Be-Innova/CVE-2021-42392-exploit-lab": {
+      "url": "https://github.com/Be-Innova/CVE-2021-42392-exploit-lab.git",
+      "commit": "b9aeabed4985564d4e8fd5df2d435cb1d6b9380e",
+      "path": "upstream/pocs/Be-Innova__CVE-2021-42392-exploit-lab",
+      "fetched_at": "2026-12-17T15:50:26+0800",
+      "cve": "CVE-2021-42392",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "straightSang/H2-database-CVE-2022-23221": {
+      "url": "https://github.com/straightSang/H2-database-CVE-2022-23221.git",
+      "commit": "be1b1a2e61177b3f09631ab3bf7fa782b448a703",
+      "path": "upstream/pocs/straightSang__H2-database-CVE-2022-23221",
+      "fetched_at": "2026-12-17T15:50:38+0800",
+      "cve": "CVE-2022-23221",
+      "stars": 0,
+      "license": "unknown",
+      "description": "vulhub/H2-database/CVE-2022-23221"
+    },
+    "CyberCTF/vulhub-h2database-cve-2022-23221": {
+      "url": "https://github.com/CyberCTF/vulhub-h2database-cve-2022-23221.git",
+      "commit": "efadd40062a823f69af81a8a4335c73c55900030",
+      "path": "upstream/pocs/CyberCTF__vulhub-h2database-cve-2022-23221",
+      "fetched_at": "2026-12-17T15:50:40+0800",
+      "cve": "CVE-2022-23221",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Vulhub h2database/CVE-2022-23221: H2 Database Console JDBC URL RCE (CVE-2022-23221), run with Isoloom"
+    },
+    "horizon3ai/CVE-2023-27524": {
+      "url": "https://github.com/horizon3ai/CVE-2023-27524.git",
+      "commit": "f73f3030bbff991af624766ce7eee1724ad6b5d1",
+      "path": "upstream/pocs/horizon3ai__CVE-2023-27524",
+      "fetched_at": "2026-12-17T15:50:50+0800",
+      "cve": "CVE-2023-27524",
+      "stars": 114,
+      "license": "Apache-2.0",
+      "description": "Basic PoC for CVE-2023-27524: Insecure Default Configuration in Apache Superset"
+    },
+    "jakabakos/CVE-2023-27524-Apache-Superset-Auth-Bypass-and-RCE": {
+      "url": "https://github.com/jakabakos/CVE-2023-27524-Apache-Superset-Auth-Bypass-and-RCE.git",
+      "commit": "64e35349f2eddd39c8984a125c68127182b3856d",
+      "path": "upstream/pocs/jakabakos__CVE-2023-27524-Apache-Superset-Auth-Bypass-and-RCE",
+      "fetched_at": "2026-12-17T15:50:53+0800",
+      "cve": "CVE-2023-27524",
+      "stars": 31,
+      "license": "unknown",
+      "description": ""
+    },
+    "Barroqueiro/CVE-2023-37941": {
+      "url": "https://github.com/Barroqueiro/CVE-2023-37941.git",
+      "commit": "76ce1a6f9c394610b45d6df80b5a1304aba3228c",
+      "path": "upstream/pocs/Barroqueiro__CVE-2023-37941",
+      "fetched_at": "2026-12-17T15:51:04+0800",
+      "cve": "CVE-2023-37941",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Exploit on the default cache of superset by using pickle"
+    },
+    "LandGrey/CVE-2018-2894": {
+      "url": "https://github.com/LandGrey/CVE-2018-2894.git",
+      "commit": "2186690b18494ced7341342697d034c85116d54c",
+      "path": "upstream/pocs/LandGrey__CVE-2018-2894",
+      "fetched_at": "2026-12-17T15:51:16+0800",
+      "cve": "CVE-2018-2894",
+      "stars": 138,
+      "license": "unknown",
+      "description": "CVE-2018-2894 WebLogic Unrestricted File Upload Lead To RCE Check Script"
+    },
+    "lz2y/CVE-2021-2394": {
+      "url": "https://github.com/lz2y/CVE-2021-2394.git",
+      "commit": "4d1272301050721682a22cb6dcb4fc6a322f5701",
+      "path": "upstream/pocs/lz2y__CVE-2021-2394",
+      "fetched_at": "2026-12-17T15:51:40+0800",
+      "cve": "CVE-2021-2394",
+      "stars": 40,
+      "license": "unknown",
+      "description": "POC of CVE-2021-2394"
+    },
+    "freeide/CVE-2021-2394": {
+      "url": "https://github.com/freeide/CVE-2021-2394.git",
+      "commit": "79f1527f23ad710c236a279ad90ebc7e16135a55",
+      "path": "upstream/pocs/freeide__CVE-2021-2394",
+      "fetched_at": "2026-12-17T15:51:42+0800",
+      "cve": "CVE-2021-2394",
+      "stars": 20,
+      "license": "unknown",
+      "description": "POC of CVE-2021-2394"
+    },
+    "Yt1g3r/CVE-2019-3396_EXP": {
+      "url": "https://github.com/Yt1g3r/CVE-2019-3396_EXP.git",
+      "commit": "5ff3a9fec09bf0ad61de62a47ff5f9c8b629c6a1",
+      "path": "upstream/pocs/Yt1g3r__CVE-2019-3396_EXP",
+      "fetched_at": "2026-12-17T15:51:53+0800",
+      "cve": "CVE-2019-3396",
+      "stars": 174,
+      "license": "unknown",
+      "description": "CVE-2019-3396 confluence SSTI RCE"
+    },
+    "jas502n/CVE-2019-3396": {
+      "url": "https://github.com/jas502n/CVE-2019-3396.git",
+      "commit": "1e419e006dc5cf381459ef78a41148b97340d436",
+      "path": "upstream/pocs/jas502n__CVE-2019-3396",
+      "fetched_at": "2026-12-17T15:51:56+0800",
+      "cve": "CVE-2019-3396",
+      "stars": 144,
+      "license": "unknown",
+      "description": "Confluence 未授权 RCE (CVE-2019-3396) 漏洞"
+    },
+    "LandGrey/CVE-2019-7609": {
+      "url": "https://github.com/LandGrey/CVE-2019-7609.git",
+      "commit": "1c41d479e82701be8506ff618f46f2e6dcd65ebf",
+      "path": "upstream/pocs/LandGrey__CVE-2019-7609",
+      "fetched_at": "2026-12-17T15:52:07+0800",
+      "cve": "CVE-2019-7609",
+      "stars": 166,
+      "license": "MIT",
+      "description": "exploit CVE-2019-7609(kibana RCE) on right way by python2 scripts"
+    },
+    "jas502n/kibana-RCE": {
+      "url": "https://github.com/jas502n/kibana-RCE.git",
+      "commit": "434561279327ead3cc60c319d46c2bfd283824be",
+      "path": "upstream/pocs/jas502n__kibana-RCE",
+      "fetched_at": "2026-12-17T15:52:10+0800",
+      "cve": "CVE-2019-7609",
+      "stars": 89,
+      "license": "unknown",
+      "description": "kibana < 6.6.0 未授权远程代码命令执行 (Need Timelion And Canvas),CVE-2019-7609"
+    },
+    "Mr-xn/cve-2022-23131": {
+      "url": "https://github.com/Mr-xn/cve-2022-23131.git",
+      "commit": "fc325d64cfe57bbda8688affa8933b374fb56a02",
+      "path": "upstream/pocs/Mr-xn__cve-2022-23131",
+      "fetched_at": "2026-12-17T15:52:20+0800",
+      "cve": "CVE-2022-23131",
+      "stars": 155,
+      "license": "unknown",
+      "description": "cve-2022-23131 zabbix-saml-bypass-exp"
+    },
+    "jweny/CVE-2022-23131": {
+      "url": "https://github.com/jweny/CVE-2022-23131.git",
+      "commit": "210aecac332ae63a3adee61dd5d1bb5fe1bacb1a",
+      "path": "upstream/pocs/jweny__CVE-2022-23131",
+      "fetched_at": "2026-12-17T15:52:22+0800",
+      "cve": "CVE-2022-23131",
+      "stars": 93,
+      "license": "MIT",
+      "description": "cve-2022-23131 exp"
+    },
+    "fortra/CVE-2023-28252": {
+      "url": "https://github.com/fortra/CVE-2023-28252.git",
+      "commit": "23a731ab9e81350ac439561e22b975bb1b2137e6",
+      "path": "upstream/pocs/fortra__CVE-2023-28252",
+      "fetched_at": "2026-12-17T15:52:36+0800",
+      "cve": "CVE-2023-2825",
+      "stars": 186,
+      "license": "Apache-2.0",
+      "description": ""
+    },
+    "Occamsec/CVE-2023-2825": {
+      "url": "https://github.com/Occamsec/CVE-2023-2825.git",
+      "commit": "c861c6c83f596fe85aa546de9e1e131369905a20",
+      "path": "upstream/pocs/Occamsec__CVE-2023-2825",
+      "fetched_at": "2026-12-17T15:52:38+0800",
+      "cve": "CVE-2023-2825",
+      "stars": 140,
+      "license": "unknown",
+      "description": "GitLab CVE-2023-2825 PoC. This PoC leverages a path traversal vulnerability to retrieve the /etc/passwd file from a system running GitLab 16.0.0."
+    },
+    "pberba/CVE-2020-11978": {
+      "url": "https://github.com/pberba/CVE-2020-11978.git",
+      "commit": "a44dd1e95b1ba2b6b54cfe811e5226ed486791f9",
+      "path": "upstream/pocs/pberba__CVE-2020-11978",
+      "fetched_at": "2026-12-17T15:52:48+0800",
+      "cve": "CVE-2020-11978",
+      "stars": 8,
+      "license": "unknown",
+      "description": "PoC of how to exploit a RCE vulnerability of the example DAGs in Apache Airflow <1.10.11"
+    },
+    "Evillm/CVE-2020-11981-PoC": {
+      "url": "https://github.com/Evillm/CVE-2020-11981-PoC.git",
+      "commit": "b4e488fc28cd6bd08d485b7ee70d070d586cff5b",
+      "path": "upstream/pocs/Evillm__CVE-2020-11981-PoC",
+      "fetched_at": "2026-12-17T15:52:58+0800",
+      "cve": "CVE-2020-11981",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "Mr-xn/CVE-2022-24112": {
+      "url": "https://github.com/Mr-xn/CVE-2022-24112.git",
+      "commit": "ef617623d089f5755af6bf5ae4ae9da7c31c18c4",
+      "path": "upstream/pocs/Mr-xn__CVE-2022-24112",
+      "fetched_at": "2026-12-17T15:53:09+0800",
+      "cve": "CVE-2022-24112",
+      "stars": 43,
+      "license": "Apache-2.0",
+      "description": "CVE-2022-24112：Apache APISIX apisix/batch-requests RCE"
+    },
+    "M4xSec/Apache-APISIX-CVE-2022-24112": {
+      "url": "https://github.com/M4xSec/Apache-APISIX-CVE-2022-24112.git",
+      "commit": "da97de0df26ecb12607cd04354ad5d00ff193f84",
+      "path": "upstream/pocs/M4xSec__Apache-APISIX-CVE-2022-24112",
+      "fetched_at": "2026-12-17T15:53:11+0800",
+      "cve": "CVE-2022-24112",
+      "stars": 13,
+      "license": "unknown",
+      "description": "Apache APISIX Remote Code Execution (CVE-2022-24112) proof of concept exploit"
+    },
+    "W01fh4cker/CVE-2024-27198-RCE": {
+      "url": "https://github.com/W01fh4cker/CVE-2024-27198-RCE.git",
+      "commit": "4438d5c023259478c97d012dfff04a33c59a930b",
+      "path": "upstream/pocs/W01fh4cker__CVE-2024-27198-RCE",
+      "fetched_at": "2026-12-17T15:53:21+0800",
+      "cve": "CVE-2024-27198",
+      "stars": 153,
+      "license": "unknown",
+      "description": "CVE-2024-27198 & CVE-2024-27199 Authentication Bypass --> RCE in JetBrains TeamCity Pre-2023.11.4"
+    },
+    "yoryio/CVE-2024-27198": {
+      "url": "https://github.com/yoryio/CVE-2024-27198.git",
+      "commit": "c6b08dd2cdcae5bd5de55118fc1380d28865bcc7",
+      "path": "upstream/pocs/yoryio__CVE-2024-27198",
+      "fetched_at": "2026-12-17T15:53:23+0800",
+      "cve": "CVE-2024-27198",
+      "stars": 37,
+      "license": "unknown",
+      "description": "Exploit for CVE-2024-27198 - TeamCity Server"
+    },
+    "hakaioffsec/IngressNightmare-PoC": {
+      "url": "https://github.com/hakaioffsec/IngressNightmare-PoC.git",
+      "commit": "a0efd42597df2db822cbaad4701c369fb383a29f",
+      "path": "upstream/pocs/hakaioffsec__IngressNightmare-PoC",
+      "fetched_at": "2026-12-17T15:53:33+0800",
+      "cve": "CVE-2025-1974",
+      "stars": 250,
+      "license": "unknown",
+      "description": "This is a PoC code to exploit the IngressNightmare vulnerabilities (CVE-2025-1097, CVE-2025-1098, CVE-2025-24514, and CVE-2025-1974)."
+    },
+    "Esonhugh/ingressNightmare-CVE-2025-1974-exps": {
+      "url": "https://github.com/Esonhugh/ingressNightmare-CVE-2025-1974-exps.git",
+      "commit": "02a2fde2ab18bc1175bac6427dd7d3c356460ef4",
+      "path": "upstream/pocs/Esonhugh__ingressNightmare-CVE-2025-1974-exps",
+      "fetched_at": "2026-12-17T15:53:35+0800",
+      "cve": "CVE-2025-1974",
+      "stars": 98,
+      "license": "unknown",
+      "description": "IngressNightmare POC. world first non-blind remote execution exploitation with multi-advanced exploitation methods. allow on disk exploitation. CVE-2025-24514 - auth-url injection, CVE-2025-1097 - auth-tls-match-cn injection, CVE-2025-1098 – mirror UID injection -- all available."
+    },
+    "Saferman/CVE-2020-7471": {
+      "url": "https://github.com/Saferman/CVE-2020-7471.git",
+      "commit": "e179854ddc4bd65702a853f5fafd61c9d9fc4789",
+      "path": "upstream/pocs/Saferman__CVE-2020-7471",
+      "fetched_at": "2026-12-17T15:53:45+0800",
+      "cve": "CVE-2020-7471",
+      "stars": 103,
+      "license": "unknown",
+      "description": "django 漏洞：CVE-2020-7471  Potential SQL injection via StringAgg(delimiter) 的漏洞环境和 POC"
+    },
+    "HxDDD/CVE-PoC": {
+      "url": "https://github.com/HxDDD/CVE-PoC.git",
+      "commit": "fca406061ba167d2ba97eeaf7875f4f7c119a92f",
+      "path": "upstream/pocs/HxDDD__CVE-PoC",
+      "fetched_at": "2026-12-17T15:53:47+0800",
+      "cve": "CVE-2020-7471",
+      "stars": 3,
+      "license": "unknown",
+      "description": "CVE PoC"
+    },
+    "NS-Sp4ce/thinkphp5.XRce": {
+      "url": "https://github.com/NS-Sp4ce/thinkphp5.XRce.git",
+      "commit": "409c41fa78ba8399ec04830413a837a78e33c100",
+      "path": "upstream/pocs/NS-Sp4ce__thinkphp5.XRce",
+      "fetched_at": "2026-12-17T15:53:57+0800",
+      "cve": "CVE-2018-20062",
+      "stars": 6,
+      "license": "unknown",
+      "description": "thinkphp5.*Rce CVE-2018-20062"
+    },
+    "yilin1203/CVE-2018-20062": {
+      "url": "https://github.com/yilin1203/CVE-2018-20062.git",
+      "commit": "d7ea51287d97ef08499ae7bffd917fe99b1ef8c0",
+      "path": "upstream/pocs/yilin1203__CVE-2018-20062",
+      "fetched_at": "2026-12-17T15:54:00+0800",
+      "cve": "CVE-2018-20062",
+      "stars": 2,
+      "license": "unknown",
+      "description": ""
+    },
+    "Nyamort/CVE-2024-52301": {
+      "url": "https://github.com/Nyamort/CVE-2024-52301.git",
+      "commit": "b3c71fae01cd51b979221641d8067c0f608d18f4",
+      "path": "upstream/pocs/Nyamort__CVE-2024-52301",
+      "fetched_at": "2026-12-17T15:54:17+0800",
+      "cve": "CVE-2024-52301",
+      "stars": 21,
+      "license": "unknown",
+      "description": ""
+    },
+    "martinhaunschmid/CVE-2024-52301-Research": {
+      "url": "https://github.com/martinhaunschmid/CVE-2024-52301-Research.git",
+      "commit": "eaed629ce096f0ea83846f4fe643af3c1cbcc708",
+      "path": "upstream/pocs/martinhaunschmid__CVE-2024-52301-Research",
+      "fetched_at": "2026-12-17T15:54:20+0800",
+      "cve": "CVE-2024-52301",
+      "stars": 6,
+      "license": "unknown",
+      "description": "A bit of research around CVE-2024-52301"
+    },
+    "Nyamort/CVE-2024-50340": {
+      "url": "https://github.com/Nyamort/CVE-2024-50340.git",
+      "commit": "43e97beacfcd5bb58b8024c8b9de3f9422eba2d7",
+      "path": "upstream/pocs/Nyamort__CVE-2024-50340",
+      "fetched_at": "2026-12-17T15:54:30+0800",
+      "cve": "CVE-2024-50340",
+      "stars": 11,
+      "license": "unknown",
+      "description": ""
+    },
+    "dmonst3r/JoomlaMassExploiter": {
+      "url": "https://github.com/dmonst3r/JoomlaMassExploiter.git",
+      "commit": "cb471dabc5613beb09fb80abaddab55c49b36de4",
+      "path": "upstream/pocs/dmonst3r__JoomlaMassExploiter",
+      "fetched_at": "2026-12-17T15:54:48+0800",
+      "cve": "CVE-2015-8562",
+      "stars": 23,
+      "license": "unknown",
+      "description": "[discontinued] Mass exploiter of CVE 2015-8562 for Joomla! CMS"
+    },
+    "VoidSec/Joomla_CVE-2015-8562": {
+      "url": "https://github.com/VoidSec/Joomla_CVE-2015-8562.git",
+      "commit": "8f4f30853e09d67587cc19ed3c0ee6efc62c2684",
+      "path": "upstream/pocs/VoidSec__Joomla_CVE-2015-8562",
+      "fetched_at": "2026-12-17T15:54:50+0800",
+      "cve": "CVE-2015-8562",
+      "stars": 13,
+      "license": "unknown",
+      "description": "A proof of concept for Joomla's CVE-2015-8562 vulnerability (Object Injection RCE)"
+    },
+    "Acceis/exploit-CVE-2023-23752": {
+      "url": "https://github.com/Acceis/exploit-CVE-2023-23752.git",
+      "commit": "a09eedc359c43f8132a9243204385edf6a68a627",
+      "path": "upstream/pocs/Acceis__exploit-CVE-2023-23752",
+      "fetched_at": "2026-12-17T15:55:00+0800",
+      "cve": "CVE-2023-23752",
+      "stars": 94,
+      "license": "MIT",
+      "description": "Joomla! < 4.2.8 - Unauthenticated information disclosure"
+    },
+    "Ap0dexMe0/CVE-2023-23752": {
+      "url": "https://github.com/Ap0dexMe0/CVE-2023-23752.git",
+      "commit": "3b87bf6251a361edec3bf71ec431b0a3f1e35d16",
+      "path": "upstream/pocs/Ap0dexMe0__CVE-2023-23752",
+      "fetched_at": "2026-12-17T15:55:03+0800",
+      "cve": "CVE-2023-23752",
+      "stars": 36,
+      "license": "unknown",
+      "description": "Perform With Mass Exploiter In Joomla 4.2.8."
+    },
+    "jas502n/CVE-2019-6340": {
+      "url": "https://github.com/jas502n/CVE-2019-6340.git",
+      "commit": "2aab6cea959ad4443a6a54d0ba48df2daf0fe450",
+      "path": "upstream/pocs/jas502n__CVE-2019-6340",
+      "fetched_at": "2026-12-17T15:55:15+0800",
+      "cve": "CVE-2019-6340",
+      "stars": 71,
+      "license": "unknown",
+      "description": "Drupal8's REST RCE, SA-CORE-2019-003, CVE-2019-6340"
+    },
+    "miko550/CVE-2016-5734-docker": {
+      "url": "https://github.com/miko550/CVE-2016-5734-docker.git",
+      "commit": "d2c9eb7f792b8b806b1b24f31f6f21aee626e87c",
+      "path": "upstream/pocs/miko550__CVE-2016-5734-docker",
+      "fetched_at": "2026-12-17T15:55:26+0800",
+      "cve": "CVE-2016-5734",
+      "stars": 1,
+      "license": "unknown",
+      "description": "PhpMyAdmin 4.0.x—4.6.2 Remote Code Execution Vulnerability (CVE-2016-5734)"
+    },
+    "msharm33/CVE2016-5734": {
+      "url": "https://github.com/msharm33/CVE2016-5734.git",
+      "commit": "663001119ecb25583fc6108aef0c356318d53b6b",
+      "path": "upstream/pocs/msharm33__CVE2016-5734",
+      "fetched_at": "2026-12-17T15:55:28+0800",
+      "cve": "CVE-2016-5734",
+      "stars": 0,
+      "license": "unknown",
+      "description": "Group Project S&P"
+    },
+    "Rivaill/CVE_2019_14234": {
+      "url": "https://github.com/Rivaill/CVE_2019_14234.git",
+      "commit": "069406de6b91864b605f3dee47d1dc3bcadf4515",
+      "path": "upstream/pocs/Rivaill__CVE_2019_14234",
+      "fetched_at": "2026-12-17T15:55:38+0800",
+      "cve": "CVE-2019-14234",
+      "stars": 13,
+      "license": "unknown",
+      "description": "漏洞demo"
+    },
+    "malvika-thakur/CVE-2019-14234": {
+      "url": "https://github.com/malvika-thakur/CVE-2019-14234.git",
+      "commit": "ed5e3037ded35a4d8865c32635a2c80876fd8a28",
+      "path": "upstream/pocs/malvika-thakur__CVE-2019-14234",
+      "fetched_at": "2026-12-17T15:55:40+0800",
+      "cve": "CVE-2019-14234",
+      "stars": 2,
+      "license": "unknown",
+      "description": "POC-Django JSONField/HStoreField SQL Injection Vulnerability (CVE-2019-14234)"
+    },
+    "googlesky/CVE-2020-9402": {
+      "url": "https://github.com/googlesky/CVE-2020-9402.git",
+      "commit": "ea27565cdf82d26dda09437b3ac773d4232ff72d",
+      "path": "upstream/pocs/googlesky__CVE-2020-9402",
+      "fetched_at": "2026-12-17T15:55:50+0800",
+      "cve": "CVE-2020-9402",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Django GIS tolerance parameter injects SQL on Oracle. Fixed in 2.2.11 / 3.0.4. Differential: SQL injected on vuln, rejected on fixed"
+    },
+    "0xCyberstan/CVE-2025-64459-Poc": {
+      "url": "https://github.com/0xCyberstan/CVE-2025-64459-Poc.git",
+      "commit": "d3ca71a7ae943834ab317f639c80fd0ba88a57e1",
+      "path": "upstream/pocs/0xCyberstan__CVE-2025-64459-Poc",
+      "fetched_at": "2026-12-17T15:55:59+0800",
+      "cve": "CVE-2025-64459",
+      "stars": 2,
+      "license": "unknown",
+      "description": "Vulnerability: SQL Injection via QuerySet and Q() keyword argument unpacking. CVE ID: CVE-2025-64459 Severity: Critical (CVSS 9.1) Affected Versions: Django 5.1 < 5.1.14, 4.2 < 4.2.26, and 5.2 < 5.2.8. Researcher: Cyberstan (University of Warwick)"
+    },
+    "omarkurt/django-connector-CVE-2025-64459-testbed": {
+      "url": "https://github.com/omarkurt/django-connector-CVE-2025-64459-testbed.git",
+      "commit": "481a41d5d4813795574a77b98348a2ee0c9b3172",
+      "path": "upstream/pocs/omarkurt__django-connector-CVE-2025-64459-testbed",
+      "fetched_at": "2026-12-17T15:56:01+0800",
+      "cve": "CVE-2025-64459",
+      "stars": 2,
+      "license": "unknown",
+      "description": "A self-contained testbed for Django CVE-2025-64459. Demonstrates QuerySet.filter() parameter injection via dictionary expansion using Docker."
+    },
+    "DiabloHTB/CVE-2024-1561": {
+      "url": "https://github.com/DiabloHTB/CVE-2024-1561.git",
+      "commit": "2af615556a259b41eaec7c1408fd536268025c15",
+      "path": "upstream/pocs/DiabloHTB__CVE-2024-1561",
+      "fetched_at": "2026-12-17T15:56:36+0800",
+      "cve": "CVE-2024-1561",
+      "stars": 4,
+      "license": "unknown",
+      "description": "Poc for CVE-2024-1561 affecting Gradio 4.12.0"
+    },
+    "DiabloHTB/Nuclei-Template-CVE-2024-1561": {
+      "url": "https://github.com/DiabloHTB/Nuclei-Template-CVE-2024-1561.git",
+      "commit": "97c132094f7b210f5f93b8aebf8ab8b3e3b169ee",
+      "path": "upstream/pocs/DiabloHTB__Nuclei-Template-CVE-2024-1561",
+      "fetched_at": "2026-12-17T15:56:39+0800",
+      "cve": "CVE-2024-1561",
+      "stars": 3,
+      "license": "unknown",
+      "description": "Nuclei Templates"
+    },
+    "jhonnybonny/CVE-2024-23334": {
+      "url": "https://github.com/jhonnybonny/CVE-2024-23334.git",
+      "commit": "3bf74d133ee77241bbbeaf76535ee2f3b6314ee4",
+      "path": "upstream/pocs/jhonnybonny__CVE-2024-23334",
+      "fetched_at": "2026-12-17T15:56:49+0800",
+      "cve": "CVE-2024-23334",
+      "stars": 27,
+      "license": "unknown",
+      "description": "aiohttp LFI (CVE-2024-23334)"
+    },
+    "z3rObyte/CVE-2024-23334-PoC": {
+      "url": "https://github.com/z3rObyte/CVE-2024-23334-PoC.git",
+      "commit": "75e2796c841e4efa5f5e5ef6f4bb439211280796",
+      "path": "upstream/pocs/z3rObyte__CVE-2024-23334-PoC",
+      "fetched_at": "2026-12-17T15:56:52+0800",
+      "cve": "CVE-2024-23334",
+      "stars": 20,
+      "license": "unknown",
+      "description": "A proof of concept of the path traversal vulnerability in the python AioHTTP library =< 3.9.1"
+    },
+    "j4k0m/loader-CVE-2020-14343": {
+      "url": "https://github.com/j4k0m/loader-CVE-2020-14343.git",
+      "commit": "19d6c218d46bfa8fb7d529a076d1d5087bf6fa04",
+      "path": "upstream/pocs/j4k0m__loader-CVE-2020-14343",
+      "fetched_at": "2026-12-17T15:57:02+0800",
+      "cve": "CVE-2020-14343",
+      "stars": 3,
+      "license": "unknown",
+      "description": "A web application vulnerable to CVE-2020-14343 insecure deserialization leading to command execution in PyYAML package."
+    },
+    "qcri/sbom-install-sources-vex": {
+      "url": "https://github.com/qcri/sbom-install-sources-vex.git",
+      "commit": "21c5642f85ad046a4e0282ec8eb9c58a5a73601e",
+      "path": "upstream/pocs/qcri__sbom-install-sources-vex",
+      "fetched_at": "2026-12-17T15:57:07+0800",
+      "cve": "CVE-2020-14343",
+      "stars": 1,
+      "license": "MIT",
+      "description": "Same library installed 7 ways: what SBOM tools, scanners and VEX matching miss (PyYAML CVE-2020-14343, Syft/Trivy/Grype/OpenVEX)"
+    },
+    "fazilbaig1/CVE-2019-19919": {
+      "url": "https://github.com/fazilbaig1/CVE-2019-19919.git",
+      "commit": "e4894849c8b6f54fd4277e4337a48e424da126bd",
+      "path": "upstream/pocs/fazilbaig1__CVE-2019-19919",
+      "fetched_at": "2026-12-17T15:57:36+0800",
+      "cve": "CVE-2019-19919",
+      "stars": 6,
+      "license": "unknown",
+      "description": "Handlebars Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') Vulnerability"
+    },
+    "fazilbaig1/CVE-2021-23369": {
+      "url": "https://github.com/fazilbaig1/CVE-2021-23369.git",
+      "commit": "a4fe8497a04590763b9ab40651d09c9e239222ae",
+      "path": "upstream/pocs/fazilbaig1__CVE-2021-23369",
+      "fetched_at": "2026-12-17T15:57:47+0800",
+      "cve": "CVE-2021-23369",
+      "stars": 2,
+      "license": "unknown",
+      "description": "Handlebars CVE-2021-23369 Vulnerability"
+    },
+    "dinhvaren/cve-2021-23369": {
+      "url": "https://github.com/dinhvaren/cve-2021-23369.git",
+      "commit": "776601017c9dd53f882399891e55b59a6366c5bf",
+      "path": "upstream/pocs/dinhvaren__cve-2021-23369",
+      "fetched_at": "2026-12-17T15:57:51+0800",
+      "cve": "CVE-2021-23369",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "fazilbaig1/CVE-2021-23383": {
+      "url": "https://github.com/fazilbaig1/CVE-2021-23383.git",
+      "commit": "9fe94c7336ef03b5ee7713afbb6471c1edfdbf8a",
+      "path": "upstream/pocs/fazilbaig1__CVE-2021-23383",
+      "fetched_at": "2026-12-17T15:58:02+0800",
+      "cve": "CVE-2021-23383",
+      "stars": 2,
+      "license": "unknown",
+      "description": "The package handlebars before 4.7.7 are vulnerable to Prototype Pollution when selecting certain compiling options to compile templates coming from an untrusted source."
+    },
+    "dn9uy3n/Check-CVE-2021-23383": {
+      "url": "https://github.com/dn9uy3n/Check-CVE-2021-23383.git",
+      "commit": "d3cea575330e8bce160ea36a64e70802293d75f7",
+      "path": "upstream/pocs/dn9uy3n__Check-CVE-2021-23383",
+      "fetched_at": "2026-12-17T15:58:05+0800",
+      "cve": "CVE-2021-23383",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Check the conditions for exploiting CVE-2021-23383 through the handlebars library version assessment."
+    },
+    "yamory/CVE-2021-32804": {
+      "url": "https://github.com/yamory/CVE-2021-32804.git",
+      "commit": "70bbbc19a086abe570104f7c03e7d383624de10c",
+      "path": "upstream/pocs/yamory__CVE-2021-32804",
+      "fetched_at": "2026-12-17T15:58:23+0800",
+      "cve": "CVE-2021-32804",
+      "stars": 1,
+      "license": "unknown",
+      "description": ""
+    },
+    "federiconbaez/cortex9-node-tar-path-sanitization-model": {
+      "url": "https://github.com/federiconbaez/cortex9-node-tar-path-sanitization-model.git",
+      "commit": "d753787636e2fd11accc6a9949e8749915fb4233",
+      "path": "upstream/pocs/federiconbaez__cortex9-node-tar-path-sanitization-model",
+      "fetched_at": "2026-12-17T15:58:26+0800",
+      "cve": "CVE-2021-32804",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "description": "Offline Python port of node-tar path sanitization (CVE-2021-32804, CVE-2021-37713) with a differential check against the original CHECKPATH logic. No archives are extracted."
+    },
+    "Stahlz/JQShell": {
+      "url": "https://github.com/Stahlz/JQShell.git",
+      "commit": "47864118e35b2e9e7e7c0daa8d6996019add0e8f",
+      "path": "upstream/pocs/Stahlz__JQShell",
+      "fetched_at": "2026-12-17T15:58:37+0800",
+      "cve": "CVE-2018-9206",
+      "stars": 62,
+      "license": "unknown",
+      "description": "A weaponized version of CVE-2018-9206"
+    },
+    "Den1al/CVE-2018-9206": {
+      "url": "https://github.com/Den1al/CVE-2018-9206.git",
+      "commit": "c4d102fbabcf9a0533ca94f1c2f219647d057dbd",
+      "path": "upstream/pocs/Den1al__CVE-2018-9206",
+      "fetched_at": "2026-12-17T15:58:40+0800",
+      "cve": "CVE-2018-9206",
+      "stars": 13,
+      "license": "unknown",
+      "description": "A Python PoC for CVE-2018-9206"
+    },
+    "0xAJ2K/CVE-2020-11022-CVE-2020-11023": {
+      "url": "https://github.com/0xAJ2K/CVE-2020-11022-CVE-2020-11023.git",
+      "commit": "576bac02abfc619330ca4d1e382bc99fc3dc5810",
+      "path": "upstream/pocs/0xAJ2K__CVE-2020-11022-CVE-2020-11023",
+      "fetched_at": "2026-12-17T15:59:05+0800",
+      "cve": "CVE-2020-11023",
+      "stars": 35,
+      "license": "unknown",
+      "description": "Little thing put together quickly to demonstrate this CVE"
+    },
+    "DanielRuf/snyk-js-jquery-565129": {
+      "url": "https://github.com/DanielRuf/snyk-js-jquery-565129.git",
+      "commit": "42089e5f513d5e84a10f3c6d7501b4a1a1150975",
+      "path": "upstream/pocs/DanielRuf__snyk-js-jquery-565129",
+      "fetched_at": "2026-12-17T15:59:08+0800",
+      "cve": "CVE-2020-11023",
+      "stars": 27,
+      "license": "unknown",
+      "description": "patches for SNYK-JS-JQUERY-565129, SNYK-JS-JQUERY-567880, CVE-2020-1102, CVE-2020-11023, includes the patches for SNYK-JS-JQUERY-174006, CVE-2019-11358, CVE-2019-5428"
+    },
+    "dhruvik-git/CVE-2024-45590": {
+      "url": "https://github.com/dhruvik-git/CVE-2024-45590.git",
+      "commit": "d85c5e4c73a7d4a43a54d81aebe458ed799bfef1",
+      "path": "upstream/pocs/dhruvik-git__CVE-2024-45590",
+      "fetched_at": "2026-12-17T15:59:39+0800",
+      "cve": "CVE-2024-45590",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Exploit for CVE-2024-45590"
+    },
+    "Evillm/CVE-2024-45590-PoC": {
+      "url": "https://github.com/Evillm/CVE-2024-45590-PoC.git",
+      "commit": "dc24c0d2465e4f2b227f4f2830e0cf1995d9876a",
+      "path": "upstream/pocs/Evillm__CVE-2024-45590-PoC",
+      "fetched_at": "2026-12-17T15:59:42+0800",
+      "cve": "CVE-2024-45590",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "CQ-Tools/CVE-2020-7660-fixed": {
+      "url": "https://github.com/CQ-Tools/CVE-2020-7660-fixed.git",
+      "commit": "3f48d0718834c8a958f519198e68a3b0e8f54999",
+      "path": "upstream/pocs/CQ-Tools__CVE-2020-7660-fixed",
+      "fetched_at": "2026-12-17T15:59:53+0800",
+      "cve": "CVE-2020-7660",
+      "stars": 0,
+      "license": "BSD-3-Clause",
+      "description": "Security analysis - CVE-2020-7660"
+    },
+    "CQ-Tools/CVE-2020-7660-unfixed": {
+      "url": "https://github.com/CQ-Tools/CVE-2020-7660-unfixed.git",
+      "commit": "0f2c60967608ac152d59952db1b9b9133fc4220a",
+      "path": "upstream/pocs/CQ-Tools__CVE-2020-7660-unfixed",
+      "fetched_at": "2026-12-17T15:59:57+0800",
+      "cve": "CVE-2020-7660",
+      "stars": 0,
+      "license": "BSD-3-Clause",
+      "description": "Security analysis - CVE-2020-7660"
+    },
+    "nevermoe/CVE-2021-44906": {
+      "url": "https://github.com/nevermoe/CVE-2021-44906.git",
+      "commit": "15e704e77f963b04bfbc368c8f4d808ddcb22520",
+      "path": "upstream/pocs/nevermoe__CVE-2021-44906",
+      "fetched_at": "2026-12-17T16:00:15+0800",
+      "cve": "CVE-2021-44906",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "Voorivex/CVE-2024-34351": {
+      "url": "https://github.com/Voorivex/CVE-2024-34351.git",
+      "commit": "8c4a842985870f8a202459f75dbe43309b690ccc",
+      "path": "upstream/pocs/Voorivex__CVE-2024-34351",
+      "fetched_at": "2026-12-17T16:00:26+0800",
+      "cve": "CVE-2024-34351",
+      "stars": 10,
+      "license": "unknown",
+      "description": ""
+    },
+    "God4n/nextjs-CVE-2024-34351-_exploit": {
+      "url": "https://github.com/God4n/nextjs-CVE-2024-34351-_exploit.git",
+      "commit": "7c906d349fde408893ee936dcb0a6e81046deddf",
+      "path": "upstream/pocs/God4n__nextjs-CVE-2024-34351-_exploit",
+      "fetched_at": "2026-12-17T16:00:28+0800",
+      "cve": "CVE-2024-34351",
+      "stars": 10,
+      "license": "unknown",
+      "description": "PoC for a full exploitation of NextJS SSRF (CVE-2024-34351)"
+    },
+    "Lercas/CVE-2024-46982": {
+      "url": "https://github.com/Lercas/CVE-2024-46982.git",
+      "commit": "b9c1b319587deb4e4a97e1a7dc6fbb3420d2e4cf",
+      "path": "upstream/pocs/Lercas__CVE-2024-46982",
+      "fetched_at": "2026-12-17T16:00:40+0800",
+      "cve": "CVE-2024-46982",
+      "stars": 5,
+      "license": "unknown",
+      "description": "POC CVE-2024-46982"
+    },
+    "hidesec/CVE-2025-32421": {
+      "url": "https://github.com/hidesec/CVE-2025-32421.git",
+      "commit": "7b3210cbf31f5512888d48d2ee90a0307103982a",
+      "path": "upstream/pocs/hidesec__CVE-2025-32421",
+      "fetched_at": "2026-12-17T16:00:43+0800",
+      "cve": "CVE-2024-46982",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Comprehensive demonstration of CVE-2025-32421 Eclipse technique - a sophisticated race condition attack against Next.js 15.0.4 that bypasses the original CVE-2024-46982 patch."
+    },
+    "CQ-Tools/CVE-2020-7699-fixed": {
+      "url": "https://github.com/CQ-Tools/CVE-2020-7699-fixed.git",
+      "commit": "5090395abc9a880ecb60a0fb9a6ab01b448eb8dc",
+      "path": "upstream/pocs/CQ-Tools__CVE-2020-7699-fixed",
+      "fetched_at": "2026-12-17T16:00:55+0800",
+      "cve": "CVE-2020-7699",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Security analysis - CVE-2020-7699"
+    },
+    "CQ-Tools/CVE-2020-7699-unfixed": {
+      "url": "https://github.com/CQ-Tools/CVE-2020-7699-unfixed.git",
+      "commit": "571bd7a03c4dc7d2cd728eb4b2916a7d93a93242",
+      "path": "upstream/pocs/CQ-Tools__CVE-2020-7699-unfixed",
+      "fetched_at": "2026-12-17T16:00:59+0800",
+      "cve": "CVE-2020-7699",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Security analysis - CVE-2020-7699"
+    },
+    "bsodmike/rails-exploit-cve-2013-0156": {
+      "url": "https://github.com/bsodmike/rails-exploit-cve-2013-0156.git",
+      "commit": "1a3f41aab2f21862bf6eee438e45b39bbaeecb5a",
+      "path": "upstream/pocs/bsodmike__rails-exploit-cve-2013-0156",
+      "fetched_at": "2026-12-17T16:01:32+0800",
+      "cve": "CVE-2013-0156",
+      "stars": 5,
+      "license": "unknown",
+      "description": "Bootstrapped Rails 3.2.10 to test the remote code exploit CVE-2013-0156"
+    },
+    "heroku/heroku-CVE-2013-0156": {
+      "url": "https://github.com/heroku/heroku-CVE-2013-0156.git",
+      "commit": "dc31a3a78d110014ee66531cd426245c32a77619",
+      "path": "upstream/pocs/heroku__heroku-CVE-2013-0156",
+      "fetched_at": "2026-12-17T16:01:36+0800",
+      "cve": "CVE-2013-0156",
+      "stars": 1,
+      "license": "unknown",
+      "description": "Inspect all of your heroku apps to see if they are running a vulnerable version of Rails"
+    },
+    "mpgn/CVE-2018-3760": {
+      "url": "https://github.com/mpgn/CVE-2018-3760.git",
+      "commit": "b8e899d6186bf0a94b5df138a15cb056a2e372e1",
+      "path": "upstream/pocs/mpgn__CVE-2018-3760",
+      "fetched_at": "2026-12-17T16:01:46+0800",
+      "cve": "CVE-2018-3760",
+      "stars": 8,
+      "license": "unknown",
+      "description": "Rails Asset Pipeline Directory Traversal Vulnerability"
+    },
+    "cyberharsh/Ruby-On-Rails-Path-Traversal-Vulnerability-CVE-2018-3760-": {
+      "url": "https://github.com/cyberharsh/Ruby-On-Rails-Path-Traversal-Vulnerability-CVE-2018-3760-.git",
+      "commit": "aa6225e3017139d80da19f2051958439df06f12f",
+      "path": "upstream/pocs/cyberharsh__Ruby-On-Rails-Path-Traversal-Vulnerability-CVE-2018-3760-",
+      "fetched_at": "2026-12-17T16:01:49+0800",
+      "cve": "CVE-2018-3760",
+      "stars": 3,
+      "license": "unknown",
+      "description": ""
+    },
+    "mpgn/CVE-2019-5418": {
+      "url": "https://github.com/mpgn/CVE-2019-5418.git",
+      "commit": "be10e3a378a1a770941a13ed24878a507f46552b",
+      "path": "upstream/pocs/mpgn__CVE-2019-5418",
+      "fetched_at": "2026-12-17T16:02:03+0800",
+      "cve": "CVE-2019-5418",
+      "stars": 201,
+      "license": "unknown",
+      "description": "CVE-2019-5418 - File Content Disclosure on Ruby on Rails"
+    },
+    "mpgn/Rails-doubletap-RCE": {
+      "url": "https://github.com/mpgn/Rails-doubletap-RCE.git",
+      "commit": "356afb17681c72b5032df4438d7927a534430c83",
+      "path": "upstream/pocs/mpgn__Rails-doubletap-RCE",
+      "fetched_at": "2026-12-17T16:02:14+0800",
+      "cve": "CVE-2019-5420",
+      "stars": 132,
+      "license": "unknown",
+      "description": "RCE on Rails 5.2.2 using a path traversal (CVE-2019-5418) and a deserialization of Ruby objects (CVE-2019-5420)"
+    },
+    "knqyf263/CVE-2019-5420": {
+      "url": "https://github.com/knqyf263/CVE-2019-5420.git",
+      "commit": "45cdeefb63fe352a859c32c5fdb58ba9fa49b6e2",
+      "path": "upstream/pocs/knqyf263__CVE-2019-5420",
+      "fetched_at": "2026-12-17T16:02:17+0800",
+      "cve": "CVE-2019-5420",
+      "stars": 8,
+      "license": "MIT",
+      "description": "CVE-2019-5420 (Ruby on Rails)"
+    },
+    "lucasamorimca/CVE-2020-8163": {
+      "url": "https://github.com/lucasamorimca/CVE-2020-8163.git",
+      "commit": "be5d2c306dd091977bbe52bfddbbe07aa5dc8db2",
+      "path": "upstream/pocs/lucasamorimca__CVE-2020-8163",
+      "fetched_at": "2026-12-17T16:02:28+0800",
+      "cve": "CVE-2020-8163",
+      "stars": 60,
+      "license": "unknown",
+      "description": "CVE-2020-8163 - Remote code execution of user-provided local names in Rails"
+    },
+    "h4ms1k/CVE-2020-8163": {
+      "url": "https://github.com/h4ms1k/CVE-2020-8163.git",
+      "commit": "61abe0ed3ab506d75ed7c304167ac11cf780d5dc",
+      "path": "upstream/pocs/h4ms1k__CVE-2020-8163",
+      "fetched_at": "2026-12-17T16:02:31+0800",
+      "cve": "CVE-2020-8163",
+      "stars": 4,
+      "license": "unknown",
+      "description": "Enviroment and exploit to rce test"
+    },
+    "whisp1830/CVE-2017-15715": {
+      "url": "https://github.com/whisp1830/CVE-2017-15715.git",
+      "commit": "f209398fc72be508e3d609a19dc863fb96e1a561",
+      "path": "upstream/pocs/whisp1830__CVE-2017-15715",
+      "fetched_at": "2026-12-17T16:02:43+0800",
+      "cve": "CVE-2017-15715",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "CyberCTF/vulhub-httpd-cve-2017-15715": {
+      "url": "https://github.com/CyberCTF/vulhub-httpd-cve-2017-15715.git",
+      "commit": "a7cb90629511cd67c39cf3098384011c8229a9d7",
+      "path": "upstream/pocs/CyberCTF__vulhub-httpd-cve-2017-15715",
+      "fetched_at": "2026-12-17T16:02:46+0800",
+      "cve": "CVE-2017-15715",
+      "stars": 0,
+      "license": "MIT",
+      "description": "Vulhub httpd/CVE-2017-15715: Apache HTTP Server FilesMatch Newline Bypass (CVE-2017-15715), run with Isoloom"
+    },
+    "ozkanbilge/Apache-Exploit-2019": {
+      "url": "https://github.com/ozkanbilge/Apache-Exploit-2019.git",
+      "commit": "f9a98baf69f364b0207c5bfd9ec072d11ab0ae49",
+      "path": "upstream/pocs/ozkanbilge__Apache-Exploit-2019",
+      "fetched_at": "2026-12-17T16:02:57+0800",
+      "cve": "CVE-2019-0211",
+      "stars": 11,
+      "license": "unknown",
+      "description": "CVE-2019-0211-apache & CVE-2019-6977-imagecolormatch"
+    },
+    "Jeanback1/CVE-2019-0211-exploit": {
+      "url": "https://github.com/Jeanback1/CVE-2019-0211-exploit.git",
+      "commit": "55ea6663e95c7a3bb4a9fb1e59507d299c25f5cd",
+      "path": "upstream/pocs/Jeanback1__CVE-2019-0211-exploit",
+      "fetched_at": "2026-12-17T16:03:00+0800",
+      "cve": "CVE-2019-0211",
+      "stars": 0,
+      "license": "unknown",
+      "description": ""
+    },
+    "zcgonvh/cve-2017-7269": {
+      "url": "https://github.com/zcgonvh/cve-2017-7269.git",
+      "commit": "16e8c38efb9b950209e138dc1161cb7cf971c8ab",
+      "path": "upstream/pocs/zcgonvh__cve-2017-7269",
+      "fetched_at": "2026-12-17T16:03:11+0800",
+      "cve": "CVE-2017-7269",
+      "stars": 132,
+      "license": "unknown",
+      "description": "fixed msf module for cve-2017-7269"
+    },
+    "g0rx/iis6-exploit-2017-CVE-2017-7269": {
+      "url": "https://github.com/g0rx/iis6-exploit-2017-CVE-2017-7269.git",
+      "commit": "22e1336378332d146b344d09d561e6000c227727",
+      "path": "upstream/pocs/g0rx__iis6-exploit-2017-CVE-2017-7269",
+      "fetched_at": "2026-12-17T16:03:14+0800",
+      "cve": "CVE-2017-7269",
+      "stars": 91,
+      "license": "unknown",
+      "description": "iis6 exploit 2017 CVE-2017-7269"
+    },
+    "technion/erlvulnscan": {
+      "url": "https://github.com/technion/erlvulnscan.git",
+      "commit": "8d109c49c8ecf331a4a859296e9fafd57aa458cd",
+      "path": "upstream/pocs/technion__erlvulnscan",
+      "fetched_at": "2026-12-17T16:03:27+0800",
+      "cve": "CVE-2015-1635",
+      "stars": 10,
+      "license": "MIT",
+      "description": "Concurrent network scanner for CVE-2015-1635"
+    },
+    "aedoo/CVE-2015-1635-POC": {
+      "url": "https://github.com/aedoo/CVE-2015-1635-POC.git",
+      "commit": "18b7aaae848fd036f52c043a54a51edacc83ec29",
+      "path": "upstream/pocs/aedoo__CVE-2015-1635-POC",
+      "fetched_at": "2026-12-17T16:03:30+0800",
+      "cve": "CVE-2015-1635",
+      "stars": 9,
+      "license": "MIT",
+      "description": "MS15-034 HTTP.sys 远程执行代码检测脚本（MS15-034 HTTP.sys remote execution code poc script）"
+    },
+    "MAYASEVEN/CVE-2016-6662": {
+      "url": "https://github.com/MAYASEVEN/CVE-2016-6662.git",
+      "commit": "9e50ead7bad7a73c615ae19d55f80264b08d82f7",
+      "path": "upstream/pocs/MAYASEVEN__CVE-2016-6662",
+      "fetched_at": "2026-12-17T16:03:41+0800",
+      "cve": "CVE-2016-6662",
+      "stars": 28,
+      "license": "unknown",
+      "description": "From SQL injection to root shell with CVE-2016-6662 by MaYaSeVeN"
+    },
+    "Ashrafdev/MySQL-Remote-Root-Code-Execution": {
+      "url": "https://github.com/Ashrafdev/MySQL-Remote-Root-Code-Execution.git",
+      "commit": "74daaaf9f78130eec9f3baa81e59a3ffeed99acb",
+      "path": "upstream/pocs/Ashrafdev__MySQL-Remote-Root-Code-Execution",
+      "fetched_at": "2026-12-17T16:03:44+0800",
+      "cve": "CVE-2016-6662",
+      "stars": 9,
+      "license": "unknown",
+      "description": "0ldSQL_MySQL_RCE_exploit.py (ver. 1.0) (CVE-2016-6662) MySQL Remote Root Code Execution / Privesc PoC Exploit    For testing purposes only. Do no harm."
+    },
+    "Avinza/CVE-2012-2122-scanner": {
+      "url": "https://github.com/Avinza/CVE-2012-2122-scanner.git",
+      "commit": "7e89289f773d63fe9d547a55cdc53c4813603899",
+      "path": "upstream/pocs/Avinza__CVE-2012-2122-scanner",
+      "fetched_at": "2026-12-17T16:03:55+0800",
+      "cve": "CVE-2012-2122",
+      "stars": 1,
+      "license": "unknown",
+      "description": "This is used to scan for CVE-2012-2122 vulnerable servers."
+    },
+    "cyberharsh/Oracle-mysql-CVE-2012-2122": {
+      "url": "https://github.com/cyberharsh/Oracle-mysql-CVE-2012-2122.git",
+      "commit": "5b2a1645bc70433ae8a70300ae172688461f0efe",
+      "path": "upstream/pocs/cyberharsh__Oracle-mysql-CVE-2012-2122",
+      "fetched_at": "2026-12-17T16:03:58+0800",
+      "cve": "CVE-2012-2122",
+      "stars": 1,
+      "license": "unknown",
+      "description": ""
+    },
+    "zcgonvh/CVE-2020-0688": {
+      "url": "https://github.com/zcgonvh/CVE-2020-0688.git",
+      "commit": "35d0a620b29062786f06bbb0dc247cb1c24ff74f",
+      "path": "upstream/pocs/zcgonvh__CVE-2020-0688",
+      "fetched_at": "2026-12-17T16:04:10+0800",
+      "cve": "CVE-2020-0688",
+      "stars": 353,
+      "license": "unknown",
+      "description": "Exploit and detect tools for CVE-2020-0688"
+    },
+    "Ridter/cve-2020-0688": {
+      "url": "https://github.com/Ridter/cve-2020-0688.git",
+      "commit": "6a485d9aeaf307e53d2ddd36c11eb1378d70385a",
+      "path": "upstream/pocs/Ridter__cve-2020-0688",
+      "fetched_at": "2026-12-17T16:04:13+0800",
+      "cve": "CVE-2020-0688",
+      "stars": 327,
+      "license": "unknown",
+      "description": "cve-2020-0688"
+    },
+    "kljunowsky/CVE-2022-41040-POC": {
+      "url": "https://github.com/kljunowsky/CVE-2022-41040-POC.git",
+      "commit": "24c3f33af7d368e0bbe903254cc695e9a973a95b",
+      "path": "upstream/pocs/kljunowsky__CVE-2022-41040-POC",
+      "fetched_at": "2026-12-17T16:04:23+0800",
+      "cve": "CVE-2022-41040",
+      "stars": 90,
+      "license": "unknown",
+      "description": "CVE-2022-41040 - Server Side Request Forgery (SSRF) in Microsoft Exchange Server"
+    },
+    "TaroballzChen/CVE-2022-41040-metasploit-ProxyNotShell": {
+      "url": "https://github.com/TaroballzChen/CVE-2022-41040-metasploit-ProxyNotShell.git",
+      "commit": "1dfc6221ecc40f901c66a4de5ab12aa496c070cb",
+      "path": "upstream/pocs/TaroballzChen__CVE-2022-41040-metasploit-ProxyNotShell",
+      "fetched_at": "2026-12-17T16:04:27+0800",
+      "cve": "CVE-2022-41040",
+      "stars": 35,
+      "license": "unknown",
+      "description": "the metasploit script(POC) about CVE-2022-41040. Microsoft Exchange are vulnerable to a server-side request forgery (SSRF) attack. An authenticated attacker can use the vulnerability to elevate privileges."
+    },
+    "balki97/OWASSRF-CVE-2022-41082-POC": {
+      "url": "https://github.com/balki97/OWASSRF-CVE-2022-41082-POC.git",
+      "commit": "4009da7d27c93395ad73ac49765292878b43f1f6",
+      "path": "upstream/pocs/balki97__OWASSRF-CVE-2022-41082-POC",
+      "fetched_at": "2026-12-17T16:04:38+0800",
+      "cve": "CVE-2022-41082",
+      "stars": 92,
+      "license": "unknown",
+      "description": "PoC for the CVE-2022-41080 , CVE-2022-41082 and CVE-2022-41076 Vulnerabilities Affecting Microsoft Exchange Servers"
+    },
+    "Diverto/nse-exchange": {
+      "url": "https://github.com/Diverto/nse-exchange.git",
+      "commit": "d957632587e7282c0b5d9b0909ade7c24c45d555",
+      "path": "upstream/pocs/Diverto__nse-exchange",
+      "fetched_at": "2026-12-17T16:04:41+0800",
+      "cve": "CVE-2022-41082",
+      "stars": 82,
+      "license": "MIT",
+      "description": "Nmap scripts to detect exchange 0-day (CVE-2022-41082) vulnerability"
+    },
+    "abc123info/Struts2VulsScanTools": {
+      "url": "https://github.com/abc123info/Struts2VulsScanTools.git",
+      "commit": "39313f85905d787ce1349f997ffb8d4f60a8371d",
+      "path": "upstream/pocs/abc123info__Struts2VulsScanTools",
+      "fetched_at": "2026-12-17T16:06:52+0800",
+      "cve": "CVE-2011-3923",
+      "stars": 1007,
+      "license": null,
+      "description": ""
+    },
+    "Abs1n7he/Struts2scan": {
+      "url": "https://github.com/Abs1n7he/Struts2scan.git",
+      "commit": "8635f78f26a63897c719688076467a6ad6a63b30",
+      "path": "upstream/pocs/Abs1n7he__Struts2scan",
+      "fetched_at": "2026-12-17T16:06:55+0800",
+      "cve": "CVE-2011-3923",
+      "stars": 21,
+      "license": null,
+      "description": ""
+    },
+    "sowish/S2-032": {
+      "url": "https://github.com/sowish/S2-032.git",
+      "commit": "967416c2be6db7026c4d0b4ce42f0b6e43980729",
+      "path": "upstream/pocs/sowish__S2-032",
+      "fetched_at": "2026-12-17T16:06:58+0800",
+      "cve": "CVE-2016-3081",
+      "stars": 12,
+      "license": null,
+      "description": ""
+    },
+    "Marven11/Fenjing": {
+      "url": "https://github.com/Marven11/Fenjing.git",
+      "commit": "a3a9432952200f15fb0546976bc8fe590617fe69",
+      "path": "upstream/pocs/Marven11__Fenjing",
+      "fetched_at": "2026-12-17T16:07:03+0800",
+      "cve": "CVE-2024-56326",
+      "stars": 1327,
+      "license": null,
+      "description": ""
+    },
+    "Jieyab89/Jinja2-python-or-flask-SSTI-vulnerability-payload-": {
+      "url": "https://github.com/Jieyab89/Jinja2-python-or-flask-SSTI-vulnerability-payload-.git",
+      "commit": "3f95539d71f64f4df102df6154a11297d6ffc3d3",
+      "path": "upstream/pocs/Jieyab89__Jinja2-python-or-flask-SSTI-vulnerability-payload-",
+      "fetched_at": "2026-12-17T16:07:07+0800",
+      "cve": "CVE-2024-56326",
+      "stars": 9,
+      "license": null,
+      "description": ""
+    },
+    "GoSecure/template-injection-workshop": {
+      "url": "https://github.com/GoSecure/template-injection-workshop.git",
+      "commit": "77548913901b8e11d24cd1a77d3e80b33f6013a1",
+      "path": "upstream/pocs/GoSecure__template-injection-workshop",
+      "fetched_at": "2026-12-17T16:07:14+0800",
+      "cve": "CVE-2020-13936",
+      "stars": 127,
+      "license": null,
+      "description": ""
+    },
+    "malworm/velocity-payload-shell": {
+      "url": "https://github.com/malworm/velocity-payload-shell.git",
+      "commit": "d81a88138f3d0393114c87be1511bcefa4ccb8ca",
+      "path": "upstream/pocs/malworm__velocity-payload-shell",
+      "fetched_at": "2026-12-17T16:07:18+0800",
+      "cve": "CVE-2020-13936",
+      "stars": 1,
+      "license": null,
+      "description": ""
     }
   }
 }

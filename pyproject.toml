@@ -1,6 +1,6 @@
 [project]
 name = "bits2lib"
-version = "0.5.0"
+version = "0.6.0"
 description = "BITs2Lib — CTF n-day knowledge base and executable exploit recipe library for humans and coding agents"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -160,7 +160,7 @@ b2l ingest report                                       # 一页看清每个 CVE
 ```
 
 - `harvest` 是**广泛搜集期**的主命令：不做 lab 验收、不整理 recipe。新 CVE 自动建记录（标题/分类/标签由 `--meta-file` 或仓库描述启发式推断，标 `auto-collected`，notes 写明「待人工精校」）；已有记录只按 repo 合并/更新 `pocs`，不动人工字段。GitHub 搜索无 token 限 10 次/分钟，`--sleep`（默认 6.5s）自动控速，遇 403/429 会等 65s 重试。
-- `--meta-file` 是可选 JSON：`{CVE: {title, cls, goal, tags, notes, references, ...}}`，本轮从 CISA KEV 的 `vulnerabilityName / vendorProject / product / dateAdded / requiredAction` 自动生成，所以自动记录的标题与 KEV 备注是准的。
+- `--meta-file` 是可选 JSON：`{CVE: {title, cls, goal, tags, notes, auth, oob, need, references, ...}}`。带上 title/class/goal/notes 时记录会写明「人工整理元数据 + harvest 自动搜集 pocs」，否则标「自动收录、待人工精校」；`auth/oob/need` 可覆盖 precondition（不填时 auth 默认 none，priv_esc 默认 user）。
 
 - 扫描 verdict：`blocked`（有 high：禁止在宿主机运行，只能人工审阅其源码）/ `review`（有 medium：需人过目）/ `clean`。本轮实测：`ejpir/CVE-2025-55182-research`、`9bie/php2shell-bypass-aslr-exp` 为 blocked（前者演示脚本里写了持久化代码，后者带 php 源码压缩包和二进制 dump），`ikow/php2shell-poc`、`tani2shell/php2shell-lab` 为 review，其余 clean。
 - 归一化 / 聚类打分 / 断网沙箱自动验收仍是 `ingest/README.md` 里的设计目标，尚未全部编码；本轮的 S 级条目是「机器发现 + 人工精校」入库的。
@@ -189,7 +189,20 @@ b2l ingest report                                       # 一页看清每个 CVE
 - **Python / AI（6）**：Langflow 2025-3248 · Ollama 2024-37032 · Ray 2023-48022 · PyTorch 2025-32434 · Django 2021-35042 / 2022-34265
 - **Web 服务器 / 中间件 / DB / DevOps / OS（35）**：Apache httpd 2021-41773 / 42013 · Nginx 2017-7529 / 2021-23017 · Grafana 2021-43798 / 2024-9264 · GitLab 2021-22205 / 2023-7028 · Redis 2022-0543 · PostgreSQL 2019-9193 · Elasticsearch 2015-1427 · runc 2019-5736 / 2024-21626 · cgroup 2022-0492 · K8s 2018-1002105 · F5 2020-5902 / 2022-1388 · Nacos 2021-29441 · Jira 2019-11581 · Zerologon 2020-1472 · PrintNightmare 2021-34527 · BlueKeep 2019-0708 · EternalBlue 2017-0144 · ProxyLogon 2021-26855 · ProxyShell 2021-34473 · vCenter 2021-21972 / 22005 · Citrix 2019-19781 · Webmin 2019-15107 · DirtyCOW 2016-5195 · DirtyPipe 2022-0847 · PwnKit 2021-4034 · sudo 2019-14287 / 2021-3156 · OverlayFS 2023-0386
 
-**当前总量：184 条记录 / 308 个 `pocs` 变体 / 278 个钉 commit 的上游仓库**（verdict：clean 210 · review 25 · blocked 73；goal：rce 130 · priv_esc 18 · auth_bypass 13 · file_read 10 · leak 7 · ssrf 4 · other 2）。`validate` 0 error / 170 warning（均为自动/经典记录的「未验证 lab / 无 affects 指纹」预期告警）。
+### 框架类 / 好改写专题（108 条，2026-12-17）
+
+针对「框架自带入口、默认暴露、payload 换个目标/命令就能改写」的洞，人工整理了 **108 条**（统一打 `framework` 标签，notes 写成「机制 / 入口 / 改写点 / 修复版本」四段，AI 可直接照着改）：
+
+- **Java / Spring 生态（44）**：Spring Security OAuth2 `2016-4977`、Spring MVC `2018-1271`、Spring Data MongoDB `2022-22980`、Spring WebMvc.fn `2024-38816` / `2024-38819`、Spring Cloud Config `2020-5405` / `2020-5410`、Workspace ONE Freemarker `2022-22954`、Text4Shell `2022-42889`、Tika `2018-1335`、OFBiz ×4（`2020-9496` / `2021-26295` / `2023-49070` / `2023-51467`）、Velocity `2020-13936`、MyBatis `2020-26945`、Bitbucket `2022-36804`、Nexus ×3（`2019-7238` / `2020-10199` / `2020-10204`）、Openfire `2023-32315`、Unomi `2020-13942`、Log4j 1.2 `2019-17571`、Groovy `2015-3253`、Jenkins CLI `2017-1000353`、Solr `2019-0193` / `2017-12629`、Jackson `2019-12384`、XStream `2021-39144`、Dubbo `2021-25641` / `2021-43297`、Shiro 绕过 ×3（`2020-1957` / `2020-13933` / `2020-17523`）、Struts2 `2011-3923` / `2016-3081` / `2024-53677`、H2 ×2（`2021-42392` / `2022-23221`）、WebLogic ×3（`2018-2894` / `2020-2551` / `2021-2394`）、Confluence `2019-3396`、TeamCity `2024-27198`
+- **PHP（10）**：ThinkPHP `2018-20062` / `2019-9082`、Laravel `2024-52301`、Symfony `2024-50340` / `2026-46626`、Joomla `2015-8562` / `2023-23752`、Drupal `2019-6340`、phpMyAdmin `2016-5734`、Zabbix `2022-23131`
+- **Python（15）**：Django `2019-14234` / `2020-9402` / `2020-7471` / `2025-64459`、Jinja2 `2024-56326` / `2024-56201` / `2025-27516`、Gradio `2024-1561`、aiohttp `2024-23334`、PyYAML `2020-14343`、Pillow `2023-50447`、Superset ×2、Airflow `2020-11978` / `2020-11981`
+- **Node（22）**：Handlebars ×3（`2019-19919` / `2021-23369` / `2021-23383`）、node-tar ×2、jQuery File Upload `2018-9206`、jQuery XSS ×2、Express `2024-29041` / `2024-43796`、path-to-regexp `2024-45296`、body-parser `2024-45590`、serialize-javascript `2020-7660`、flat `2020-36632`、minimist `2021-44906`、Next.js `2024-34351` / `2024-46982`、express-fileupload `2020-7699`、ws `2024-37890`、semver `2022-25883`、terser `2022-25858`、Kibana `2019-7609`
+- **Ruby / Rails（6）**：`2013-0156`、`2018-3760`、`2019-5418`、`2019-5420`、`2020-8163`、GitLab `2023-2825`
+- **网关 / Web 服务器 / DB / Windows（11）**：httpd `2017-15715` / `2019-0211`、IIS `2017-7269` / `2015-1635`、MySQL `2016-6662` / `2012-2122`、Exchange `2020-0688` / `2022-41040` / `2022-41082`、APISIX `2022-24112`、ingress-nginx `2025-1974`
+
+**harvest**：三批各 36 条，**108/108 建记录、0 error**；94/108 带 pocs（177 个变体）。14 条按 CVE 搜不到仓库暂为 0 pocs（`CVE-2015-3253`、`2018-1271`、`2020-26945`、`2020-36632`、`2020-5405`、`2021-32803`、`2022-25858`、`2022-25883`、`2023-50447`、`2024-29041`、`2024-37890`、`2024-43796`、`2024-45296`、`2026-46626`）。其中用关键词搜索补了 6 条：Struts2 `S2-009` / `S2-032`（`abc123info/Struts2VulsScanTools`、`Abs1n7he/Struts2scan`、`sowish/S2-032`）、Jinja2 三条（`Marven11/Fenjing`、`Jieyab89/...payload-`）、Velocity `2020-13936`（`GoSecure/template-injection-workshop`、`malworm/velocity-payload-shell`）；`CVE-2019-9082` 复用了 `2018-20062` 的 ThinkPHP 5.X 通用工具 `NS-Sp4ce/thinkphp5.XRce`。
+
+**当前总量：292 条记录 / 485 个 `pocs` 变体 / 430 个钉 commit 的上游仓库**（verdict：clean 337 · review 33 · blocked 115；goal：rce 193 · auth_bypass 24 · file_read 22 · priv_esc 19 · other 16 · leak 12 · ssrf 6）。`validate` 0 error / 292 warning（均为自动/经典/框架记录的「未验证 lab / 无 affects 指纹」预期告警）。
 
 ## 写回（赛中沉淀）
 
@@ -220,6 +233,7 @@ uv run b2l validate
   - `CVE-2026-109618` PHP2Shell → `session-lfi`（链 A，改编自 ikow，MIT）与 `modphp-oom`（链 D，vendored 0xgh057r3c0n，MIT），共享 php:8.4.26-apache lab
   - 新增 `CVE-2026-109619`（FPM 残留态 UAF，记录入库，暂无公开免费 recipe）
 - [x] **M2 扩展** 2026 年大洞批量收录：新增 `pocs` 收藏层（schema / 索引 / `show` / Web UI 渲染 `poc×N` 与「上游 PoC 收藏」面板），22 条 2026 CVE + 60+ 个变体入库（Copy Fail、cPanel 41940、Tomcat 34486、ChromaDB 45829、Netlogon 41089、ColdFusion 48282、vCenter 59310、MONAI Label 133968 等，见上）
+- [x] **M2 扩展 2** 框架类 / 好改写专题 108 条（`framework` 标签，notes = 机制/入口/改写点/修复版本；harvest 三批 + 关键词补 6 条 0-poc），全库 292 条记录 / 485 pocs / 430 钉 commit 仓库
 - [~] **M2 下半（进行中，策略调整）** 当前阶段以**广泛搜集**为唯一目标：`b2l ingest harvest` 批量把 2026 大洞（CISA KEV 的 `CVE-2026-*` 251 条、月度必修清单等）收进 `pocs` 层。**lab 验收 / recipe 精校 / 跑通验证暂缓**——先广撒网，跑通问题后置；已有 4 条 recipe 的 lab 文件保留，`verified.lab` 一律保持 false。
 - [ ] **之后** 搜集够了再回头：从热门 `pocs` 里挑条目整理成可执行 recipe、写 lab、置 `verified`、接 CI
 - [ ] **M3** pi 联调 + 模拟赛演练（造变体题测从拿到题到出 flag 的耗时）

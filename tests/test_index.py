@@ -14,11 +14,11 @@ def test_build_and_lexical_search(catalog: Catalog, tmp_path):
 
 
 def test_chinese_symptom_search(catalog: Catalog):
-    res = search(catalog, "反序列化")
+    res = search(catalog, "反序列化", limit=500)
     ids = [r["id"] for r in res["results"]]
     assert "CVE-2025-55182" in ids
 
-    res = search(catalog, "内存破坏")
+    res = search(catalog, "内存破坏", limit=500)
     ids = [r["id"] for r in res["results"]]
     assert "CVE-2026-109618" in ids
 

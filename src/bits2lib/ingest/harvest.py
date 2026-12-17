@@ -141,10 +141,21 @@ def make_auto_record(cve: str, candidates: list[dict], pocs: list[dict], meta: d
         goal = goal or igoal
     tags = list(dict.fromkeys([*(meta.get("tags") or []), "auto-collected"]))
     notes = (meta.get("notes") or "").strip()
-    auto_note = (
-        "自动收录（b2l ingest harvest）：仅元数据 + pocs 收藏，标题/分类由仓库描述启发式推断，未人工精校。\n"
-        "后续可人工补 affects / fingerprint / recipe，或从 pocs 里挑一个整理成 recipe。"
-    )
+    curated = bool(meta.get("title") or meta.get("cls") or meta.get("goal") or notes)
+    if curated:
+        auto_note = (
+            "人工整理元数据（标题 / 分类 / 考点笔记，见下方备注）+ b2l ingest harvest 自动搜集 pocs：\n"
+            "GitHub 搜索 → 浅克隆 → 静态扫描；commit 钉在 pocs[].commit 与 ingest/lock.json；未跑 lab 验证。"
+        )
+    else:
+        auto_note = (
+            "自动收录（b2l ingest harvest）：仅元数据 + pocs 收藏，标题/分类由仓库描述启发式推断，未人工精校。\n"
+            "后续可人工补 affects / fingerprint / recipe，或从 pocs 里挑一个整理成 recipe。"
+        )
+    pre = {"auth": "user" if goal == "priv_esc" else "none", "oob": "none", "need": []}
+    for k in ("auth", "oob", "need"):
+        if meta.get(k):
+            pre[k] = meta[k]
     rec = {
         "id": cve,
         "title": title,
@@ -158,7 +169,7 @@ def make_auto_record(cve: str, candidates: list[dict], pocs: list[dict], meta: d
         "tags": tags,
         "affects": meta.get("affects") or [],
         "fingerprint": {"headers": {}, "body": [], "deps": []},
-        "precondition": {"auth": "user" if goal == "priv_esc" else "none", "oob": "none", "need": []},
+        "precondition": pre,
         "recipes": [],
         "pocs": pocs,
         "notes": (auto_note + ("\n\n" + notes if notes else "")).strip() + "\n",
