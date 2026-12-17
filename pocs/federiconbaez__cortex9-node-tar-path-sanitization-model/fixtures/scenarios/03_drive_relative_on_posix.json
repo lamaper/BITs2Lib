@@ -1,0 +1,5 @@
+{"name": "03_drive_relative_on_posix",
+ "description": "Drive-relative names on POSIX. v6.1.9 strips 'C:' even here; the dot check does not run on POSIX, so the escape check catches '../foo'.",
+ "source": "node-tar v6.1.9 strip-absolute-path.js and unpack.js CHECKPATH",
+ "platform": "posix", "cwd": "/srv/out",
+ "entries": [{"path": "C:../foo"}, {"path": "c:foo"}]}

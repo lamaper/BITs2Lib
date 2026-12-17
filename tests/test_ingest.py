@@ -225,3 +225,72 @@ def test_harvest_one_offline_with_local_repo(tmp_path):
 
     res2 = harvest_one(cat, "CVE-2099-12345", top=5, clone=1)
     assert res2["status"] == "merged" and res2["added"] == 0 and res2["total_pocs"] == 1
+
+
+# --------------------------------------------------------------------------- vendor
+def test_vendor_select_and_sync(tmp_path):
+    from bits2lib.ingest.harvest import make_auto_record, dump_yaml
+    from bits2lib.ingest.manifest import save_lock
+    from bits2lib.ingest.vendor import select_files, vendor_pocs
+
+    # 伪上游仓库：根脚本/README/子目录 + 应跳过的二进制、大文件、依赖目录
+    root = tmp_path / "root"
+    src = root / "upstream" / "pocs" / "local__demo"
+    (src / "sub").mkdir(parents=True)
+    (src / "node_modules").mkdir()
+    (src / "exploit.py").write_text("print('poc')\n", encoding="utf-8")
+    (src / "README.md").write_text("# demo\n", encoding="utf-8")
+    (src / "sub" / "payload.txt").write_text("payload\n", encoding="utf-8")
+    (src / "big.txt").write_text("x" * 2048, encoding="utf-8")
+    (src / "image.png").write_bytes(b"\x89PNG\r\n")
+    (src / "secretKey_fast.txt").write_text("dictionary-entry\n", encoding="utf-8")
+    (src / "node_modules" / "dep.js").write_text("no\n", encoding="utf-8")
+
+    kept, skipped = select_files(src, budget=100_000, max_file=1000)
+    assert [rel.as_posix() for rel, _ in kept] == ["exploit.py", "README.md", "sub/payload.txt"]
+    assert skipped == 3
+    # 预算紧张时只留最优先的根目录脚本（README 放不下）
+    kept2, _ = select_files(src, budget=15, max_file=1000)
+    assert [rel.name for rel, _ in kept2] == ["exploit.py"]
+
+    rec = make_auto_record(
+        "CVE-2099-77777",
+        [],
+        [{"repo": "local/demo", "url": "https://github.com/local/demo", "commit": "a" * 40, "entry": "exploit.py", "note": "", "stars": 1, "license": "MIT", "verdict": "clean"}],
+        {"title": "Demo RCE", "cls": "rce/auto", "goal": "rce"},
+    )
+    dump_yaml(rec, root / "catalog" / "vulns" / "2099" / "CVE-2099-77777.yml")
+    cat = Catalog(root)
+    save_lock(
+        cat,
+        {"version": 1, "sources": {}, "pocs": {"local/demo": {"url": "https://github.com/local/demo.git", "commit": "a" * 40, "path": "upstream/pocs/local__demo"}}},
+    )
+
+    dry = vendor_pocs(cat, budget=100_000, max_file=1000, dry_run=True, log=None)
+    assert dry["vendored"] == 1 and dry["files"] == 3 and not (root / "pocs").exists()
+
+    res = vendor_pocs(cat, budget=100_000, max_file=1000, log=None)
+    assert res["vendored"] == 1 and res["files"] == 3 and res["empty"] == []
+    vend = root / "pocs" / "local__demo"
+    assert (vend / "exploit.py").is_file() and (vend / "sub" / "payload.txt").is_file()
+    assert not (vend / "big.txt").exists() and not (vend / "image.png").exists() and not (vend / "node_modules").exists()
+
+    lock = load_lock(cat)
+    v = lock["pocs"]["local/demo"]["vendored"]
+    assert v["path"] == "pocs/local__demo" and v["files"] == 3
+    assert v["bytes"] == sum((vend / rel).stat().st_size for rel in ("exploit.py", "README.md", "sub/payload.txt"))
+    data = (root / "catalog" / "vulns" / "2099" / "CVE-2099-77777.yml").read_text(encoding="utf-8")
+    assert "local: pocs/local__demo" in data
+
+    cat2 = Catalog(root)
+    recs = cat2.records(reload=True)
+    assert recs[0].pocs[0].local == "pocs/local__demo"
+    errs, _warns = cat2.validate()
+    assert errs == []
+
+    # 全量重跑会清掉不再被引用的旧 vendor 目录
+    stale = root / "pocs" / "stale__old"
+    stale.mkdir(parents=True)
+    (stale / "x.py").write_text("old\n", encoding="utf-8")
+    vendor_pocs(cat2, budget=100_000, max_file=1000, log=None)
+    assert not stale.exists() and (vend / "exploit.py").is_file()

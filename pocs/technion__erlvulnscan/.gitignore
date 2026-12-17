@@ -1,0 +1,9 @@
+deps/
+rel/erlvulnscan*/
+ebin/
+.eunit/
+.rebar/
+logs/
+test/*.beam
+config/private.config
+_build

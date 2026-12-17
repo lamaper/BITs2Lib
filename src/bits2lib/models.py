@@ -63,6 +63,7 @@ class PocRef(BaseModel):
     stars: int | None = None
     license: str | None = None
     verdict: str | None = None  # ingest scan 静态扫描结论：clean / review / blocked
+    local: str | None = None  # 仓库内 vendored 的真实代码目录（pocs/<owner>__<repo>）
 
 
 class VulnRecord(BaseModel):

@@ -1,0 +1,5 @@
+{"name": "02_upstream_unpack_test_win32",
+ "description": "The three entries of 875a37e test 'recognize C:.. as a dot path part', Windows.",
+ "source": "node-tar 875a37e test/unpack.js",
+ "platform": "win32", "cwd": "D:\\safety\\land",
+ "entries": [{"path": "C:../x/y/z"}, {"path": "x:..\\y\\z"}, {"path": "Y:foo"}]}

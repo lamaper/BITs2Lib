@@ -167,6 +167,8 @@ def cmd_show(args) -> int:
             lines.append(head)
             if p.entry:
                 lines.append(f"      entry: {p.entry}")
+            if p.local:
+                lines.append(f"      local: {p.local}/  (真实 PoC 代码，随仓库离线可读)")
             if p.note:
                 lines.append(f"      {p.note}")
     if rec.notes.strip():

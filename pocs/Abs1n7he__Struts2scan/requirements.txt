@@ -1,0 +1,4 @@
+gevent
+urllib3
+requests
+colorama

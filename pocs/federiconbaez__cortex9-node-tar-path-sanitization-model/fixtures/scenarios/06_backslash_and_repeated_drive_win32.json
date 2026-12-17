@@ -1,0 +1,5 @@
+{"name": "06_backslash_and_repeated_drive_win32",
+ "description": "Backslash traversal on Windows, and the repeated drive root from 1f036ca's test.",
+ "source": "node-tar 1f036ca test/strip-absolute-path.js",
+ "platform": "win32", "cwd": "D:\\safety\\land",
+ "entries": [{"path": "a\\..\\..\\x"}, {"path": "c:\\c:\\c:\\c:\\\\d:\\e/f/g"}]}

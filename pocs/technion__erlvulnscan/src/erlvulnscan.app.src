@@ -1,0 +1,22 @@
+{application, erlvulnscan,
+ [
+  {description, ""},
+  {vsn, git},
+  {registered, []},
+  {applications, [
+                  kernel,
+                  stdlib,
+		          cowboy,
+                  jiffy,
+                  crypto,
+                  asn1,
+                  public_key,
+                  ssl,
+                  inets
+                 ]},
+  {mod, { erlvulnscan_app, []}},
+  {env, [
+      {bind_port, 8081},
+      {captcha_key, undefined}
+  ]}
+ ]}.

@@ -1,0 +1,5 @@
+{"name": "01_cve_2021_32804_repeated_root",
+ "description": "CVE-2021-32804: v6.1.0 strips only one root, so '////etc/passwd' stays absolute. 1f036ca loops.",
+ "source": "GHSA-3jfq-g458-7qm9; node-tar 1f036ca test/unpack.js uses root+root+root+absolute",
+ "platform": "posix", "cwd": "/srv/out",
+ "entries": [{"path": "////etc/passwd"}, {"path": "/etc/passwd"}, {"path": "//x/y/z"}]}

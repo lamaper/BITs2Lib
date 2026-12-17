@@ -11,7 +11,7 @@ description: 在 CTF 中解 n-day / web 利用题时使用。按源码或 URL �
 
 1. **指纹**：有源码目录 → `b2l fp <dir> --json`；有在线目标 → `b2l fp <url> --json`。看 `candidates[]` 的 `score`/`confidence`/`matched`。
 2. **检索**：`b2l find "<关键词或报错片段>" --no-auth --no-oob --json`；可加 `--cls rce`、`--goal rce|file_read|auth_bypass`、`--tag nextjs`。失败后可 `b2l find --response runs/xxx.json --json`。
-3. **核对**：`b2l show <id> --json` → 检查 `vuln.precondition`（auth/oob/need）、`vuln.affects`、`recipes[].manifest.verified.lab`、`vuln.pocs`（`pocs` 是上游原始变体收藏：有 `commit`/`verdict`/`entry`，不是可执行 recipe，禁止直接跑；需要时读其源码整理成新 recipe 变体）、`notes`。不满足前置条件就不要硬打。
+3. **核对**：`b2l show <id> --json` → 检查 `vuln.precondition`（auth/oob/need）、`vuln.affects`、`recipes[].manifest.verified.lab`、`vuln.pocs`（`pocs` 是上游原始变体收藏：有 `commit`/`verdict`/`entry`/`local`，不是可执行 recipe，禁止直接跑；需要时读其源码整理成新 recipe 变体——`pocs[].local` 如 `pocs/owner__repo/` 是随仓库入仓的真实 PoC 代码，离线直接 Read/grep）、`notes`。不满足前置条件就不要硬打。
 4. **试打**：`b2l run <id> -r <recipe> -t <target> --dry --json` 确认 argv/env，再执行不带 `--dry` 的命令；结果里看 `success`、`stdout`、`log_file`。
 5. **回写**：赛中新适配的利用用 `b2l new <CVE> --class <cls> --goal <goal> --recipe <variant>` 建变体；把指纹依据/踩坑写进 `notes.md`；`b2l validate` 必须过。
 

@@ -1,0 +1,14 @@
+src,platform,path,version,readentry_normpath,field,port,oracle
+02_upstream_unpack_test_win32,win32,x:..\y\z,6.1.8,False,entry_path,x:../y/z,x:..\y\z
+corpus,win32,C:..\x,6.1.8,False,entry_path,C:../x,C:..\x
+corpus,win32,c:..\x,6.1.8,False,entry_path,c:../x,c:..\x
+corpus,win32,C:....\x,6.1.8,False,entry_path,C:..../x,C:....\x
+corpus,win32,C:..\x,6.1.8,False,entry_path,C:../x,C:..\x
+corpus,win32,C:..\a/b,6.1.8,False,entry_path,C:../a/b,C:..\a/b
+corpus,win32,C:..\.,6.1.8,False,entry_path,C:../.,C:..\.
+corpus,win32,C:..\C:x,6.1.8,False,entry_path,C:../Cx,C:..\Cx
+corpus,win32,D:..\x,6.1.8,False,entry_path,D:../x,D:..\x
+corpus,win32,D:..\x,6.1.8,False,entry_path,D:../x,D:..\x
+corpus,win32,D:..\a/b,6.1.8,False,entry_path,D:../a/b,D:..\a/b
+corpus,win32,D:..\.,6.1.8,False,entry_path,D:../.,D:..\.
+corpus,win32,D:..\C:x,6.1.8,False,entry_path,D:../Cx,D:..\Cx

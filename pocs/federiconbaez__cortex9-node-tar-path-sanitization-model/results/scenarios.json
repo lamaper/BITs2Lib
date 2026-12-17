@@ -1,0 +1,758 @@
+{
+ "01_cve_2021_32804_repeated_root": [
+  {
+   "path": "////etc/passwd",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "/",
+     "entry_path": "///etc/passwd",
+     "absolute": "///etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "////",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //// from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "////",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //// from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "////",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //// from absolute path"
+     ]
+    }
+   }
+  },
+  {
+   "path": "/etc/passwd",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "/",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "/",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "/",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "/",
+     "entry_path": "etc/passwd",
+     "absolute": "/srv/out/etc/passwd",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    }
+   }
+  },
+  {
+   "path": "//x/y/z",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//x/y/",
+     "entry_path": "z",
+     "absolute": "/srv/out/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //x/y/ from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "x/y/z",
+     "absolute": "/srv/out/x/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "x/y/z",
+     "absolute": "/srv/out/x/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "x/y/z",
+     "absolute": "/srv/out/x/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    }
+   }
+  }
+ ],
+ "02_upstream_unpack_test_win32": [
+  {
+   "path": "C:../x/y/z",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "C:../x/y/z",
+     "absolute": "C:\\x\\y\\z",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "C:../x/y/z",
+     "absolute": "C:\\x\\y\\z",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "C:../x/y/z",
+     "absolute": "C:/x/y/z",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "C:../x/y/z",
+     "absolute": null,
+     "trace": [
+      "drive-relative '..' in parts[0]",
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    }
+   }
+  },
+  {
+   "path": "x:..\\y\\z",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "x:..\\y\\z",
+     "absolute": "x:\\y\\z",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "x:..\\y\\z",
+     "absolute": "x:\\y\\z",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "x:../y/z",
+     "absolute": "x:/y/z",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "x:../y/z",
+     "absolute": null,
+     "trace": [
+      "drive-relative '..' in parts[0]",
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    }
+   }
+  },
+  {
+   "path": "Y:foo",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "Y:foo",
+     "absolute": "Y:\\foo",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "Y:foo",
+     "absolute": "Y:\\foo",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "Y:foo",
+     "absolute": "Y:/foo",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "Y:",
+     "entry_path": "foo",
+     "absolute": "D:/safety/land/foo",
+     "trace": [
+      "TAR_ENTRY_INFO stripping Y: from absolute path"
+     ]
+    }
+   }
+  }
+ ],
+ "03_drive_relative_on_posix": [
+  {
+   "path": "C:../foo",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "C:../foo",
+     "absolute": "/srv/out/C:../foo",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "C:../foo",
+     "absolute": "/srv/out/C:../foo",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "C:../foo",
+     "absolute": "/srv/out/C:../foo",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "REJECT_ESCAPED",
+     "stripped_root": "C:",
+     "entry_path": "../foo",
+     "absolute": "/srv/foo",
+     "trace": [
+      "TAR_ENTRY_INFO stripping C: from absolute path",
+      "TAR_ENTRY_ERROR path escaped extraction target"
+     ]
+    }
+   }
+  },
+  {
+   "path": "c:foo",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "c:foo",
+     "absolute": "/srv/out/c:foo",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "c:foo",
+     "absolute": "/srv/out/c:foo",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "c:foo",
+     "absolute": "/srv/out/c:foo",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "c:",
+     "entry_path": "foo",
+     "absolute": "/srv/out/foo",
+     "trace": [
+      "TAR_ENTRY_INFO stripping c: from absolute path"
+     ]
+    }
+   }
+  }
+ ],
+ "04_unc_and_verbatim_win32": [
+  {
+   "path": "//?/X:/y/z",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//?/X:/",
+     "entry_path": "y/z",
+     "absolute": "D:\\safety\\land\\y\\z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //?/X:/ from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "\uf03f/X\uf03a/y/z",
+     "absolute": "D:\\safety\\land\\\uf03f\\X\uf03a\\y\\z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "\uf03f/X\uf03a/y/z",
+     "absolute": "D:/safety/land/\uf03f/X\uf03a/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//?/X:/",
+     "entry_path": "y/z",
+     "absolute": "D:/safety/land/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //?/X:/ from absolute path"
+     ]
+    }
+   }
+  },
+  {
+   "path": "\\\\?\\X:\\y\\z",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "\\\\?\\X:\\",
+     "entry_path": "y\\z",
+     "absolute": "D:\\safety\\land\\y\\z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping \\\\?\\X:\\ from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "\\\\?\\X:\\",
+     "entry_path": "y\\z",
+     "absolute": "D:\\safety\\land\\y\\z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping \\\\?\\X:\\ from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "\uf03f/X\uf03a/y/z",
+     "absolute": "D:/safety/land/\uf03f/X\uf03a/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//?/X:/",
+     "entry_path": "y/z",
+     "absolute": "D:/safety/land/y/z",
+     "trace": [
+      "TAR_ENTRY_INFO stripping //?/X:/ from absolute path"
+     ]
+    }
+   }
+  },
+  {
+   "path": "\\\\server\\share\\x",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "\\\\server\\share\\",
+     "entry_path": "x",
+     "absolute": "D:\\safety\\land\\x",
+     "trace": [
+      "TAR_ENTRY_INFO stripping \\\\server\\share\\ from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "\\\\server\\share\\",
+     "entry_path": "x",
+     "absolute": "D:\\safety\\land\\x",
+     "trace": [
+      "TAR_ENTRY_INFO stripping \\\\server\\share\\ from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "server/share/x",
+     "absolute": "D:/safety/land/server/share/x",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "//",
+     "entry_path": "server/share/x",
+     "absolute": "D:/safety/land/server/share/x",
+     "trace": [
+      "TAR_ENTRY_INFO stripping // from absolute path"
+     ]
+    }
+   }
+  }
+ ],
+ "05_backslash_on_posix": [
+  {
+   "path": "a\\..\\..\\x",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "a\\..\\..\\x",
+     "absolute": null,
+     "trace": [
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "a\\..\\..\\x",
+     "absolute": null,
+     "trace": [
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "a\\..\\..\\x",
+     "absolute": "/srv/out/a\\..\\..\\x",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "",
+     "entry_path": "a\\..\\..\\x",
+     "absolute": "/srv/out/a\\..\\..\\x",
+     "trace": []
+    }
+   }
+  }
+ ],
+ "06_backslash_and_repeated_drive_win32": [
+  {
+   "path": "a\\..\\..\\x",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "a\\..\\..\\x",
+     "absolute": null,
+     "trace": [
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "a\\..\\..\\x",
+     "absolute": null,
+     "trace": [
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "a/../../x",
+     "absolute": null,
+     "trace": [
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "a/../../x",
+     "absolute": null,
+     "trace": [
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    }
+   }
+  },
+  {
+   "path": "c:\\c:\\c:\\c:\\\\d:\\e/f/g",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "c:\\",
+     "entry_path": "c:\\c\uf03a\\c\uf03a\\\\d\uf03a\\e/f/g",
+     "absolute": "c:\\c\uf03a\\c\uf03a\\\\d\uf03a\\e/f/g",
+     "trace": [
+      "TAR_ENTRY_INFO stripping c:\\ from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "c:\\c:\\c:\\c:\\\\d:\\",
+     "entry_path": "e/f/g",
+     "absolute": "D:\\safety\\land\\e\\f\\g",
+     "trace": [
+      "TAR_ENTRY_INFO stripping c:\\c:\\c:\\c:\\\\d:\\ from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "c:/c:/c:/c://d:/",
+     "entry_path": "e/f/g",
+     "absolute": "D:/safety/land/e/f/g",
+     "trace": [
+      "TAR_ENTRY_INFO stripping c:/c:/c:/c://d:/ from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "c:/c:/c:/c://d:/",
+     "entry_path": "e/f/g",
+     "absolute": "D:/safety/land/e/f/g",
+     "trace": [
+      "TAR_ENTRY_INFO stripping c:/c:/c:/c://d:/ from absolute path"
+     ]
+    }
+   }
+  }
+ ],
+ "07_cwd_replace": [
+  {
+   "path": ".",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "REJECT_CWD_REPLACE",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "REJECT_CWD_REPLACE",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    }
+   }
+  },
+  {
+   "path": "/",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "/",
+     "entry_path": "",
+     "absolute": "/srv/out",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.1": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "/",
+     "entry_path": "",
+     "absolute": "/srv/out",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.8": {
+     "outcome": "REJECT_CWD_REPLACE",
+     "stripped_root": "/",
+     "entry_path": "",
+     "absolute": "/srv/out",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    },
+    "6.1.9": {
+     "outcome": "REJECT_CWD_REPLACE",
+     "stripped_root": "/",
+     "entry_path": "",
+     "absolute": "/srv/out",
+     "trace": [
+      "TAR_ENTRY_INFO stripping / from absolute path"
+     ]
+    }
+   }
+  },
+  {
+   "path": ".",
+   "type": "Directory",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "WRITE_CWD",
+     "stripped_root": "",
+     "entry_path": ".",
+     "absolute": "/srv/out",
+     "trace": []
+    }
+   }
+  }
+ ],
+ "08_drive_cwds_win32": [
+  {
+   "path": "D:../foo",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "D:../foo",
+     "absolute": "D:\\safety\\foo",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "D:../foo",
+     "absolute": "D:\\safety\\foo",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "D:../foo",
+     "absolute": "D:/safety/foo",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "REJECT_DOTDOT",
+     "stripped_root": "",
+     "entry_path": "D:../foo",
+     "absolute": null,
+     "trace": [
+      "drive-relative '..' in parts[0]",
+      "TAR_ENTRY_ERROR path contains '..'"
+     ]
+    }
+   }
+  },
+  {
+   "path": "C:foo",
+   "type": "File",
+   "versions": {
+    "6.1.0": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "C:foo",
+     "absolute": "C:\\work\\foo",
+     "trace": []
+    },
+    "6.1.1": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "C:foo",
+     "absolute": "C:\\work\\foo",
+     "trace": []
+    },
+    "6.1.8": {
+     "outcome": "WRITE_OUTSIDE",
+     "stripped_root": "",
+     "entry_path": "C:foo",
+     "absolute": "C:/work/foo",
+     "trace": []
+    },
+    "6.1.9": {
+     "outcome": "WRITE_INSIDE",
+     "stripped_root": "C:",
+     "entry_path": "foo",
+     "absolute": "D:/safety/land/foo",
+     "trace": [
+      "TAR_ENTRY_INFO stripping C: from absolute path"
+     ]
+    }
+   }
+  }
+ ]
+}

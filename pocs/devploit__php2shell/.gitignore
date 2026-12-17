@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+vendor/
+lab/wordpress/wp/
+lab/rce/out/
+lab/fpm/runtime/
+lab/fpm/webroot/out/
+lab/fpm/webroot/b

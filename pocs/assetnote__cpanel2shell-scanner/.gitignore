@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Local config with real SMTP credentials. The .example template is committed;
+# the populated file is not.
+scanner.ini
+
+# Local target and result files
+targets.txt
+vulnerable.txt
+results.txt
+*.jsonl

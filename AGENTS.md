@@ -6,7 +6,7 @@
 ## 铁律
 
 1. **先指纹，后检索。** 手里有题目源码目录或可访问 URL，第一件事是 `b2l fp <dir|url> --json`；没有线索才用 `b2l find`。
-2. **先读前置条件再动手。** `b2l show <id> --json` 里的 `precondition`（auth / oob / need）与 `affects` 必须逐条对照目标，不满足就换候选或找链上补洞。记录里有两类 exp：`recipes`（已整理为可执行 recipe，可 `b2l run`）与 `pocs`（上游收藏的原始变体，钉了 commit、带 `verdict`/`entry`，**只读不直接跑**；`verdict=blocked` 的禁止在宿主机执行；需要时把源码读出来写成新的 recipe 变体）。
+2. **先读前置条件再动手。** `b2l show <id> --json` 里的 `precondition`（auth / oob / need）与 `affects` 必须逐条对照目标，不满足就换候选或找链上补洞。记录里有两类 exp：`recipes`（已整理为可执行 recipe，可 `b2l run`）与 `pocs`（上游收藏的原始变体，钉了 commit、带 `verdict`/`entry`/`local`，**只读不直接跑**；`verdict=blocked` 的禁止在宿主机执行；需要时把源码读出来写成新的 recipe 变体）。**`pocs[].local`（`pocs/<owner>__<repo>/`）就是随仓库入仓的真实 PoC 代码，离线可直接 Read / grep，不依赖 GitHub 或 `upstream/`；源码太大被过滤时再从本机 `upstream/pocs/`（若存在）看完整克隆。**
 3. **第一次打一律 `--dry`。** 看 `argv` 与 `env` 确认参数无误，再去掉 `--dry`。
 4. **先用 probe，再谈 exploit。** `recipe.verified.lab=false` 的 recipe 视为"未验证草稿"，不要把它当唯一依据；可以自己读靶场/上游仓库现场改写。
 5. **不原地改已验证 recipe。** 赛中适配：在 `runs/` 外新建变体（`b2l new <CVE> --class ... --recipe <变体名>` 或复制 recipe 目录改名），把新参数、新 payload 写进新 recipe 或 `notes.md`。

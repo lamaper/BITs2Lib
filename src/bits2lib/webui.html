@@ -454,6 +454,7 @@ kbd{font:10.5px var(--mono);border:1px solid var(--line-2);border-bottom-width:2
         const metaLine = [];
         if (p.commit) metaLine.push("commit: " + p.commit.slice(0, 12));
         if (p.entry) metaLine.push("entry: " + p.entry);
+        if (p.local) metaLine.push("local: " + p.local + "/");
         if (metaLine.length) row.append(h("div", "vars-line", metaLine.join("   ")));
         if (p.note) row.append(h("div", "recipe-sum", p.note));
         const m = p.url ? /^https?:\/\/\S+/.exec(p.url) : null;

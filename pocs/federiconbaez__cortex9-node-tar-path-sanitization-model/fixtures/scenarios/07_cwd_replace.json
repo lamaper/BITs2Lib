@@ -1,0 +1,5 @@
+{"name": "07_cwd_replace",
+ "description": "Entries that resolve to the cwd itself: a File is refused from v6.1.8, a Directory is allowed.",
+ "source": "node-tar v6.1.8 unpack.js CHECKPATH",
+ "platform": "posix", "cwd": "/srv/out",
+ "entries": [{"path": ".", "type": "File"}, {"path": "/", "type": "File"}, {"path": ".", "type": "Directory"}]}

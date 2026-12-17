@@ -35,6 +35,7 @@ uv run b2l validate                       # schema + recipe 完整性校验（CI
 | `b2l validate` | 校验 catalog 与 recipe；有 error 退出码 1 |
 | `b2l new <CVE> --class <cls> [--goal] [--title] [--recipe name]` | 为赛中新漏洞 / 新变体建骨架（不覆盖已有文件） |
 | `b2l ingest harvest <CVE...> \| --file list.txt [--clone N] [--meta-file m.json]` | **批量采集（主命令）**：给一批 CVE，自动 搜索→克隆→静态扫描→写入/合并记录 `pocs`；新 CVE 生成自动记录（启发式 cls/goal），已有记录只合并 pocs |
+| `b2l ingest vendor [--cve CVE]... [--repo owner/repo]... [--dry-run]` | 把已克隆的 PoC **过滤后复制进仓库** `pocs/<owner>__<repo>/`（真实代码随仓库离线可用），并写 `pocs[].local` 与 lock 的 `vendored` |
 | `b2l ingest discover <CVE> [--top N] [--clone N]` | 按 CVE 在 GitHub 搜 PoC 仓库（按 star 排序），可顺手浅克隆前 N 个到 `upstream/pocs/` 并把 commit 钉进 `ingest/lock.json` |
 | `b2l ingest clone <owner/repo>` / `b2l ingest fetch [id...]` | 克隆/更新单个 PoC 仓库；或拉取 `ingest/sources.yaml` 里的 git 源 |
 | `b2l ingest scan` | 对已克隆上游做静态安全扫描（high→blocked / medium→review / clean） |
@@ -65,6 +66,7 @@ ingest/
 src/bits2lib/                       # b2l 实现（cli / index / fingerprint / runner …；web.py + webui.html 为 Web UI；ingest/ 为采集）
 tests/                              # pytest
 labs/                               # 跨 recipe 共享靶场（可选）
+pocs/<owner>__<repo>/               # 入仓的真实 PoC 代码（ingest vendor 从 upstream 过滤复制，离线可读；见 pocs/README.md）
 AGENTS.md                           # 给 pi 的仓库级操作手册
 .pi/skills/bits2lib/SKILL.md        # pi 渐进披露技能包
 index/  runs/                       # 生成物（gitignore）
@@ -83,7 +85,7 @@ index/  runs/                       # 生成物（gitignore）
 | `fingerprint.headers` / `.body` / `.deps` | 确定性指纹：header 子串（空值=仅检查存在）、body 子串、依赖包名 + 版本区间 |
 | `precondition` | `auth`（none/user/admin）、`oob`（none/dns/http/any）、`need`（人话前置条件列表） |
 | `recipes` | `dir`（相对 `catalog/`）、`name`、`summary` |
-| `pocs` | 上游收藏的原始 PoC 变体（已克隆、钉 `commit`、`entry` 入口猜测、`verdict` 静态扫描结论、`stars`、`license`、`note`）；一个 CVE 可挂多个 exp，尚未整理成 recipe |
+| `pocs` | 上游收藏的原始 PoC 变体（钉 `commit`、`entry` 入口猜测、`verdict` 静态扫描结论、`stars`、`license`、`note`、`local` = 仓库内 vendored 真实代码目录 `pocs/<owner>__<repo>`）；一个 CVE 可挂多个 exp，尚未整理成 recipe |
 | `notes` | CTF 变体与踩坑（中文可被 FTS 命中） |
 | `references` / `provenance` | 出处链接、来源与许可备注 |
 
@@ -149,7 +151,7 @@ uv run b2l index build --embed
 
 ## 采集流水线（`b2l ingest`，M2）
 
-`upstream/`（克隆的上游源码）与 `ingest/cache/` 不入库，入库存 `ingest/lock.json`（url + commit + 许可 + star）与 `upstream/candidates/<CVE>.json` 的发现记录。已实现的流程：
+`upstream/`（克隆的完整上游源码，≈2GB 工作树）与 `ingest/cache/` 不入库；**过滤后的真实 PoC 代码入仓在 `pocs/<owner>__<repo>/`**，入库存 `ingest/lock.json`（url + commit + 许可 + star + vendored 统计）与 `upstream/candidates/<CVE>.json` 的发现记录。已实现的流程：
 
 ```bash
 b2l ingest harvest --file 2026_kev.txt --clone 2 --top 8 --meta-file meta.json   # 批量采集（推荐入口）
@@ -157,6 +159,7 @@ b2l ingest discover CVE-2025-55182 --top 12 --clone 4   # 单 CVE：GitHub 仓�
 b2l ingest clone tani2shell/php2shell-lab               # 补一个指定仓库
 b2l ingest scan                                         # 静态安全扫描（混淆 eval、反连、挖矿、持久化、恶意 install hook、二进制…）
 b2l ingest report                                       # 一页看清每个 CVE 有哪些候选、哪些已克隆、扫描结论
+b2l ingest vendor [--cve CVE ...] [--dry-run]           # 把 upstream 克隆过滤复制进仓库 pocs/（真实代码随仓库走）
 ```
 
 - `harvest` 是**广泛搜集期**的主命令：不做 lab 验收、不整理 recipe。新 CVE 自动建记录（标题/分类/标签由 `--meta-file` 或仓库描述启发式推断，标 `auto-collected`，notes 写明「待人工精校」）；已有记录只按 repo 合并/更新 `pocs`，不动人工字段。GitHub 搜索无 token 限 10 次/分钟，`--sleep`（默认 6.5s）自动控速，遇 403/429 会等 65s 重试。
@@ -164,6 +167,14 @@ b2l ingest report                                       # 一页看清每个 CVE
 
 - 扫描 verdict：`blocked`（有 high：禁止在宿主机运行，只能人工审阅其源码）/ `review`（有 medium：需人过目）/ `clean`。本轮实测：`ejpir/CVE-2025-55182-research`、`9bie/php2shell-bypass-aslr-exp` 为 blocked（前者演示脚本里写了持久化代码，后者带 php 源码压缩包和二进制 dump），`ikow/php2shell-poc`、`tani2shell/php2shell-lab` 为 review，其余 clean。
 - 归一化 / 聚类打分 / 断网沙箱自动验收仍是 `ingest/README.md` 里的设计目标，尚未全部编码；本轮的 S 级条目是「机器发现 + 人工精校」入库的。
+
+### 本地真实 PoC 代码（`pocs/`，2026-12-17）
+
+之前 `pocs[]` 只存 repo / url / commit，`upstream/` 又被 gitignore——换机器或赛场断网时只有链接、没有代码。现在 `b2l ingest vendor` 把已克隆的上游仓库**过滤后复制进仓库** `pocs/<owner>__<repo>/`：
+
+- **429/430 个锁定仓库已入仓：6201 个文件、33.3 MB**（唯一空仓库 `arpit-bansal15/cve-2026-48282-pentest-lab` 只有无法入选的二进制/大文件）。270 条记录的 `pocs[].local` 已写入 `pocs/<owner>__<repo>`，`b2l show`、`b2l show --json` 与 Web 详情都会显示，断网可直接 `grep` / Read。
+- 过滤规则（`src/bits2lib/ingest/vendor.py`）：跳过 `.git`、`node_modules`/`vendor`/`target`/`build`/`dist` 等依赖与构建目录、二进制/压缩包/图片/字体、lock 文件、单文件 >200KB；每仓库预算 1MB，按「根目录文件 > 路径含 exploit/poc/rce 等关键词 > 代码/文档扩展名 > 其余」优先级选，满了跳过。完整工作树（约 2.0GB，含 .git 3.5GB）仍在本机 `upstream/pocs/`（gitignore），需要更大范围时可 `b2l ingest vendor --cve <CVE>` 或调大 `--budget-bytes` / `--max-file-bytes` 重跑。
+- 出处与许可：commit 钉在 `ingest/lock.json`（`pocs.<repo>.vendored = {path, files, bytes, skipped}`）；上游自带的 LICENSE / NOTICE 会随根目录文件优先入仓；上游未声明许可的代码仅作内部参考，见 `pocs/README.md`。
 
 ### 2026 年大洞批量收录（2026-12-16）
 

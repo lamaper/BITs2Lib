@@ -1,0 +1,13 @@
+version,platform,entry_path_input,cases,mismatch_cases,decision,stripped_root,entry_path,absolute
+6.1.0,posix,readentry,207,0,0,0,0,0
+6.1.0,win32,readentry,208,0,0,0,0,0
+6.1.1,posix,readentry,207,0,0,0,0,0
+6.1.1,win32,readentry,208,0,0,0,0,0
+6.1.8,posix,raw,207,0,0,0,0,0
+6.1.8,posix,readentry,207,0,0,0,0,0
+6.1.8,win32,raw,208,13,0,0,13,0
+6.1.8,win32,readentry,208,0,0,0,0,0
+6.1.9,posix,raw,207,0,0,0,0,0
+6.1.9,posix,readentry,207,0,0,0,0,0
+6.1.9,win32,raw,208,0,0,0,0,0
+6.1.9,win32,readentry,208,0,0,0,0,0

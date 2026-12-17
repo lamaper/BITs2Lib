@@ -1,0 +1,5 @@
+{"name": "04_unc_and_verbatim_win32",
+ "description": "UNC and \\\\?\\ verbatim prefixes on Windows; v6.1.9 keeps '//?/X:/' as one root.",
+ "source": "node-tar 875a37e test/strip-absolute-path.js",
+ "platform": "win32", "cwd": "D:\\safety\\land",
+ "entries": [{"path": "//?/X:/y/z"}, {"path": "\\\\?\\X:\\y\\z"}, {"path": "\\\\server\\share\\x"}]}

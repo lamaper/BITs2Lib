@@ -1,0 +1,38 @@
+{
+ "_note": "Derived by hand from the ported sources. Some of these names were also run through the model while the derivations were being written; no expectation was changed to match the model. Each value is [outcome, stripped_root] for v6.1.0, v6.1.1, v6.1.8, v6.1.9.",
+ "01_cve_2021_32804_repeated_root": {
+  "////etc/passwd": [["WRITE_OUTSIDE", "/"], ["WRITE_INSIDE", "////"], ["WRITE_INSIDE", "////"], ["WRITE_INSIDE", "////"]],
+  "/etc/passwd": [["WRITE_INSIDE", "/"], ["WRITE_INSIDE", "/"], ["WRITE_INSIDE", "/"], ["WRITE_INSIDE", "/"]],
+  "//x/y/z": [["WRITE_INSIDE", "//x/y/"], ["WRITE_INSIDE", "//"], ["WRITE_INSIDE", "//"], ["WRITE_INSIDE", "//"]]
+ },
+ "02_upstream_unpack_test_win32": {
+  "C:../x/y/z": [["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["REJECT_DOTDOT", ""]],
+  "x:..\\y\\z": [["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["REJECT_DOTDOT", ""]],
+  "Y:foo": [["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_INSIDE", "Y:"]]
+ },
+ "03_drive_relative_on_posix": {
+  "C:../foo": [["WRITE_INSIDE", ""], ["WRITE_INSIDE", ""], ["WRITE_INSIDE", ""], ["REJECT_ESCAPED", "C:"]],
+  "c:foo": [["WRITE_INSIDE", ""], ["WRITE_INSIDE", ""], ["WRITE_INSIDE", ""], ["WRITE_INSIDE", "c:"]]
+ },
+ "04_unc_and_verbatim_win32": {
+  "//?/X:/y/z": [["WRITE_INSIDE", "//?/X:/"], ["WRITE_INSIDE", "//"], ["WRITE_INSIDE", "//"], ["WRITE_INSIDE", "//?/X:/"]],
+  "\\\\?\\X:\\y\\z": [["WRITE_INSIDE", "\\\\?\\X:\\"], ["WRITE_INSIDE", "\\\\?\\X:\\"], ["WRITE_INSIDE", "//"], ["WRITE_INSIDE", "//?/X:/"]],
+  "\\\\server\\share\\x": [["WRITE_INSIDE", "\\\\server\\share\\"], ["WRITE_INSIDE", "\\\\server\\share\\"], ["WRITE_INSIDE", "//"], ["WRITE_INSIDE", "//"]]
+ },
+ "05_backslash_on_posix": {
+  "a\\..\\..\\x": [["REJECT_DOTDOT", ""], ["REJECT_DOTDOT", ""], ["WRITE_INSIDE", ""], ["WRITE_INSIDE", ""]]
+ },
+ "06_backslash_and_repeated_drive_win32": {
+  "a\\..\\..\\x": [["REJECT_DOTDOT", ""], ["REJECT_DOTDOT", ""], ["REJECT_DOTDOT", ""], ["REJECT_DOTDOT", ""]],
+  "c:\\c:\\c:\\c:\\\\d:\\e/f/g": [["WRITE_OUTSIDE", "c:\\"], ["WRITE_INSIDE", "c:\\c:\\c:\\c:\\\\d:\\"], ["WRITE_INSIDE", "c:/c:/c:/c://d:/"], ["WRITE_INSIDE", "c:/c:/c:/c://d:/"]]
+ },
+ "07_cwd_replace": {
+  ".|File": [["WRITE_CWD", ""], ["WRITE_CWD", ""], ["REJECT_CWD_REPLACE", ""], ["REJECT_CWD_REPLACE", ""]],
+  "/|File": [["WRITE_CWD", "/"], ["WRITE_CWD", "/"], ["REJECT_CWD_REPLACE", "/"], ["REJECT_CWD_REPLACE", "/"]],
+  ".|Directory": [["WRITE_CWD", ""], ["WRITE_CWD", ""], ["WRITE_CWD", ""], ["WRITE_CWD", ""]]
+ },
+ "08_drive_cwds_win32": {
+  "D:../foo": [["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["REJECT_DOTDOT", ""]],
+  "C:foo": [["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_OUTSIDE", ""], ["WRITE_INSIDE", "C:"]]
+ }
+}

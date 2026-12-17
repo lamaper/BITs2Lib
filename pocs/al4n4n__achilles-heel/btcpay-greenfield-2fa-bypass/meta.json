@@ -1,0 +1,14 @@
+{
+  "ids": [
+    "btcpay-greenfield-2fa-bypass"
+  ],
+  "title": "BTCPay Server Greenfield API TOTP 2FA bypass",
+  "added": "2026-11-04",
+  "cvss": 8.8,
+  "authors": [
+    "al4n4n (Dadb0d)"
+  ],
+  "writeup": "https://blog.al4n4n.com/btcpay-greenfield-2fa-bypass/",
+  "affected_product": "BTCPay Server",
+  "rce_achieved": null
+}

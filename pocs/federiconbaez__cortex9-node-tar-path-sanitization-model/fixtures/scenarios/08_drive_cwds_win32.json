@@ -1,0 +1,5 @@
+{"name": "08_drive_cwds_win32",
+ "description": "Drive-relative names resolve against the cwd of that drive (process.env['=C:']) or the drive root.",
+ "source": "Node v16.6.0 lib/path.js win32.resolve",
+ "platform": "win32", "cwd": "D:\\safety\\land", "drive_cwds": {"=C:": "C:\\work"},
+ "entries": [{"path": "D:../foo"}, {"path": "C:foo"}]}

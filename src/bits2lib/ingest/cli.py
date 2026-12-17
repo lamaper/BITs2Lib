@@ -11,6 +11,7 @@ from .fetch import IngestError, clone_poc, discover_github, fetch_source, load_c
 from .harvest import harvest_many, load_meta_file
 from .manifest import load_lock, load_sources
 from .scan import scan_tree
+from .vendor import DEFAULT_BUDGET_BYTES, DEFAULT_MAX_FILE_BYTES, vendor_pocs
 
 
 def _emit_json(obj) -> None:
@@ -291,6 +292,37 @@ def cmd_harvest(args) -> int:
     return 0 if not err else 2
 
 
+# --------------------------------------------------------------------------- vendor
+def cmd_vendor(args) -> int:
+    cat = Catalog.discover()
+    log = (lambda s: None) if args.json else print
+    res = vendor_pocs(
+        cat,
+        repos=args.repo or None,
+        cves=args.cve or None,
+        dry_run=args.dry_run,
+        budget=args.budget_bytes,
+        max_file=args.max_file_bytes,
+        log=log,
+    )
+    if args.json:
+        _emit_json(res)
+        return 0
+    print(
+        f"vendor {'(dry-run) ' if args.dry_run else ''}done: {res['vendored']}/{res['repos']} repos, "
+        f"{res['files']} files, {res['bytes'] / 1e6:.1f} MB"
+        + (f", empty={len(res['empty'])}" if res["empty"] else "")
+        + (f", missing={len(res['missing'])}" if res["missing"] else "")
+        + (f", unknown={len(res['unknown'])}" if res["unknown"] else "")
+    )
+    if not args.dry_run and res.get("sync"):
+        s = res["sync"]
+        print(f"catalog local paths: {s['pocs_with_local']} records with local code, {s['changed']} updated")
+    if res["empty"]:
+        print("empty (no selectable code): " + ", ".join(res["empty"][:12]))
+    return 0
+
+
 def cmd_ingest(args) -> int:
     if not getattr(args, "ingest_action", None):
         args.ingest_parser.print_help()
@@ -342,5 +374,14 @@ def add_parser(sub) -> None:
     ph.add_argument("--meta-file", help="可选 JSON：{CVE: {title, cls, goal, tags, notes, ...}} 覆盖/补充自动推断")
     ph.add_argument("--json", action="store_true")
     ph.set_defaults(ingest_func=cmd_harvest)
+
+    pv = s2.add_parser("vendor", help="把已克隆的上游 PoC 过滤后复制进仓库 pocs/（真实代码随仓库离线可用），并写 pocs[].local")
+    pv.add_argument("--repo", action="append", help="只处理指定 owner/repo（可多次）")
+    pv.add_argument("--cve", action="append", help="只处理指定 CVE 挂的仓库（可多次）")
+    pv.add_argument("--budget-bytes", type=int, default=DEFAULT_BUDGET_BYTES, help=f"每仓库入仓预算（默认 {DEFAULT_BUDGET_BYTES} 字节）")
+    pv.add_argument("--max-file-bytes", type=int, default=DEFAULT_MAX_FILE_BYTES, help=f"单文件上限（默认 {DEFAULT_MAX_FILE_BYTES} 字节）")
+    pv.add_argument("--dry-run", action="store_true", help="只统计不复制")
+    pv.add_argument("--json", action="store_true")
+    pv.set_defaults(ingest_func=cmd_vendor)
 
     p.set_defaults(func=cmd_ingest, ingest_parser=p)

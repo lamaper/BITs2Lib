@@ -1,0 +1,5 @@
+{"name": "05_backslash_on_posix",
+ "description": "Backslash is a filename character on POSIX. The v6.1.0 regex treats it as a separator; v6.1.8 splits on '/' only.",
+ "source": "node-tar v6.1.0 and v6.1.8 unpack.js CHECKPATH",
+ "platform": "posix", "cwd": "/srv/out",
+ "entries": [{"path": "a\\..\\..\\x"}]}
